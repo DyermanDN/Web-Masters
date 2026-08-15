@@ -24,3 +24,25 @@ desktop.ini
 # Editor settings
 .vscode/
 .idea/
+
+# Common compiled artifacts
+*.class
+*.py[cod]
+*.jar
+target/
+
+# Test reports
+TEST*.xml
+
+# Packaged applications
+*.app
+*.exe
+*.war
+
+# Large media files
+*.mp4
+*.tiff
+*.avi
+*.flv
+*.mov
+*.wmv

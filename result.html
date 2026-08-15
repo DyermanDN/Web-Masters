@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tus Resultados | OISOGlobal Becas</title>
+  <meta name="robots" content="noindex"/>
+  <link rel="stylesheet" href="css/route-oiso.css?v=20260815-route1">
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>"/>
+  <style>
+    :root {
+      --teal:#0CC2CC; --teal-lt:#E0F9FA; --teal-md:#B2EEF0;
+      --navy:#1B4F72; --text:#1A202C; --text-md:#4A5568;
+      --white:#FFFFFF; --bg:#F7FCFD; --bg2:#EBF8FF;
+      --success:#38A169; --danger:#E53E3E; --gold:#F6AD18;
+      --font:'Plus Jakarta Sans','Inter',sans-serif;
+      --r:14px; --r-lg:20px; --r-xl:28px; --r-full:9999px;
+    }
+    body { overflow-x:hidden; background:var(--bg); font-family:var(--font); }
+
+    .result-page { min-height:100vh; padding:40px 24px; display:flex; flex-direction:column; align-items:center; }
+
+    .result-page-header {
+      width:100%; max-width:760px;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:20px 0 10px;
+    }
+    .result-page-header a { text-decoration:none; color:var(--navy); font-weight:800; font-size:1.1rem; display:flex; align-items:center; gap:8px; }
+    .result-page-header img { height:36px; border-radius:8px; }
+
+    /* Program banner */
+    .program-banner {
+      width:100%; max-width:760px;
+      background:linear-gradient(135deg,var(--teal-lt),var(--bg2));
+      border:1.5px solid rgba(12,194,204,.25);
+      border-radius:16px;
+      padding:16px 24px;
+      display:flex; align-items:center; gap:16px;
+      margin-bottom:20px; flex-wrap:wrap;
+    }
+    .prog-pill {
+      display:flex; align-items:center; gap:8px;
+      background:var(--white); border:1px solid rgba(12,194,204,.2);
+      border-radius:99px; padding:7px 16px;
+      font-size:.85rem; font-weight:700; color:var(--navy);
+    }
+    .prog-arrow { color:var(--teal); font-weight:900; font-size:1.1rem; }
+    .prog-label { font-size:.72rem; color:var(--text-md); margin-right:4px; }
+
+    /* Result card - light theme */
+    .result-card {
+      max-width:760px; width:100%;
+      background:var(--white);
+      border:1.5px solid rgba(12,194,204,.18);
+      border-radius:28px;
+      padding:52px 44px;
+      text-align:center;
+      box-shadow:0 12px 48px rgba(12,194,204,.10);
+    }
+    .section-tag { display:inline-block; font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--teal); background:var(--teal-lt); border:1px solid var(--teal-md); padding:5px 14px; border-radius:99px; margin-bottom:10px; }
+    .result-card h2 { font-size:1.8rem; font-weight:800; color:var(--text); margin-bottom:8px; }
+    .text-muted { color:var(--text-md); }
+    .mb-4{margin-bottom:4px} .mb-8{margin-bottom:8px} .mb-16{margin-bottom:16px} .mb-24{margin-bottom:24px} .mb-32{margin-bottom:32px}
+
+    /* Score ring */
+    .score-ring-wrap { position:relative; width:180px; height:180px; margin:0 auto 28px; }
+    .score-ring-svg  { width:180px; height:180px; transform:rotate(-90deg); }
+    .score-ring-bg   { fill:none; stroke:#E2E8F0; stroke-width:12; }
+    .score-ring-fg   { fill:none; stroke-width:12; stroke-linecap:round; stroke-dasharray:502.65; stroke-dashoffset:502.65; transition:stroke-dashoffset 2s ease; }
+    .score-center    { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; }
+    .score-num       { font-size:3rem; font-weight:900; line-height:1; color:var(--text); }
+    .score-denom     { font-size:.85rem; color:var(--text-md); margin-top:2px; }
+
+    /* Scholarship badge - light theme */
+    .scholarship-badge {
+      display:inline-flex; align-items:center; gap:10px;
+      padding:12px 28px; border-radius:99px;
+      font-size:1rem; font-weight:800; margin:18px 0; border:2px solid;
+    }
+    .tier-gold   { color:#B45309; border-color:rgba(246,173,24,.4);  background:#FEF3C7; }
+    .tier-silver { color:#475569; border-color:rgba(148,163,184,.4); background:#F1F5F9; }
+    .tier-bronze { color:#9A3412; border-color:rgba(205,127,50,.4);  background:#FEF0E6; }
+    .tier-green  { color:#065F46; border-color:rgba(56,161,105,.4);  background:#ECFDF5; }
+    .tier-blue   { color:#1D4ED8; border-color:rgba(29,78,216,.4);   background:#EFF6FF; }
+    .tier-none   { color:#991B1B; border-color:rgba(229,62,62,.4);   background:#FEF2F2; }
+
+    /* Breakdown */
+    .breakdown-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:24px 0; }
+    .breakdown-item { background:var(--bg); border:1px solid #E2E8F0; border-radius:14px; padding:18px 14px; text-align:center; }
+    .breakdown-icon  { font-size:1.4rem; display:block; margin-bottom:6px; }
+    .breakdown-name  { font-size:.72rem; color:var(--text-md); margin-bottom:5px; }
+    .breakdown-score { font-size:1.35rem; font-weight:800; color:var(--text); }
+    .breakdown-sub   { font-size:.72rem; color:var(--text-md); }
+
+    .violation-warning {
+      background:#FFFBEB; border:1px solid rgba(246,173,24,.35);
+      border-radius:var(--r); padding:12px 16px;
+      font-size:.82rem; color:#7D5A10;
+      margin-top:16px; text-align:left;
+    }
+    .cta-section { margin-top:32px; padding-top:32px; border-top:1px solid #E2E8F0; }
+    .share-btn {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 24px; background:var(--bg);
+      border:1px solid #E2E8F0; border-radius:99px;
+      font-size:.88rem; color:var(--text-md); cursor:pointer;
+      transition:.2s; font-family:var(--font);
+    }
+    .share-btn:hover { background:var(--teal-lt); color:var(--navy); border-color:var(--teal-md); }
+
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 26px;font-family:inherit;font-size:.95rem;font-weight:700;border:none;border-radius:99px;cursor:pointer;transition:.28s ease;text-decoration:none}
+    .btn-primary{background:#0CC2CC;color:#fff;box-shadow:0 6px 20px rgba(12,194,204,.3)}
+    .btn-primary:hover{background:#09A0A9;transform:translateY(-2px)}
+    .btn-ghost{background:var(--bg);border:1.5px solid #E2E8F0;color:var(--text-md);font-weight:600}
+    .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+    .btn-gold{background:#F6AD18;color:#fff;font-weight:800}
+    .btn-gold:hover{background:#E09910;transform:translateY(-2px)}
+    .btn-sm{padding:8px 18px;font-size:.85rem}
+    .btn-lg{padding:15px 36px;font-size:1rem}
+
+    /* Lottery overlay - light */
+    #lottery-overlay{position:fixed;inset:0;background:rgba(240,250,255,.97);backdrop-filter:blur(12px);z-index:9999;display:none;place-items:center;text-align:center;padding:40px}
+    #lottery-overlay.show{display:grid}
+    .lottery-card{max-width:540px;background:#fff;border:1.5px solid rgba(246,173,24,.3);border-radius:28px;padding:48px;box-shadow:0 20px 60px rgba(0,0,0,.1)}
+
+    /* Score animation */
+    .score-num { animation: countUp .5s ease both; }
+
+    /* Lottery overlay */
+    #lottery-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7,21,48,.96);
+      z-index: 9999;
+      display: none;
+      place-items: center;
+      text-align: center;
+      padding: 40px;
+    }
+
+    #lottery-overlay.show { display: grid; }
+
+    .lottery-card {
+      max-width: 540px;
+      animation: slideUp .5s var(--ease) both;
+    }
+
+    .lottery-emoji { font-size: 5rem; display: block; margin-bottom: 24px; animation: pulse 1s ease-in-out infinite; }
+
+    .lottery-title {
+      font-size: 2.2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold), #FFF5CC, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+  </style>
+  <link rel="stylesheet" href="css/brand-final.css?v=20260815-final1">
+</head>
+<body>
+
+<!-- LOTTERY OVERLAY -->
+<div id="lottery-overlay" role="alertdialog" aria-modal="true">
+  <div class="lottery-card">
+    <span class="lottery-emoji">🎰</span>
+    <div class="lottery-title" style="font-size:2rem;font-weight:900;color:#B45309;margin-bottom:12px">FELICITACIONES!</div>
+    <h2 style="font-size:1.4rem;font-weight:800;color:#1A202C;margin-bottom:14px">GANASTE UNA BECA DEL 100%!</h2>
+    <p class="text-muted mb-24" style="font-size:1rem">
+      Eres el postulante numero <strong id="lottery-user-num" style="color:#F6AD18"></strong>.
+      Fuiste seleccionado/a por sorteo para recibir una beca completa, independientemente de tu puntaje.
+    </p>
+    <div style="background:#FEF3C7;border:2px solid rgba(246,173,24,.4);border-radius:16px;padding:20px;margin-bottom:28px">
+      <p style="color:#7D5A10;font-size:.92rem">
+        Recibiras un correo de confirmacion en <strong id="lottery-email" style="color:#0CC2CC"></strong>
+        con los detalles de tu beca en las proximas 24 horas.
+      </p>
+    </div>
+    <button class="btn btn-gold btn-lg" onclick="closeLottery()">Ver mis resultados completos</button>
+  </div>
+</div>
+
+<div id="confetti-container" style="position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden"></div>
+
+<div class="result-page" role="main">
+
+  <!-- Header -->
+  <div class="result-page-header">
+    <a href="index.html">
+      <img src="assets/logo.jpg" alt="OISOGlobal" style="height:36px;border-radius:8px"/>
+      OISOGlobal
+    </a>
+    <a href="index.html" class="btn btn-ghost btn-sm" id="new-attempt-btn">Volver al inicio</a>
+  </div>
+
+  <!-- Program banner (area + country) -->
+  <div class="program-banner" id="program-banner" style="display:none">
+    <div class="prog-pill" id="prog-area-pill"></div>
+    <span class="prog-arrow">→</span>
+    <div class="prog-pill" id="prog-country-pill"></div>
+  </div>
+
+  <!-- Result Card -->
+  <div class="result-card" id="result-card">
+
+    <!-- Name & greeting -->
+    <div class="section-tag mb-8" id="result-date-tag">Evaluación completada</div>
+    <h2 class="mb-4" id="result-greeting">Tu resultado</h2>
+    <p class="text-muted mb-32" id="result-subtext">Aquí está tu puntaje y la beca a la que calificas</p>
+
+    <!-- Score ring -->
+    <div class="score-ring-wrap">
+      <svg class="score-ring-svg" viewBox="0 0 180 180">
+        <circle class="score-ring-bg" cx="90" cy="90" r="80"/>
+        <circle class="score-ring-fg" id="score-ring-fg" cx="90" cy="90" r="80"/>
+      </svg>
+      <div class="score-center">
+        <div class="score-num" id="score-display">0</div>
+        <div class="score-denom">de 20</div>
+      </div>
+    </div>
+
+    <!-- Scholarship badge -->
+    <div id="scholarship-badge-wrap">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Motivational message -->
+    <p class="text-muted mb-32" id="motivational-msg" style="font-size:1rem; max-width:500px; margin:0 auto 32px"></p>
+
+    <!-- Violations warning (if any) -->
+    <div id="violations-wrap" style="display:none" class="violation-warning mb-16">
+      ⚠️ Se registraron <span id="violations-num"></span> infracción(es) durante el examen (cambio de pantalla/ventana).
+    </div>
+
+    <!-- Section breakdown -->
+    <h3 class="mb-16" style="font-size:1rem; font-weight:700; color:rgba(255,255,255,.6); text-transform:uppercase; letter-spacing:.08em">Detalle por área</h3>
+    <div class="breakdown-grid" id="breakdown-grid">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <p class="text-muted mb-16" style="font-size:.9rem">
+        Un asesor de OISOGlobal se pondrá en contacto contigo a <strong id="cta-email" style="color:var(--turquoise)"></strong>
+        para coordinar los siguientes pasos de tu beca.
+      </p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap">
+        <a href="dashboard.html" class="btn btn-primary" id="btn-new-attempt">
+          ← Volver a mi dashboard
+        </a>
+        <button class="share-btn" id="share-btn" onclick="shareResult()">
+          📤 Compartir resultado
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Lottery banner (for non-lottery winners who might see this) -->
+  <div class="card text-center" style="max-width:760px; width:100%; margin-top:24px; padding:24px" id="lottery-reminder">
+    <p style="font-size:.9rem; color:rgba(255,255,255,.55)">
+      🎰 <strong style="color:var(--gold)">Recuerda:</strong> cada 50 postulantes, uno es sorteado para una beca del 100% sin importar el puntaje.
+      ¡Comparte con tus colegas!
+    </p>
+  </div>
+
+  <section class="result-conditions"><h3>Qu&eacute; significa este resultado</h3><ul><li>El porcentaje mostrado corresponde al rango obtenido en tu evaluaci&oacute;n.</li><li>La beca est&aacute; sujeta a disponibilidad, validaci&oacute;n documental y admisi&oacute;n de la instituci&oacute;n.</li><li>Tu siguiente paso es elegir una maestr&iacute;a compatible desde el dashboard.</li></ul><a class="btn btn-primary" href="dashboard.html" style="margin-top:18px">Continuar mi Ruta OISO &rarr;</a></section>
+</div><!-- /result-page -->
+
+<!-- Scripts -->
+<script src="js/storage.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/results.js"></script>
+<script>
+
+  /* ─── CONFETTI ─────────────────────────────────────────────── */
+  function launchConfetti(count = 120) {
+    const colors = ['#FFD700','#00B4D8','#06D6A0','#EF476F','#FFB703','#90E0EF','#FFFFFF'];
+    const container = document.getElementById('confetti-container');
+    for (let i = 0; i < count; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.cssText = `
+        left:${Math.random() * 100}%;
+        background:${colors[Math.floor(Math.random() * colors.length)]};
+        width:${6 + Math.random() * 8}px;
+        height:${6 + Math.random() * 8}px;
+        animation-duration:${2.5 + Math.random() * 2.5}s;
+        animation-delay:${Math.random() * 1.5}s;
+        border-radius:${Math.random() > .5 ? '50%' : '2px'};
+      `;
+      container.appendChild(piece);
+      piece.addEventListener('animationend', () => piece.remove());
+    }
+  }
+
+  /* ─── SCORE RING ANIMATION ──────────────────────────────────── */
+  function animateScoreRing(score, color) {
+    const fg = document.getElementById('score-ring-fg');
+    const circumference = 502.65; // 2π × 80
+    const offset = circumference * (1 - score / 20);
+    fg.style.stroke = color;
+
+    setTimeout(() => {
+      fg.style.strokeDashoffset = offset;
+    }, 300);
+  }
+
+  function animateScoreNum(target) {
+    const el = document.getElementById('score-display');
+    let current = 0;
+    const step = Math.ceil(target / 20);
+    const interval = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = current;
+      if (current >= target) clearInterval(interval);
+    }, 80);
+  }
+
+  /* ─── BADGE RENDER ──────────────────────────────────────────── */
+  function renderBadge(tier, label, percentage) {
+    const icons = { gold:'🥇', silver:'🥈', bronze:'🥉', green:'✅', blue:'📘', none:'❌' };
+    return `
+      <div class="scholarship-badge tier-${tier}" id="scholarship-badge">
+        ${icons[tier] || '🎓'} ${label}
+        ${percentage > 0 ? `<span style="font-size:.8rem; opacity:.7">(${percentage}% de financiamiento)</span>` : ''}
+      </div>
+    `;
+  }
+
+  /* ─── BREAKDOWN RENDER ──────────────────────────────────────── */
+  function renderBreakdown(bySection) {
+    const grid = document.getElementById('breakdown-grid');
+    if (!grid || !bySection) return;
+
+    grid.innerHTML = Object.values(bySection).map(sec => `
+      <div class="breakdown-item">
+        <span class="breakdown-icon">${sec.icon}</span>
+        <div class="breakdown-name">${sec.name}</div>
+        <div class="breakdown-score" style="color:${sec.color}">${sec.correct}/${sec.total}</div>
+        <div class="breakdown-sub">${Math.round((sec.correct/sec.total)*100)}% correcto</div>
+      </div>
+    `).join('');
+  }
+
+  /* ─── LOTTERY ───────────────────────────────────────────────── */
+  function showLotteryOverlay(userNum, email) {
+    document.getElementById('lottery-user-num').textContent = `#${userNum}`;
+    document.getElementById('lottery-email').textContent    = email;
+    document.getElementById('lottery-overlay').classList.add('show');
+    launchConfetti(200);
+  }
+
+  function closeLottery() {
+    document.getElementById('lottery-overlay').classList.remove('show');
+    // Extra confetti on close
+    launchConfetti(80);
+  }
+
+  /* ─── SHARE ─────────────────────────────────────────────────── */
+  function shareResult() {
+    const result = Storage.getLastResult();
+    if (!result) return;
+    const text = `🎓 Acabo de rendir el examen de becas de OISOGlobal y obtuve ${result.score}/20 puntos. ¡Me corresponde una ${result.label}! Postula tú también: https://postgrados.oisoglobal.com`;
+    if (navigator.share) {
+      navigator.share({ title: 'Mi resultado OISOGlobal', text }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('share-btn');
+        btn.textContent = '✅ ¡Copiado!';
+        setTimeout(() => { btn.innerHTML = '📤 Compartir resultado'; }, 2000);
+      });
+    }
+  }
+
+  /* ─── MAIN RENDER ───────────────────────────────────────────── */
+  window.addEventListener('DOMContentLoaded', () => {
+    const result = Storage.getLastResult();
+
+    if (!result) {
+      window.location.href = 'index.html';
+      return;
+    }
+
+    // Show program banner if available
+    const prog = Storage.getProgram();
+    if (prog) {
+      const banner = document.getElementById('program-banner');
+      const areaPill = document.getElementById('prog-area-pill');
+      const countryPill = document.getElementById('prog-country-pill');
+      if (banner && areaPill && countryPill) {
+        areaPill.innerHTML   = `<span>${prog.areaIcon || '🎓'}</span><span><span class="prog-label">Area: </span>${prog.areaLabel}</span>`;
+        countryPill.innerHTML = `<span>${prog.countryFlag || '🌐'}</span><span><span class="prog-label">Destino: </span>${prog.countryLabel}</span>`;
+        banner.style.display = 'flex';
+      }
+    }
+
+    const lead       = result.lead || {};
+    const score      = result.score   || 0;
+    const tier       = result.tier    || 'none';
+    const percentage = result.percentage || 0;
+    const label      = result.label   || 'No aplica';
+    const violations = result.violations || 0;
+
+    // Color map
+    const colors = {
+      gold:   '#FFD700', silver: '#C0C0C0', bronze: '#CD7F32',
+      green:  '#06D6A0', blue:   '#90E0EF', none:   '#EF476F'
+    };
+    const color = colors[tier] || '#00B4D8';
+
+    // Greeting
+    const greetEl = document.getElementById('result-greeting');
+    if (greetEl && lead.nombres) {
+      greetEl.textContent = `¡Hola, ${lead.nombres}!`;
+    }
+
+    // Date tag
+    const dateEl = document.getElementById('result-date-tag');
+    if (dateEl && result.completedAt) {
+      const d = new Date(result.completedAt);
+      dateEl.textContent = `Evaluación del ${d.toLocaleDateString('es', { day:'2-digit', month:'long', year:'numeric' })}`;
+    }
+
+    // Score animation
+    animateScoreRing(score, color);
+    setTimeout(() => animateScoreNum(score), 400);
+
+    // Badge
+    const badgeWrap = document.getElementById('scholarship-badge-wrap');
+    if (badgeWrap) badgeWrap.innerHTML = renderBadge(tier, label, percentage);
+
+    // Motivational message
+    const msgEl = document.getElementById('motivational-msg');
+    if (msgEl) msgEl.textContent = getMotivationalMessage(tier);
+
+    // Violations warning
+    if (violations > 0) {
+      document.getElementById('violations-wrap').style.display = 'block';
+      document.getElementById('violations-num').textContent = violations;
+    }
+
+    // Section breakdown
+    if (result.bySection) renderBreakdown(result.bySection);
+
+    // CTA email
+    const ctaEmail = document.getElementById('cta-email');
+    if (ctaEmail && lead.correo) ctaEmail.textContent = lead.correo;
+
+    // Confetti for eligible tiers
+    if (['gold','silver','bronze','green','blue'].includes(tier)) {
+      setTimeout(() => launchConfetti(tier === 'gold' ? 160 : 80), 800);
+    }
+
+    // Check lottery
+    const userNumber = Storage.getTotalUsers();
+    if (Storage.isLotteryWinner(userNumber)) {
+      setTimeout(() => showLotteryOverlay(userNumber, lead.correo || ''), 2000);
+    }
+
+    // Clean session (keep history)
+    Storage.clearSession();
+  });
+
+</script>
+</body>
+</html>

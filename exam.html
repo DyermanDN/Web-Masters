@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Examen de Evaluación | OISOGlobal Becas</title>
+  <meta name="robots" content="noindex"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>"/>
+  <style>
+    /* Match light medical theme */
+    :root {
+      --teal:#0CC2CC; --teal-lt:#E0F9FA; --teal-md:#B2EEF0;
+      --navy:#1B4F72; --text:#1A202C; --text-md:#4A5568; --text-lt:#718096;
+      --white:#FFFFFF; --bg:#F7FCFD; --bg2:#EBF8FF;
+      --success:#38A169; --danger:#E53E3E; --warning:#F6AD18;
+      --font:'Plus Jakarta Sans','Inter',sans-serif;
+      --r:14px; --r-lg:20px; --r-xl:28px; --r-full:9999px;
+    }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); }
+    body.exam-running { overflow: hidden; }
+
+    #screen-camera, #screen-instructions {
+      overflow-y: auto; align-items: flex-start; padding-top: 80px; min-height: 100vh;
+    }
+    #screen-camera .screen-card, #screen-instructions .screen-card { margin: 0 auto 40px; }
+
+    /* Screen card light theme */
+    .screen { min-height:100vh;display:none;align-items:center;justify-content:center;padding:40px 24px;background:var(--bg); }
+    .screen.active { display:flex; }
+    .screen-card {
+      max-width:600px;width:100%;
+      background:var(--white);
+      border:1.5px solid rgba(12,194,204,.2);
+      border-radius:var(--r-xl);
+      padding:52px 44px;text-align:center;
+      box-shadow:0 8px 40px rgba(12,194,204,.10);
+    }
+    .screen-card h2 { font-size:1.8rem;font-weight:800;color:var(--text);margin-bottom:12px; }
+    .screen-card p { color:var(--text-md); }
+
+    /* Buttons light theme */
+    .btn { display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;font-family:var(--font);font-size:.95rem;font-weight:700;border:none;border-radius:var(--r-full);cursor:pointer;transition:.28s ease;text-decoration:none; }
+    .btn:active{transform:scale(.97)}
+    .btn-primary{background:var(--teal);color:var(--white);box-shadow:0 6px 20px rgba(12,194,204,.3);}
+    .btn-primary:hover{background:#09A0A9;box-shadow:0 10px 32px rgba(12,194,204,.45);transform:translateY(-2px);}
+    .btn-gold{background:#F6AD18;color:var(--white);font-weight:800;box-shadow:0 6px 20px rgba(246,173,24,.3);}
+    .btn-gold:hover{background:#E09910;transform:translateY(-2px);}
+    .btn-ghost{background:rgba(12,194,204,.08);border:1.5px solid rgba(12,194,204,.2);color:var(--teal);}
+    .btn-ghost:hover{background:rgba(12,194,204,.14);}
+    .btn-lg{padding:16px 40px;font-size:1rem;} .btn-sm{padding:9px 20px;font-size:.85rem;}
+    .btn-full{width:100%;justify-content:center;}
+    button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+
+    /* Rules list */
+    .rule-list{text-align:left;margin:24px 0;display:flex;flex-direction:column;gap:10px;}
+    .rule-item{display:flex;align-items:flex-start;gap:12px;background:var(--bg);border:1px solid #E2E8F0;border-radius:var(--r);padding:13px 16px;font-size:.9rem;color:var(--text-md);}
+    .rule-emoji{font-size:1.1rem;min-width:24px;}
+    strong{color:var(--text);}
+
+    .fullscreen-hint{display:flex;align-items:flex-start;gap:10px;background:#FFF9EB;border:1px solid rgba(246,173,24,.3);border-radius:var(--r);padding:12px 16px;font-size:.85rem;color:#7D5A10;margin:14px 0;text-align:left;}
+
+    /* Exam active */
+    #screen-exam{background:var(--bg);overflow:hidden;}
+    .exam-header{background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border-bottom:1px solid rgba(12,194,204,.15);box-shadow:0 2px 12px rgba(0,0,0,.06);padding:12px 0;position:sticky;top:0;z-index:100;}
+    .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+    .exam-header .container{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+    .exam-meta{display:flex;align-items:center;gap:14px;}
+    .section-badge{display:flex;align-items:center;gap:8px;padding:6px 16px;border-radius:var(--r-full);font-size:.78rem;font-weight:700;background:var(--teal-lt);border:1px solid var(--teal-md);color:var(--teal);}
+    .q-counter{font-size:.88rem;font-weight:600;color:var(--text-md);}
+    .q-counter span{color:var(--text);font-weight:800;}
+    .timer-wrap{display:flex;align-items:center;gap:8px;background:var(--teal-lt);border:1.5px solid var(--teal-md);padding:8px 18px;border-radius:var(--r-full);}
+    .timer-digits{font-size:1.3rem;font-weight:900;color:var(--teal);letter-spacing:.06em;font-variant-numeric:tabular-nums;min-width:58px;}
+    .timer-digits.urgent{color:var(--danger);animation:blink 1s ease-in-out infinite;}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+    .exam-progress{height:4px;background:#E2E8F0;}
+    .exam-progress-bar{height:100%;background:linear-gradient(90deg,var(--teal),var(--navy));border-radius:0 99px 99px 0;transition:width .6s ease;}
+    .exam-body{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 24px;}
+    #screen-exam{display:none;flex-direction:column;}
+    #screen-exam.active{display:flex;}
+
+    /* Camera */
+    .camera-pip{position:fixed;top:76px;right:18px;z-index:200;width:148px;height:110px;border-radius:var(--r);overflow:hidden;border:2px solid var(--teal);box-shadow:0 8px 24px rgba(12,194,204,.2);background:#000;}
+    .camera-pip video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);}
+    .cam-status{position:absolute;top:5px;left:5px;display:flex;align-items:center;gap:4px;font-size:.6rem;font-weight:700;color:var(--white);background:rgba(0,0,0,.5);padding:3px 8px;border-radius:99px;}
+    .cam-dot{width:5px;height:5px;background:#38A169;border-radius:50%;animation:blink 1.5s ease-in-out infinite;}
+    #cam-preview-screen{width:220px;height:165px;border-radius:var(--r);border:2px solid var(--teal);object-fit:cover;transform:scaleX(-1);margin:20px auto;display:block;background:#000;}
+
+    /* Questions */
+    .q-timer-wrap{display:flex;flex-direction:column;align-items:center;margin-bottom:24px;}
+    .q-timer-ring{position:relative;width:72px;height:72px;}
+    .q-timer-svg{transform:rotate(-90deg);width:72px;height:72px;}
+    .q-timer-bg{fill:none;stroke:#E2E8F0;stroke-width:6;}
+    .q-timer-fg{fill:none;stroke:var(--teal);stroke-width:6;stroke-linecap:round;stroke-dasharray:188.5;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear,stroke .3s;}
+    .q-timer-fg.urgent{stroke:var(--danger);}
+    .q-timer-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:.9rem;font-weight:800;color:var(--text);}
+    .question-card{background:var(--white);border:1.5px solid #E2E8F0;border-radius:var(--r-xl);padding:44px;max-width:760px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,.07);animation:slideUp .35s ease both;}
+    @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .question-num{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--teal);margin-bottom:12px;}
+    .question-text{font-size:1.25rem;font-weight:700;line-height:1.5;color:var(--text);margin-bottom:28px;}
+    .options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .option-btn{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--bg);border:1.5px solid #E2E8F0;border-radius:var(--r);cursor:pointer;text-align:left;font-family:var(--font);font-size:.9rem;color:var(--text-md);font-weight:500;width:100%;transition:.25s ease;}
+    .option-letter{width:32px;height:32px;min-width:32px;background:var(--teal-lt);border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:.78rem;color:var(--teal);transition:.25s ease;}
+    .option-btn:hover{background:var(--teal-lt);border-color:var(--teal);color:var(--text);}
+    .option-btn:hover .option-letter{background:var(--teal);color:var(--white);}
+    .option-btn.selected{background:var(--teal-lt);border-color:var(--teal);color:var(--text);}
+    .option-btn.selected .option-letter{background:var(--teal);color:var(--white);}
+    .option-btn.correct{background:#ECFDF5;border-color:#38A169;color:var(--text);}
+    .option-btn.correct .option-letter{background:#38A169;color:var(--white);}
+    .option-btn.wrong{background:#FEF2F2;border-color:#E53E3E;color:#A0AEC0;}
+    .option-btn.wrong .option-letter{background:#E53E3E;color:var(--white);}
+    .option-btn:disabled{cursor:default;}
+    @media(max-width:600px){.options-grid{grid-template-columns:1fr}.question-card{padding:24px 18px}}
+
+    /* Violation overlay */
+    .violation-overlay{position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:9999;display:none;place-items:center;text-align:center;padding:40px;backdrop-filter:blur(8px);}
+    .violation-overlay.show{display:grid;}
+    .violation-box{max-width:480px;}
+    .violation-icon{font-size:3.5rem;display:block;margin-bottom:18px;}
+    .violation-count{display:inline-flex;align-items:center;gap:6px;background:#FEF2F2;border:1px solid rgba(229,62,62,.3);color:var(--danger);padding:6px 16px;border-radius:99px;font-size:.82rem;font-weight:700;margin:12px 0;}
+    .violation-box h2{color:var(--text);margin-bottom:8px;}
+  </style>
+
+  <link rel="stylesheet" href="css/route-oiso.css?v=20260815-route1">
+  <link rel="stylesheet" href="css/brand-final.css?v=20260815-final1">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SCREEN 1 — PERMISOS DE CÁMARA
+══════════════════════════════════════════════════════════════════ -->
+<div class="screen active" id="screen-camera" role="main">
+  <div class="screen-card">
+    <span class="screen-icon">📷</span>
+    <h2 class="mb-16">Activar cámara</h2>
+    <p class="text-muted mb-24">
+      El examen requiere que tu cámara esté activa durante toda la evaluación.
+      Esto garantiza la integridad académica del proceso.
+    </p>
+
+    <video id="cam-preview-screen" autoplay muted playsinline></video>
+
+    <div id="cam-error" style="display:none; background:rgba(239,71,111,.12); border:1px solid rgba(239,71,111,.3); border-radius:var(--r); padding:16px; margin:16px 0; color:var(--danger); font-size:.9rem">
+      ⚠️ <strong>Cámara denegada.</strong> Debes permitir el acceso a la cámara en la configuración de tu navegador para continuar.
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:8px">
+      <button class="btn btn-primary btn-lg" id="cam-request-btn" onclick="requestCam()">
+        📷 Permitir cámara
+      </button>
+      <button class="btn btn-gold btn-lg" id="camera-ok-btn" onclick="goToInstructions()" disabled style="display:none">
+        Continuar al examen →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SCREEN 2 — INSTRUCCIONES
+══════════════════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-instructions" role="main">
+  <div class="screen-card" style="max-width:640px">
+    <span class="screen-icon">📋</span>
+    <h2 class="mb-8">Instrucciones del examen</h2>
+    <p class="text-muted mb-4" id="welcome-name" style="font-size:1rem"></p>
+
+    <div class="exam-status-card"><span><strong>Comprobaci&oacute;n lista</strong><br>C&aacute;mara, sesi&oacute;n y conexi&oacute;n verificadas.</span><span>20 preguntas &middot; 20 min</span></div>
+    <div class="fullscreen-hint">
+      🖥️ Al hacer clic en "Iniciar", se abrirá el <strong>modo pantalla completa</strong>. No lo cierres.
+    </div>
+
+    <div class="rule-list">
+      <div class="rule-item">
+        <span class="rule-emoji">⏱️</span>
+        <div><strong>20 minutos totales</strong> para responder las 20 preguntas. 1 minuto por pregunta.</div>
+      </div>
+      <div class="rule-item">
+        <span class="rule-emoji">📐🌍🧠</span>
+        <div>Las preguntas abarcan <strong>Razonamiento Matemático</strong>, <strong>Cultura General</strong> y <strong>Psicotécnico</strong>.</div>
+      </div>
+      <div class="rule-item">
+        <span class="rule-emoji">🚫</span>
+        <div><strong>No cambies de pestaña</strong> ni de ventana. Cada vez que lo hagas, se contará como infracción.</div>
+      </div>
+      <div class="rule-item">
+        <span class="rule-emoji">⚠️</span>
+        <div>Si superas <strong>3 infracciones</strong>, el examen se anula automáticamente.</div>
+      </div>
+      <div class="rule-item">
+        <span class="rule-emoji">📷</span>
+        <div>Tu <strong>cámara permanecerá activa</strong> en la esquina de la pantalla durante todo el examen.</div>
+      </div>
+      <div class="rule-item">
+        <span class="rule-emoji">✅</span>
+        <div>Al seleccionar una respuesta, <strong>avanzas automáticamente</strong> a la siguiente pregunta.</div>
+      </div>
+    </div>
+
+    <button class="btn btn-gold btn-lg btn-full" id="start-exam-btn" onclick="startExamNow()">
+      🚀 ¡Iniciar examen ahora!
+    </button>
+    <p class="text-muted text-center mt-8" style="font-size:.78rem">
+      Una vez iniciado, el cronómetro no se puede detener.
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SCREEN 3 — EXAMEN ACTIVO
+══════════════════════════════════════════════════════════════════ -->
+<div class="screen" id="screen-exam" role="main">
+
+  <header class="exam-header">
+    <div class="exam-progress">
+      <div class="exam-progress-bar" id="progress-bar" style="width:0%"></div>
+    </div>
+    <div class="container">
+      <div class="exam-meta">
+        <img src="assets/logo.jpg" alt="OISO" style="height:32px; border-radius:6px; opacity:.8"/>
+        <div class="section-badge">
+          <span id="section-badge-text">📐 Razonamiento Matemático</span>
+        </div>
+      </div>
+      <div class="q-counter" id="q-counter">
+        Pregunta <span>1</span> de <span>20</span>
+      </div>
+      <div class="timer-wrap">
+        <span class="timer-icon">⏱️</span>
+        <div class="timer-digits" id="main-timer">20:00</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Camera PIP -->
+  <div class="camera-pip" id="camera-pip" title="Cámara activa">
+    <video id="pip-video" autoplay muted playsinline></video>
+    <div class="cam-status">
+      <div class="cam-dot"></div>
+      EN VIVO
+    </div>
+  </div>
+
+  <!-- Exam Body -->
+  <div class="exam-body">
+    <div id="question-area" style="width:100%; max-width:760px">
+      <div class="exam-status-card"><span id="exam-save-status"><strong>Guardado autom&aacute;tico</strong><br>Tus respuestas se protegen en este dispositivo.</span><span id="exam-network-status">En l&iacute;nea</span></div>
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     OVERLAY — ADVERTENCIA DE INFRACCIÓN
+══════════════════════════════════════════════════════════════════ -->
+<div class="violation-overlay" id="violation-overlay" role="alertdialog" aria-modal="true">
+  <div class="violation-box">
+    <span class="violation-icon">⚠️</span>
+    <h2 style="color: var(--warning); margin-bottom: 12px">¡Atención!</h2>
+    <p class="text-muted mb-16" id="violation-msg" style="font-size:1.05rem">Cambiaste de ventana</p>
+    <div class="violation-count" id="violation-count">Infracción 1 de 3</div>
+    <p class="text-muted mb-32" style="font-size:.9rem">
+      Si acumulas 3 infracciones, el examen será anulado. Mantente en esta pantalla.
+    </p>
+    <div id="disqualified-msg" style="display:none; background:rgba(239,71,111,.12); border:1px solid rgba(239,71,111,.3); border-radius:var(--r); padding:20px; margin-bottom:24px; color:var(--danger)">
+      <strong>❌ Has sido descalificado/a.</strong><br/>Has superado el número máximo de infracciones.
+    </div>
+    <button class="btn btn-primary btn-lg" id="resume-btn" onclick="resumeExam()">
+      Entendido, volver al examen →
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/storage.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-api.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/results.js"></script>
+<script>
+/* ════════════════════════════════════════════════════════════════
+   EXAM ENGINE — self-contained, no module wrapper needed
+════════════════════════════════════════════════════════════════ */
+
+const TOTAL_TIME    = 20 * 60;   // 20 min
+const Q_TIME        = 60;        // 1 min por pregunta
+const MAX_VIOL      = 3;
+
+let questions       = [];
+let currentIndex    = 0;
+let answers         = {};
+let totalRemaining  = TOTAL_TIME;
+let qRemaining      = Q_TIME;
+let violations      = 0;
+let isRunning       = false;
+let answered        = false;
+let mainTimerID     = null;
+let qTimerID        = null;
+let isFinalizing    = false;
+
+/* ── Pantallas ──────────────────────────────────────────────── */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+}
+
+/* ── CÁMARA ─────────────────────────────────────────────────── */
+let camStream = null;
+
+async function requestCam() {
+  const reqBtn    = document.getElementById('cam-request-btn');
+  const okBtn     = document.getElementById('camera-ok-btn');
+  const previewEl = document.getElementById('cam-preview-screen');
+  const errorEl   = document.getElementById('cam-error');
+
+  reqBtn.textContent = '⏳ Solicitando...';
+  reqBtn.disabled    = true;
+
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 240 } },
+      audio: false
+    });
+    previewEl.srcObject = camStream;
+
+    reqBtn.style.display = 'none';
+    okBtn.style.display  = 'inline-flex';
+    okBtn.disabled       = false;          // ← habilitar botón
+    errorEl.style.display = 'none';
+  } catch (err) {
+    reqBtn.textContent  = '📷 Intentar de nuevo';
+    reqBtn.disabled     = false;
+    errorEl.style.display = 'block';
+  }
+}
+
+function goToInstructions() {
+  const lead = Storage.getLead();
+  if (lead) {
+    const el = document.getElementById('welcome-name');
+    if (el) el.textContent = `Hola ${lead.nombres}, estás a punto de comenzar tu evaluación.`;
+  }
+  showScreen('screen-instructions');
+}
+
+/* ── INICIAR EXAMEN ─────────────────────────────────────────── */
+function startExamNow() {
+  document.body.classList.add('exam-running'); // lock scroll during exam
+  showScreen('screen-exam');
+
+  // Conectar cámara al PIP
+  const pipVideo = document.getElementById('pip-video');
+  if (pipVideo && camStream) pipVideo.srcObject = camStream;
+
+  // Fullscreen
+  try {
+    const el = document.documentElement;
+    if (el.requestFullscreen)            el.requestFullscreen();
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  } catch(e) {}
+
+  // Cargar preguntas e iniciar
+  questions = getExamQuestions();
+  setupAntiCheat();
+  renderQuestion(0);
+  startTimers();
+}
+
+/* ── TIMERS ─────────────────────────────────────────────────── */
+function startTimers() {
+  isRunning = true;
+  Storage.saveStartTime(Date.now());
+
+  mainTimerID = setInterval(() => {
+    totalRemaining--;
+    updateMainTimer();
+    if (totalRemaining <= 0) finalizeExam(false);
+  }, 1000);
+
+  startQTimer();
+}
+
+function startQTimer() {
+  clearInterval(qTimerID);
+  qRemaining = Q_TIME;
+  answered   = false;
+  updateQTimer();
+
+  qTimerID = setInterval(() => {
+    qRemaining--;
+    updateQTimer();
+    if (qRemaining <= 0) {
+      clearInterval(qTimerID);
+      advanceQuestion();
+    }
+  }, 1000);
+}
+
+function pauseTimers() {
+  clearInterval(mainTimerID);
+  clearInterval(qTimerID);
+  isRunning = false;
+}
+
+function resumeTimers() {
+  isRunning = true;
+
+  mainTimerID = setInterval(() => {
+    totalRemaining--;
+    updateMainTimer();
+    if (totalRemaining <= 0) finalizeExam(false);
+  }, 1000);
+
+  qTimerID = setInterval(() => {
+    qRemaining--;
+    updateQTimer();
+    if (qRemaining <= 0) {
+      clearInterval(qTimerID);
+      advanceQuestion();
+    }
+  }, 1000);
+}
+
+function updateMainTimer() {
+  const m   = Math.floor(totalRemaining / 60);
+  const s   = totalRemaining % 60;
+  const el  = document.getElementById('main-timer');
+  if (el) {
+    el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    el.classList.toggle('urgent', totalRemaining <= 120);
+  }
+}
+
+function updateQTimer() {
+  const numEl = document.getElementById('q-timer-num');
+  const fgEl  = document.getElementById('q-timer-fg');
+  if (numEl) numEl.textContent = qRemaining;
+  if (fgEl) {
+    const circumference = 188.5;
+    fgEl.style.strokeDashoffset = circumference * (1 - qRemaining / Q_TIME);
+    fgEl.classList.toggle('urgent', qRemaining <= 10);
+  }
+}
+
+/* ── PREGUNTAS ──────────────────────────────────────────────── */
+function renderQuestion(idx) {
+  const q       = questions[idx];
+  const area    = document.getElementById('question-area');
+  if (!area || !q) return;
+
+  const section = SECTIONS.find(s => s.id === q.section) || SECTIONS[0];
+  const letters = ['A','B','C','D'];
+
+  // Header info
+  const ctr = document.getElementById('q-counter');
+  if (ctr) ctr.innerHTML = `Pregunta <span>${idx+1}</span> de <span>${questions.length}</span>`;
+
+  const badge = document.getElementById('section-badge-text');
+  if (badge) badge.textContent = `${section.icon} ${section.name}`;
+
+  const pb = document.getElementById('progress-bar');
+  if (pb) pb.style.width = `${(idx / questions.length) * 100}%`;
+
+  area.innerHTML = `
+    <div class="q-timer-wrap">
+      <div class="q-timer-ring">
+        <svg class="q-timer-svg" viewBox="0 0 80 80">
+          <circle class="q-timer-bg" cx="40" cy="40" r="30"/>
+          <circle id="q-timer-fg" class="q-timer-fg" cx="40" cy="40" r="30"/>
+        </svg>
+        <div class="q-timer-num" id="q-timer-num">60</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="question-num">Pregunta ${idx+1} · ${section.name}</div>
+      <div class="question-text">${q.question}</div>
+      <div class="options-grid" id="options-grid">
+        ${q.options.map((opt, i) => `
+          <button class="option-btn" id="opt-${i}" onclick="selectOption(${i})">
+            <span class="option-letter">${letters[i]}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  startQTimer();
+}
+
+function selectOption(optIdx) {
+  if (answered) return;
+  answered = true;
+  clearInterval(qTimerID);
+  answers[currentIndex] = optIdx;
+  Storage.saveAnswers(answers);
+
+  // Mostrar feedback visual
+  const q       = questions[currentIndex];
+  const buttons = document.querySelectorAll('.option-btn');
+  const letters = ['A','B','C','D'];
+
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.correct)                         btn.classList.add('correct');
+    else if (i === optIdx && optIdx !== q.correct) btn.classList.add('wrong');
+  });
+
+  // Avanzar automáticamente tras 1.4s
+  setTimeout(advanceQuestion, 1400);
+}
+
+function advanceQuestion() {
+  if (currentIndex + 1 < questions.length) {
+    currentIndex++;
+    renderQuestion(currentIndex);
+  } else {
+    finalizeExam(false);
+  }
+}
+
+/* ── ANTI-TRAMPAS ───────────────────────────────────────────── */
+function setupAntiCheat() {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && isRunning) triggerViolation('Cambiaste de pestaña');
+  });
+  window.addEventListener('blur', () => {
+    if (isRunning) triggerViolation('Cambiaste de ventana');
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && isRunning) {
+      triggerViolation('Saliste del modo pantalla completa');
+      try { document.documentElement.requestFullscreen(); } catch(e){}
+    }
+  });
+  document.addEventListener('contextmenu', e => { if (isRunning) e.preventDefault(); });
+  document.addEventListener('keydown', e => {
+    if (!isRunning) return;
+    const blocked = ['F12','F11','F5'];
+    if (blocked.includes(e.key)) { e.preventDefault(); return; }
+    if (e.ctrlKey && ['c','v','u','s','a','p','j','i'].includes(e.key.toLowerCase())) { e.preventDefault(); return; }
+    if (e.altKey && e.key === 'Tab') e.preventDefault();
+    if (e.metaKey) e.preventDefault();
+  });
+  document.addEventListener('copy',  e => { if (isRunning) e.preventDefault(); });
+  document.addEventListener('paste', e => { if (isRunning) e.preventDefault(); });
+}
+
+function triggerViolation(reason) {
+  violations++;
+  Storage.saveViolations(violations);
+  pauseTimers();
+
+  const overlay  = document.getElementById('violation-overlay');
+  const msgEl    = document.getElementById('violation-msg');
+  const countEl  = document.getElementById('violation-count');
+  const discEl   = document.getElementById('disqualified-msg');
+  const resumeEl = document.getElementById('resume-btn');
+
+  if (msgEl)   msgEl.textContent   = reason;
+  if (countEl) countEl.textContent = `Infracción ${violations} de ${MAX_VIOL}`;
+  if (overlay) overlay.classList.add('show');
+
+  if (violations >= MAX_VIOL) {
+    if (resumeEl) resumeEl.textContent = '❌ Finalizar examen anulado';
+    if (discEl)   discEl.style.display = 'block';
+  }
+}
+
+function resumeExam() {
+  if (violations >= MAX_VIOL) {
+    finalizeExam(true);
+    return;
+  }
+  const overlay = document.getElementById('violation-overlay');
+  if (overlay) overlay.classList.remove('show');
+  try { document.documentElement.requestFullscreen(); } catch(e){}
+  resumeTimers();
+}
+
+/* ── FINALIZACIÓN ───────────────────────────────────────────── */
+async function finalizeExam(disqualified) {
+  if (isFinalizing) return;
+  isFinalizing = true;
+  pauseTimers();
+  isRunning = false;
+
+  // Detener cámara
+  if (camStream) {
+    camStream.getTracks().forEach(t => t.stop());
+  }
+
+  // Salir fullscreen
+  try {
+    if (document.exitFullscreen) document.exitFullscreen();
+  } catch(e){}
+
+  // Guardar resultado
+  let result = processAndSaveResult(answers, questions);
+  if (disqualified) {
+    // Forzar nota 0 en resultado guardado
+    const lastResult = Storage.getLastResult();
+    if (lastResult) {
+      lastResult.score      = 0;
+      lastResult.percentage = 0;
+      lastResult.tier       = 'none';
+      lastResult.label      = 'No aplica (descalificado)';
+      localStorage.setItem('oiso_last_result', JSON.stringify(lastResult));
+      result = { ...result, score: 0, percentage: 0, tier: 'none', label: 'No aplica (descalificado)' };
+    }
+  }
+
+  try {
+    await SupabaseAPI.saveExamResult(result, answers, disqualified);
+    Storage.clearAnswers();
+    window.location.href = 'result.html';
+  } catch (error) {
+    isFinalizing = false;
+    const retry = window.confirm(
+      (error.message || 'No pudimos guardar tu resultado.') +
+      '\n\nTu avance sigue guardado en este dispositivo. Presiona Aceptar para reintentar.'
+    );
+    if (retry) finalizeExam(disqualified);
+  }
+}
+
+/* ── INIT ───────────────────────────────────────────────────── */
+window.addEventListener('DOMContentLoaded', async () => {
+  try {
+    const lead = await SupabaseAPI.getExamContext();
+    Storage.saveLead(lead);
+    Storage.saveViolations(0);
+  } catch (error) {
+    Storage.clearLead();
+    window.location.href = error?.code === 'AUTH_REQUIRED' ? 'login.html' : 'dashboard.html';
+  }
+});
+</script>
+<dialog id="exam-submit-dialog" class="portal-dialog"><div class="dialog-shell" style="max-width:520px;padding:30px"><h2>Enviar evaluaci&oacute;n</h2><p class="text-muted">Has respondido las 20 preguntas. Al enviar, tu resultado quedar&aacute; registrado y no podr&aacute;s modificarlo.</p><div style="display:flex;gap:12px;justify-content:flex-end;margin-top:24px"><button class="btn btn-primary" id="exam-submit-cancel" type="button">Volver</button><button class="btn btn-gold" id="exam-submit-confirm" type="button">Enviar y ver resultado &rarr;</button></div></div></dialog>
+<script src="js/exam-ux.js?v=20260815-route1"></script>
+
+</body>
+</html>

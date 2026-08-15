@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OISOGlobal | Becas de Posgrado en Ciencias de la Salud</title>
+  <meta name="description"
+    content="Evalúa tu aptitud y accede a becas de hasta el 100% en Maestrías en Ciencias de la Salud. OISOGlobal — Convenio con Medicarama para profesionales LATAM." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚕️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════════
+   OISOGlobal — Clean Medical Design (Behance Style)
+   Palette: White · Teal #0CC2CC · Navy #1B4F72 · Sky #EBF8FF
+═══════════════════════════════════════════════════════════════ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --teal: #0CC2CC;
+      --teal-dk: #09A0A9;
+      --teal-lt: #E0F9FA;
+      --teal-md: #B2EEF0;
+      --navy: #1B4F72;
+      --navy-lt: #2E86C1;
+      --text: #1A202C;
+      --text-md: #4A5568;
+      --text-lt: #718096;
+      --white: #FFFFFF;
+      --bg: #F7FCFD;
+      --bg2: #EBF8FF;
+      --gold: #F6AD18;
+      --gold-lt: #FEF3C7;
+      --success: #38A169;
+      --danger: #E53E3E;
+      --silver: #94A3B8;
+      --shadow-sm: 0 2px 12px rgba(12, 194, 204, .10);
+      --shadow: 0 8px 32px rgba(12, 194, 204, .14);
+      --shadow-lg: 0 20px 60px rgba(26, 79, 114, .12);
+      --r-sm: 10px;
+      --r: 16px;
+      --r-lg: 24px;
+      --r-xl: 32px;
+      --r-2xl: 48px;
+      --r-full: 9999px;
+      --font: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --dur: .28s;
+      --ease: cubic-bezier(.4, 0, .2, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--white);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* La misma landing adopta una identidad visual segun el area recomendada. */
+    body[data-theme="tecnologia"] { --teal:#5B5CF0; --teal-dk:#3730A3; --teal-lt:#EEEDFF; --teal-md:#C9C7FF; --navy:#172554; --navy-lt:#4338CA; --bg:#F7F7FF; --bg2:#EEF2FF; }
+    body[data-theme="negocios"]   { --teal:#D97706; --teal-dk:#9A4D05; --teal-lt:#FFF4DF; --teal-md:#F6CF91; --navy:#24324A; --navy-lt:#455A78; --bg:#FFFBF5; --bg2:#FFF7E8; }
+    body[data-theme="marketing"]  { --teal:#E83E8C; --teal-dk:#B42367; --teal-lt:#FFF0F7; --teal-md:#F8BBD8; --navy:#4A1942; --navy-lt:#7D2869; --bg:#FFF8FC; --bg2:#FFF0F7; }
+    body[data-theme="educacion"]  { --teal:#16A36A; --teal-dk:#087A4C; --teal-lt:#E9FAF2; --teal-md:#A9E8CB; --navy:#174936; --navy-lt:#26795A; --bg:#F6FCF9; --bg2:#EAF8F1; }
+    body[data-theme="arte"]       { --teal:#8B5CF6; --teal-dk:#6D28D9; --teal-lt:#F4EFFF; --teal-md:#D8C5FF; --navy:#35205F; --navy-lt:#6842A3; --bg:#FBF9FF; --bg2:#F5F0FF; }
+
+    body:not([data-theme="salud"]) .hero { background:radial-gradient(circle at 82% 28%,var(--teal-lt),transparent 31%),linear-gradient(135deg,#fff 0%,var(--bg) 55%,var(--bg2) 100%); }
+    body[data-theme="tecnologia"] .hero { background-image:radial-gradient(circle at 82% 25%,rgba(91,92,240,.20),transparent 27%),linear-gradient(rgba(91,92,240,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(91,92,240,.035) 1px,transparent 1px),linear-gradient(135deg,#fff,#f1f2ff);background-size:auto,28px 28px,28px 28px,auto; }
+    body[data-theme="negocios"] .hero { background:radial-gradient(circle at 80% 22%,rgba(217,119,6,.19),transparent 28%),linear-gradient(120deg,#fff 0%,#fffaf0 48%,#f5ead7 100%); }
+    body[data-theme="marketing"] .hero { background:radial-gradient(circle at 82% 25%,rgba(232,62,140,.20),transparent 29%),radial-gradient(circle at 5% 90%,rgba(255,184,94,.18),transparent 22%),linear-gradient(135deg,#fff,#fff2f9); }
+    body[data-theme="educacion"] .hero { background:radial-gradient(circle at 82% 25%,rgba(22,163,106,.18),transparent 29%),linear-gradient(135deg,#fff,#effbf5); }
+    body[data-theme="arte"] .hero { background:radial-gradient(circle at 82% 24%,rgba(139,92,246,.22),transparent 28%),radial-gradient(circle at 15% 85%,rgba(255,100,160,.13),transparent 25%),linear-gradient(135deg,#fff,#f8f3ff); }
+    body:not([data-theme="salud"]) .hero-bg-shape { width:460px;height:460px;border-radius:52% 48% 32% 68% / 42% 38% 62% 58%;opacity:.13;filter:blur(1px);transform:translateX(-42%) rotate(-8deg); }
+    body[data-theme="negocios"] .hero-bg-shape{border-radius:35px;transform:translateX(-42%) rotate(8deg);clip-path:polygon(0 100%,0 72%,24% 72%,24% 50%,48% 50%,48% 26%,72% 26%,72% 0,100% 0,100% 100%);}
+    body[data-theme="marketing"] .hero-bg-shape{border-radius:50%;transform:translateX(-42%) rotate(18deg);clip-path:polygon(0 42%,100% 0,78% 100%);}
+    body[data-theme="salud"] .hero-right::before{content:"";position:absolute;width:330px;height:330px;left:50%;top:42%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(12,194,204,.18);box-shadow:0 0 0 28px rgba(12,194,204,.05),0 0 0 64px rgba(12,194,204,.025);animation:healthPulse 4s ease-in-out infinite;}
+    body[data-theme="salud"] .float-card{background:rgba(255,255,255,.86);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);}
+
+    /* Escena tridimensional unica para cada ruta profesional */
+    .area-visual {
+      display:block;position:relative;z-index:2;width:430px;height:500px;
+      align-self:flex-end;margin-bottom:18px;border-radius:56px 56px 30px 30px;
+      background:linear-gradient(145deg,rgba(255,255,255,.96),var(--teal-lt));
+      border:1px solid rgba(255,255,255,.8);box-shadow:0 42px 90px rgba(26,79,114,.20),inset 0 1px 0 #fff;
+      overflow:hidden;perspective:900px;isolation:isolate;
+    }
+    .hero-doctor-img { display:none; }
+    body:not([data-theme="salud"]) .ecg-strip { display:none !important; }
+    .area-visual::before { content:"";position:absolute;inset:20px;border-radius:40px;background:radial-gradient(circle at 70% 18%,rgba(255,255,255,.9),transparent 30%),linear-gradient(145deg,transparent,rgba(255,255,255,.42));border:1px solid rgba(255,255,255,.7);z-index:-2; }
+    .area-visual::after { content:"";position:absolute;width:360px;height:90px;left:25px;bottom:24px;border-radius:50%;background:radial-gradient(ellipse,var(--teal-md),transparent 66%);filter:blur(8px);opacity:.65;z-index:-1; }
+    .area-visual-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transform:scale(1.025);transition:transform .8s var(--ease),filter .8s var(--ease);filter:saturate(1.03) contrast(1.02);}
+    .area-visual:hover .area-visual-image{transform:scale(1.07);filter:saturate(1.10) contrast(1.04);}
+    .area-visual-image-shade{position:absolute;inset:0;z-index:2;background:linear-gradient(to bottom,rgba(255,255,255,.02) 45%,rgba(15,24,60,.52) 100%);pointer-events:none;}
+    .scene-grid { position:absolute;inset:0;z-index:3;background-image:linear-gradient(rgba(255,255,255,.20) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.20) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to bottom,transparent,black 55%,transparent 88%);opacity:.22;transform:perspective(520px) rotateX(62deg) translateY(155px) scale(1.45);pointer-events:none; }
+    .scene-orbit { position:absolute;z-index:3;left:50%;top:48%;border:1.5px solid rgba(255,255,255,.42);border-radius:50%;transform-style:preserve-3d;animation:orbitSpin 9s linear infinite;pointer-events:none; }
+    .orbit-one { width:270px;height:118px;margin:-59px 0 0 -135px;transform:rotateX(68deg) rotateZ(-14deg); }
+    .orbit-two { width:205px;height:205px;margin:-102px 0 0 -102px;transform:rotateY(66deg) rotateZ(20deg);animation-direction:reverse;animation-duration:12s; }
+    .scene-core { display:none; }
+    .area-visual-icon { display:grid;place-items:center;width:100%;height:100%;font-size:4.9rem;filter:drop-shadow(0 14px 12px rgba(0,0,0,.16)); }
+    .scene-particle { position:absolute;z-index:4;width:16px;height:16px;border-radius:5px;background:linear-gradient(145deg,#fff,var(--teal));box-shadow:0 8px 18px rgba(0,0,0,.16);animation:particleFloat 4s ease-in-out infinite; }
+    .p1{left:54px;top:160px}.p2{right:52px;top:215px;animation-delay:-1.2s}.p3{right:90px;top:58px;animation-delay:-2.3s;width:11px;height:11px}.p4{left:105px;bottom:84px;animation-delay:-.7s;width:12px;height:12px}
+    .area-visual-label { position:absolute;z-index:5;left:30px;right:30px;bottom:28px;text-align:center;font-size:.72rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35); }
+    .visual-chip { position:absolute;z-index:5;background:rgba(255,255,255,.80);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:10px 14px;font-size:.69rem;font-weight:850;color:var(--navy);box-shadow:0 14px 30px rgba(25,35,70,.18);transform:translateZ(30px); }
+    .visual-chip.one { left:25px;top:42px;transform:rotate(-5deg); } .visual-chip.two { right:18px;top:116px;transform:rotate(6deg); } .visual-chip.three { left:26px;bottom:92px;transform:rotate(4deg); }
+    body[data-theme="tecnologia"] .scene-core{border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#9ca3ff 25%,var(--teal) 58%,var(--navy) 100%);box-shadow:0 0 0 18px rgba(91,92,240,.08),0 28px 60px rgba(55,48,163,.38);}
+    body[data-theme="tecnologia"] .area-visual-icon{font-size:4.2rem;filter:drop-shadow(0 0 16px rgba(255,255,255,.75));}
+    body[data-theme="negocios"] .scene-core{border-radius:20px 20px 52px 20px;transform:rotateX(12deg) rotateY(-20deg) rotateZ(-4deg);background:linear-gradient(145deg,#fff6dc,#e9a83b);}
+    body[data-theme="marketing"] .scene-core{border-radius:50% 40% 55% 35%;background:linear-gradient(145deg,#fff,#ff8fc4 55%,#c02672);transform:rotateX(8deg) rotateY(-18deg) rotateZ(12deg);}
+    body[data-theme="educacion"] .scene-core{border-radius:16px;transform:rotateX(18deg) rotateY(-19deg) rotateZ(-6deg);box-shadow:18px 20px 0 #a9e8cb,32px 36px 0 #68c99d,38px 48px 55px rgba(8,122,76,.25);}
+    body[data-theme="arte"] .scene-core{border-radius:58% 42% 63% 37% / 42% 58% 42% 58%;background:linear-gradient(145deg,#ffd2e8,#9d77ff 50%,#6530bb);transform:rotateX(10deg) rotateY(-13deg) rotateZ(18deg);}
+    body[data-theme="negocios"] .scene-grid{background-size:46px 46px;transform:perspective(520px) rotateX(68deg) translateY(170px) scale(1.5);}
+    body[data-theme="marketing"] .scene-orbit{border-style:dashed;border-width:2px;}
+    body[data-theme="arte"] .scene-particle{border-radius:50%;}
+    @keyframes coreFloat{0%,100%{translate:0 0}50%{translate:0 -14px}}
+    @keyframes particleFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(24deg)}}
+    @keyframes orbitSpin{to{rotate:360deg}}
+    @keyframes healthPulse{0%,100%{scale:1;opacity:.72}50%{scale:1.06;opacity:1}}
+
+    body:not([data-theme="salud"]) .process-card,body:not([data-theme="salud"]) .exam-card{border-color:var(--teal-md);box-shadow:0 18px 46px rgba(30,45,80,.07);}
+    body:not([data-theme="salud"]) .process-card:hover,body:not([data-theme="salud"]) .exam-card:hover{transform:translateY(-9px) rotateX(2deg);box-shadow:0 28px 56px rgba(30,45,80,.13);}
+
+    /* Todo el recorrido cambia de lenguaje visual, no solo la portada. */
+    body:not([data-theme="salud"]) #como-funciona,
+    body:not([data-theme="salud"]) #examenes,
+    body:not([data-theme="salud"]) .scholarship-section,
+    body:not([data-theme="salud"]) .form-section{position:relative;overflow:hidden;isolation:isolate;}
+    body:not([data-theme="salud"]) #como-funciona::before,
+    body:not([data-theme="salud"]) #examenes::before,
+    body:not([data-theme="salud"]) .scholarship-section::before,
+    body:not([data-theme="salud"]) .form-section::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;}
+    body:not([data-theme="salud"]) #como-funciona::after,
+    body:not([data-theme="salud"]) #examenes::after,
+    body:not([data-theme="salud"]) .scholarship-section::after,
+    body:not([data-theme="salud"]) .form-section::after{content:var(--area-symbol);position:absolute;z-index:-1;font-size:19rem;font-weight:900;line-height:1;color:var(--teal);opacity:.035;filter:blur(.2px);pointer-events:none;}
+    body:not([data-theme="salud"]) #como-funciona::after{right:-35px;top:30px;transform:rotate(12deg)}
+    body:not([data-theme="salud"]) #examenes::after{left:-40px;bottom:10px;transform:rotate(-12deg)}
+    body:not([data-theme="salud"]) .scholarship-section::after{right:-35px;top:100px;transform:rotate(8deg)}
+    body:not([data-theme="salud"]) .form-section::after{left:-25px;top:80px;transform:rotate(-8deg)}
+
+    body[data-theme="tecnologia"]{--area-symbol:"⌘"}
+    body[data-theme="tecnologia"] #como-funciona::before,body[data-theme="tecnologia"] #examenes::before,body[data-theme="tecnologia"] .scholarship-section::before,body[data-theme="tecnologia"] .form-section::before{background-image:linear-gradient(rgba(91,92,240,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(91,92,240,.055) 1px,transparent 1px),radial-gradient(circle at 78% 20%,rgba(91,92,240,.13),transparent 24%);background-size:32px 32px,32px 32px,auto;}
+    body[data-theme="negocios"]{--area-symbol:"↗"}
+    body[data-theme="negocios"] #como-funciona::before,body[data-theme="negocios"] #examenes::before,body[data-theme="negocios"] .scholarship-section::before,body[data-theme="negocios"] .form-section::before{background:repeating-linear-gradient(118deg,transparent 0 54px,rgba(217,119,6,.045) 55px 56px),radial-gradient(circle at 82% 16%,rgba(217,119,6,.12),transparent 25%);}
+    body[data-theme="marketing"]{--area-symbol:"◎"}
+    body[data-theme="marketing"] #como-funciona::before,body[data-theme="marketing"] #examenes::before,body[data-theme="marketing"] .scholarship-section::before,body[data-theme="marketing"] .form-section::before{background:radial-gradient(circle at 85% 18%,transparent 0 80px,rgba(232,62,140,.065) 81px 83px,transparent 84px 126px,rgba(232,62,140,.045) 127px 130px,transparent 131px),linear-gradient(135deg,#fff,rgba(255,240,247,.75));}
+    body[data-theme="educacion"]{--area-symbol:"A+"}
+    body[data-theme="educacion"] #como-funciona::before,body[data-theme="educacion"] #examenes::before,body[data-theme="educacion"] .scholarship-section::before,body[data-theme="educacion"] .form-section::before{background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(22,163,106,.05) 32px 33px),linear-gradient(90deg,transparent 0 8%,rgba(22,163,106,.07) 8% 8.2%,transparent 8.2%);}
+    body[data-theme="arte"]{--area-symbol:"✦"}
+    body[data-theme="arte"] #como-funciona::before,body[data-theme="arte"] #examenes::before,body[data-theme="arte"] .scholarship-section::before,body[data-theme="arte"] .form-section::before{background:radial-gradient(ellipse at 90% 0,rgba(139,92,246,.14),transparent 28%),radial-gradient(ellipse at 5% 100%,rgba(255,91,153,.11),transparent 24%),linear-gradient(135deg,#fff,#fbf7ff);}
+
+    body:not([data-theme="salud"]) .stats-band{background:linear-gradient(115deg,var(--navy),var(--teal-dk));position:relative;overflow:hidden;}
+    body:not([data-theme="salud"]) .stats-band::before{content:"";position:absolute;inset:-80%;background:conic-gradient(from 120deg,transparent,rgba(255,255,255,.08),transparent 22%);animation:bandSweep 9s linear infinite;}
+    body:not([data-theme="salud"]) .stats-band-grid>div{position:relative;padding:18px 10px;border:1px solid rgba(255,255,255,.10);border-radius:20px;background:rgba(255,255,255,.055);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15);}
+    body:not([data-theme="salud"]) .process-grid{perspective:1100px;}
+    body:not([data-theme="salud"]) .process-card{border:1px solid rgba(255,255,255,.9);background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,255,255,.72));backdrop-filter:blur(14px);box-shadow:18px 22px 55px rgba(28,38,70,.09),inset 0 1px 0 #fff;}
+    body:not([data-theme="salud"]) .process-card:nth-child(1){transform:rotateY(4deg) translateY(16px)}
+    body:not([data-theme="salud"]) .process-card:nth-child(2){transform:translateY(-8px)}
+    body:not([data-theme="salud"]) .process-card:nth-child(3){transform:rotateY(-4deg) translateY(16px)}
+    body:not([data-theme="salud"]) .process-icon,body:not([data-theme="salud"]) .exam-card-icon{box-shadow:10px 12px 24px rgba(30,45,80,.14),inset 0 1px 0 #fff;transform:rotate(-5deg);border:1px solid rgba(255,255,255,.9);}
+    body:not([data-theme="salud"]) .exam-grid{perspective:1000px;}
+    body:not([data-theme="salud"]) .exam-card{position:relative;overflow:hidden;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);}
+    body:not([data-theme="salud"]) .exam-card::after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-65px;bottom:-70px;background:var(--teal-lt);box-shadow:0 0 0 18px rgba(255,255,255,.55);}
+    body:not([data-theme="salud"]) .req-box{background:linear-gradient(135deg,var(--navy),var(--teal-dk));box-shadow:0 28px 70px rgba(25,35,70,.22);border:1px solid rgba(255,255,255,.12);}
+    body:not([data-theme="salud"]) .scholarship-box{border-color:var(--teal-md);box-shadow:0 30px 80px rgba(30,45,80,.11);transform:perspective(1200px) rotateX(1.2deg);}
+    body:not([data-theme="salud"]) .lottery-banner{background:linear-gradient(125deg,var(--navy),var(--teal-dk));box-shadow:0 28px 70px rgba(25,35,70,.20);}
+    body:not([data-theme="salud"]) .form-wrapper{position:relative;border-color:var(--teal-md);box-shadow:24px 32px 80px rgba(30,45,80,.13),inset 0 1px 0 #fff;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);}
+    body:not([data-theme="salud"]) .form-wrapper::before{content:"";position:absolute;width:90px;height:90px;right:-35px;top:-35px;border-radius:28px;background:linear-gradient(145deg,var(--teal-lt),var(--teal));box-shadow:0 18px 38px rgba(30,45,80,.16);transform:rotate(18deg);z-index:-1;}
+    @keyframes bandSweep{to{transform:rotate(360deg)}}
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--teal);
+      border-radius: 99px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -.03em;
+      color: var(--text);
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.025em;
+      color: var(--text);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--text-md);
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ── NAVBAR ──────────────────────────────────────────────────── */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0;
+      background: rgba(255, 255, 255, .94);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(12, 194, 204, .12);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, .05);
+      transition: all var(--dur) var(--ease);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .navbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .navbar-logo img {
+      height: 38px;
+      border-radius: 8px;
+    }
+
+    .logo-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -.02em;
+    }
+
+    .logo-tag {
+      font-size: .62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--teal);
+      background: var(--teal-lt);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .navbar-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .navbar-links a {
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--text-md);
+      text-decoration: none;
+      transition: color var(--dur) var(--ease);
+    }
+
+    .navbar-links a:hover {
+      color: var(--teal);
+    }
+
+    .navbar-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .mobile-menu-btn{display:none;width:44px;height:44px;border:1px solid var(--teal-md);border-radius:14px;background:var(--white);color:var(--navy);font-size:1.2rem;cursor:pointer;align-items:center;justify-content:center;}
+    :focus-visible{outline:3px solid color-mix(in srgb,var(--teal) 45%,transparent);outline-offset:3px;}
+
+    /* ── BUTTONS ─────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      font-family: var(--font);
+      font-size: .95rem;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--r-full);
+      cursor: pointer;
+      transition: all var(--dur) var(--ease);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(.97);
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: var(--white);
+      box-shadow: 0 6px 20px rgba(12, 194, 204, .35);
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-dk);
+      box-shadow: 0 10px 32px rgba(12, 194, 204, .5);
+      transform: translateY(-2px);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 6px 20px rgba(26, 79, 114, .25);
+    }
+
+    .btn-navy:hover {
+      background: #163D5A;
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--white);
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(246, 173, 24, .35);
+    }
+
+    .btn-gold:hover {
+      background: #E09910;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--teal);
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .btn-outline:hover {
+      background: var(--teal-lt);
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--teal);
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+    }
+
+    .btn-white:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+      transform: translateY(-2px);
+    }
+
+    .btn-lg {
+      padding: 16px 40px;
+      font-size: 1rem;
+    }
+
+    .btn-sm {
+      padding: 9px 20px;
+      font-size: .85rem;
+    }
+
+    .btn-full {
+      width: 100%;
+      justify-content: center;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* ── HERO ────────────────────────────────────────────────────── */
+    .hero {
+      padding: 110px 0 0;
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Decorative blob shapes */
+    .hero-blob-1 {
+      position: absolute;
+      top: -120px;
+      right: -80px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--teal-lt) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-blob-2 {
+      position: absolute;
+      bottom: -80px;
+      left: -120px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(12, 194, 204, .06) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Floating dots background */
+    .hero-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(12, 194, 204, .18) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse 70% 70% at 85% 30%, black 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    /* Left */
+    .hero-left {
+      padding: 40px 0 80px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--teal-lt);
+      border-radius: var(--r-full);
+      padding: 8px 18px;
+      margin-bottom: 28px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--teal);
+      border: 1px solid rgba(12, 194, 204, .25);
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--teal);
+      border-radius: 50%;
+      animation: eyebrowPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes eyebrowPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1
+      }
+
+      50% {
+        transform: scale(1.4);
+        opacity: .6
+      }
+    }
+
+    .hero-left h1 {
+      margin-bottom: 22px;
+    }
+
+    .hero-left h1 .teal {
+      color: var(--teal);
+    }
+
+    .hero-left p.lead {
+      font-size: 1.05rem;
+      color: var(--text-md);
+      max-width: 440px;
+      margin-bottom: 36px;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .hero-cta .btn-outline{display:inline-flex;}
+    .recommendation-card{display:none;max-width:560px;margin:0 0 24px;padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);border:1px solid var(--teal-md);box-shadow:0 16px 36px rgba(30,45,80,.09);align-items:center;gap:14px;}
+    .recommendation-card.show{display:flex;}
+    .recommendation-mark{width:48px;height:48px;min-width:48px;border-radius:15px;display:grid;place-items:center;background:var(--teal-lt);font-size:1.35rem;box-shadow:inset 0 1px #fff;}
+    .recommendation-kicker{display:block;color:var(--teal);font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;margin-bottom:3px;}
+    .recommendation-title{font-size:.95rem;font-weight:850;color:var(--navy);line-height:1.3;}
+    .recommendation-meta{font-size:.76rem;color:var(--text-lt);margin-top:3px;}
+
+    /* Trust badges */
+    .trust-bar {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--text-md);
+    }
+
+    .trust-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--teal-lt);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: .9rem;
+    }
+
+    /* Right: Doctor + floating cards */
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      height: 580px;
+    }
+
+    /* Teal background shape behind doctor */
+    .hero-bg-shape {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-40%);
+      width: 420px;
+      height: 480px;
+      background: linear-gradient(160deg, var(--teal) 0%, var(--teal-dk) 100%);
+      border-radius: 200px 200px 0 0;
+      z-index: 0;
+    }
+
+    .hero-doctor-img {
+      position: relative;
+      z-index: 2;
+      height: 520px;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 40px rgba(12, 194, 204, .25));
+      animation: doctorFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes doctorFloat {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-10px)
+      }
+    }
+
+    /* Floating stat cards */
+    .float-card {
+      position: absolute;
+      background: var(--white);
+      border-radius: var(--r-lg);
+      padding: 16px 20px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .12);
+      z-index: 10;
+      animation: cardFloat ease-in-out infinite;
+    }
+
+    @keyframes cardFloat {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-8px)
+      }
+    }
+
+    .fcard-1 {
+      top: 60px;
+      left: 0;
+      animation-duration: 4s;
+      animation-delay: 0s;
+    }
+
+    .fcard-2 {
+      bottom: 120px;
+      left: -20px;
+      animation-duration: 5s;
+      animation-delay: 1s;
+    }
+    .fcard-2{display:none;}
+    .trust-item:last-child{display:flex;}
+
+    .fcard-3 {
+      top: 100px;
+      right: 0;
+      animation-duration: 4.5s;
+      animation-delay: .5s;
+    }
+
+    .fcard-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .fcard-icon.teal {
+      background: var(--teal-lt);
+    }
+
+    .fcard-icon.gold {
+      background: var(--gold-lt);
+    }
+
+    .fcard-icon.navy {
+      background: #EBF2FA;
+    }
+
+    .fcard-label {
+      font-size: .72rem;
+      color: var(--text-lt);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .fcard-val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .fcard-sub {
+      font-size: .72rem;
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    /* ECG line in hero */
+    .ecg-strip {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      overflow: hidden;
+    }
+
+    .ecg-strip svg {
+      width: 200%;
+      animation: ecgScroll 4s linear infinite;
+    }
+
+    /* Firma animada propia de cada area (equivalente al ECG de Salud). */
+    .theme-motion{display:none;position:absolute;left:0;right:0;bottom:0;height:82px;overflow:hidden;z-index:3;pointer-events:none;mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);}
+    body:not([data-theme="salud"]) .theme-motion{display:block;}
+    .theme-motion i{position:absolute;display:block;will-change:transform,opacity;}
+
+    /* Tecnologia: paquetes de datos recorriendo una pista luminosa. */
+    body[data-theme="tecnologia"] .theme-motion::before{content:"";position:absolute;left:0;right:0;top:41px;height:1px;background:linear-gradient(90deg,transparent,var(--teal-md),var(--teal),var(--teal-md),transparent);box-shadow:0 0 14px rgba(91,92,240,.45);}
+    body[data-theme="tecnologia"] .theme-motion::after{content:"";position:absolute;top:34px;left:-8%;width:74px;height:15px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.9),var(--teal) 25%,transparent 72%);filter:blur(1px);animation:dataScan 4.6s linear infinite;}
+    body[data-theme="tecnologia"] .theme-motion i{left:calc((var(--i) - 1) * 6.66%);top:calc(37px - var(--h));width:9px;height:9px;border:2px solid var(--teal);border-radius:3px;background:var(--bg2);box-shadow:0 0 12px rgba(91,92,240,.42);animation:dataNode 2.2s ease-in-out infinite;animation-delay:calc(var(--i) * -.14s);}
+
+    /* Liderazgo: barras ascendentes con pulso de crecimiento. */
+    body[data-theme="negocios"] .theme-motion{background:linear-gradient(to top,rgba(217,119,6,.05),transparent);}
+    body[data-theme="negocios"] .theme-motion::after{content:"↗";position:absolute;right:9%;top:-5px;color:var(--teal);font-size:3.2rem;font-weight:900;filter:drop-shadow(0 8px 12px rgba(217,119,6,.25));animation:arrowLead 2.8s ease-in-out infinite;}
+    body[data-theme="negocios"] .theme-motion i{left:calc((var(--i) - 1) * 6.66%);bottom:0;width:4.1%;height:calc(8px + (var(--i) * 3.8px));max-height:72px;border-radius:7px 7px 0 0;background:linear-gradient(to top,var(--teal-dk),#f7bf66);box-shadow:inset 0 1px rgba(255,255,255,.5),0 -8px 18px rgba(217,119,6,.12);transform-origin:bottom;animation:barRise 2.7s ease-in-out infinite;animation-delay:calc(var(--i) * -.10s);}
+
+    /* Marketing: onda de alcance y audiencia. */
+    body[data-theme="marketing"] .theme-motion::before{content:"";position:absolute;inset:9px 0;background:radial-gradient(circle at 50% 50%,transparent 0 20px,rgba(232,62,140,.12) 21px 22px,transparent 23px 38px,rgba(232,62,140,.08) 39px 40px,transparent 41px);background-size:130px 70px;animation:reachFlow 5s linear infinite;}
+    body[data-theme="marketing"] .theme-motion i{left:calc((var(--i) - 1) * 6.66%);top:50%;width:7px;height:var(--h);border-radius:99px;background:linear-gradient(#ff91c4,var(--teal-dk));box-shadow:0 0 14px rgba(232,62,140,.30);transform:translateY(-50%);animation:soundWave 1.8s ease-in-out infinite;animation-delay:calc(var(--i) * -.11s);}
+
+    /* Educacion: paginas que avanzan como una ruta de aprendizaje. */
+    body[data-theme="educacion"] .theme-motion i{left:calc((var(--i) - 1) * 7.1% - 30px);top:34px;width:76px;height:20px;border-radius:5px;background:linear-gradient(160deg,#fff 0 48%,var(--teal-lt) 49% 100%);border:1px solid var(--teal-md);box-shadow:8px 8px 15px rgba(8,122,76,.10);transform:skewX(-18deg) rotate(-4deg);animation:pageTravel 5.4s linear infinite;animation-delay:calc(var(--i) * -.25s);}
+    body[data-theme="educacion"] .theme-motion i:nth-child(3n+2){top:42px}body[data-theme="educacion"] .theme-motion i:nth-child(3n){top:50px}
+    body[data-theme="educacion"] .theme-motion::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:linear-gradient(90deg,transparent,var(--teal-md),transparent);}
+
+    /* Arte: formas organicas que cambian y flotan. */
+    body[data-theme="arte"] .theme-motion i{left:calc((var(--i) - 1) * 6.66%);top:26px;width:var(--h);height:var(--h);background:linear-gradient(145deg,#ffb1cf,var(--teal),var(--navy-lt));opacity:.52;filter:blur(.2px);animation:artMorph 4.2s ease-in-out infinite;animation-delay:calc(var(--i) * -.19s);}
+    body[data-theme="arte"] .theme-motion i:nth-child(4n+2){top:33px}body[data-theme="arte"] .theme-motion i:nth-child(4n+3){top:40px}body[data-theme="arte"] .theme-motion i:nth-child(4n){top:47px}
+
+    @keyframes dataScan{to{left:108%}}
+    @keyframes dataNode{0%,100%{transform:translateY(7px) rotate(0);opacity:.38}50%{transform:translateY(-10px) rotate(45deg);opacity:1}}
+    @keyframes barRise{0%,100%{transform:scaleY(.38);opacity:.5}50%{transform:scaleY(1);opacity:1}}
+    @keyframes arrowLead{0%,100%{transform:translate(0,8px)}50%{transform:translate(12px,-6px)}}
+    @keyframes reachFlow{to{background-position:130px 0}}
+    @keyframes soundWave{0%,100%{transform:translateY(-50%) scaleY(.35);opacity:.45}50%{transform:translateY(-50%) scaleY(1);opacity:1}}
+    @keyframes pageTravel{0%{translate:-40px 8px;opacity:0}20%,80%{opacity:.9}100%{translate:120px -12px;opacity:0}}
+    @keyframes artMorph{0%,100%{transform:translateY(8px) rotate(0);border-radius:62% 38% 55% 45%}50%{transform:translateY(-15px) rotate(120deg);border-radius:35% 65% 30% 70%}}
+    @media(prefers-reduced-motion:reduce){.theme-motion i,.theme-motion::after{animation:none!important}.theme-motion{opacity:.55}}
+
+    @keyframes ecgScroll {
+      0% {
+        transform: translateX(0)
+      }
+
+      100% {
+        transform: translateX(-50%)
+      }
+    }
+
+    /* ── SECTION COMMON ──────────────────────────────────────────── */
+    section {
+      padding: 100px 0;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--teal);
+      background: var(--teal-lt);
+      border: 1px solid var(--teal-md);
+      padding: 5px 14px;
+      border-radius: var(--r-full);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      color: var(--text-md);
+      font-size: 1rem;
+      max-width: 560px;
+    }
+
+    .text-center .section-desc {
+      margin: 0 auto;
+    }
+
+    /* ── STATS BAND ──────────────────────────────────────────────── */
+    .stats-band {
+      background: var(--navy);
+      padding: 48px 0;
+    }
+
+    .stats-band-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+
+    .stat-band-num {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--white);
+      display: block;
+    }
+
+    .stat-band-label {
+      font-size: .85rem;
+      color: rgba(255, 255, 255, .6);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .stat-band-divider {
+      width: 1px;
+      background: rgba(255, 255, 255, .1);
+      align-self: stretch;
+    }
+
+    /* ── PROCESS CARDS ───────────────────────────────────────────── */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 56px;
+    }
+
+    .process-card {
+      background: var(--white);
+      border: 1.5px solid #E2E8F0;
+      border-radius: var(--r-xl);
+      padding: 36px 28px;
+      position: relative;
+      transition: all var(--dur) var(--ease);
+      overflow: hidden;
+    }
+
+    .process-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--teal), var(--navy-lt));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s var(--ease);
+    }
+
+    .process-card:hover {
+      border-color: var(--teal-md);
+      box-shadow: var(--shadow);
+      transform: translateY(-6px);
+    }
+
+    .process-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .process-num {
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: rgba(12, 194, 204, .12);
+      line-height: 1;
+      margin-bottom: 16px;
+      letter-spacing: -.04em;
+    }
+
+    .process-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--teal-lt);
+      border-radius: var(--r);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+    }
+
+    .process-card h3 {
+      margin-bottom: 10px;
+    }
+
+    /* ── EXAM SECTIONS ───────────────────────────────────────────── */
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .exam-card {
+      background: var(--white);
+      border: 1.5px solid #E2E8F0;
+      border-radius: var(--r-xl);
+      padding: 32px 24px;
+      transition: all var(--dur) var(--ease);
+    }
+
+    .exam-card:hover {
+      border-color: var(--teal);
+      box-shadow: var(--shadow);
+      transform: translateY(-5px);
+    }
+
+    .exam-card-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    .icon-teal {
+      background: var(--teal-lt);
+    }
+
+    .icon-navy {
+      background: #EBF2FA;
+    }
+
+    .icon-gold {
+      background: var(--gold-lt);
+    }
+
+    .exam-tag {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-lt);
+      padding: 4px 12px;
+      border-radius: var(--r-full);
+      margin-top: 16px;
+    }
+
+    /* ── REQUIREMENTS BOX ────────────────────────────────────────── */
+    .req-box {
+      background: var(--navy);
+      border-radius: var(--r-xl);
+      padding: 48px;
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .req-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: rgba(255, 255, 255, .06);
+      border-radius: var(--r);
+      padding: 18px 20px;
+      transition: all var(--dur) var(--ease);
+    }
+
+    .req-item:hover {
+      background: rgba(255, 255, 255, .10);
+    }
+
+    .req-item-icon {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      background: rgba(12, 194, 204, .15);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .req-item h4 {
+      font-size: .9rem;
+      color: var(--white);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .req-item p {
+      font-size: .82rem;
+      color: rgba(255, 255, 255, .55);
+      line-height: 1.6;
+    }
+
+    /* ── SCHOLARSHIP TABLE ───────────────────────────────────────── */
+    .scholarship-section {
+      background: var(--bg);
+    }
+
+    .scholarship-box {
+      background: var(--white);
+      border-radius: var(--r-2xl);
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, .06);
+      border: 1.5px solid #E2E8F0;
+    }
+
+    .scholarship-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .scholarship-table thead tr {
+      background: var(--navy);
+    }
+
+    .scholarship-table th {
+      padding: 18px 24px;
+      text-align: left;
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: rgba(255, 255, 255, .8);
+    }
+
+    .scholarship-table td {
+      padding: 16px 24px;
+      font-size: .92rem;
+      border-bottom: 1px solid #F1F5F9;
+      color: var(--text);
+    }
+
+    .scholarship-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .scholarship-table tbody tr:hover {
+      background: #F8FCFF;
+    }
+    .scholarship-box.compact .scholarship-table tbody tr:nth-child(n+4){display:none;}
+    .table-toggle{display:flex;margin:18px auto 0;padding:10px 18px;border:1px solid var(--teal-md);border-radius:99px;background:var(--white);color:var(--teal-dk);font:700 .84rem var(--font);cursor:pointer;}
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: var(--r-full);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .badge-gold {
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    .badge-silver {
+      background: #F1F5F9;
+      color: #475569;
+    }
+
+    .badge-bronze {
+      background: #FEF0E6;
+      color: #9A3412;
+    }
+
+    .badge-green {
+      background: #ECFDF5;
+      color: #065F46;
+    }
+
+    .badge-blue {
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+
+    .badge-none {
+      background: #FEF2F2;
+      color: #991B1B;
+    }
+
+    /* ── LOTTERY BANNER ──────────────────────────────────────────── */
+    .lottery-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, #1A6B8A 100%);
+      border-radius: var(--r-xl);
+      padding: 48px 40px;
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .lottery-banner::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      background: rgba(12, 194, 204, .12);
+      border-radius: 50%;
+    }
+
+    .lottery-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      left: -40px;
+      width: 160px;
+      height: 160px;
+      background: rgba(255, 255, 255, .05);
+      border-radius: 50%;
+    }
+
+    .lottery-icon {
+      font-size: 4rem;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lottery-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .lottery-text h3 {
+      font-size: 1.6rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .lottery-text p {
+      color: rgba(255, 255, 255, .75);
+      max-width: 500px;
+    }
+
+    .lottery-text .gold-hl {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ── FORM SECTION ────────────────────────────────────────────── */
+    .form-section {
+      background: linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%);
+    }
+
+    .form-wrapper {
+      max-width: 700px;
+      margin: 56px auto 0;
+      background: var(--white);
+      border-radius: var(--r-2xl);
+      padding: 52px 48px;
+      box-shadow: 0 8px 48px rgba(0, 0, 0, .08);
+      border: 1.5px solid rgba(12, 194, 204, .15);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-label {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: .01em;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      min-height:52px;padding: 14px 16px;
+      background: var(--bg);
+      border: 1.5px solid #E2E8F0;
+      border-radius: var(--r);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: .95rem;
+      transition: all var(--dur) var(--ease);
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .form-input::placeholder {
+      color: #A0AEC0;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      border-color: var(--teal);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(12, 194, 204, .12);
+    }
+
+    .form-input.error {
+      border-color: var(--danger);
+    }
+
+    .form-select-wrap {
+      position: relative;
+    }
+
+    .form-select-wrap::after {
+      content: '▾';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #A0AEC0;
+      pointer-events: none;
+      font-size: .85rem;
+    }
+
+    .input-error {
+      font-size: .75rem;
+      color: var(--danger);
+      display: none;
+    }
+
+    .input-error.show {
+      display: block;
+    }
+    .form-server-message { display:none; margin-top:14px; padding:14px 16px; border-radius:14px; font-size:.84rem; line-height:1.5; font-weight:700; text-align:left; }
+    .form-server-message.show { display:block; }
+    .form-server-message.error { color:#9b2c2c; background:#fff5f5; border:1px solid #feb2b2; }
+    .form-server-message.info { color:#195067; background:#effcfd; border:1px solid var(--teal-md); }
+    .form-input.valid,.form-select.valid{border-color:var(--success);background:#F3FFF9;box-shadow:inset 0 0 0 1px rgba(56,161,105,.08);}
+    .form-time-note{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:7px 12px;border-radius:99px;background:var(--teal-lt);color:var(--navy);font-size:.78rem;font-weight:750;}
+    .details-disclosure{margin:30px auto 0;max-width:860px;border:1px solid var(--teal-md);border-radius:20px;background:rgba(255,255,255,.78);overflow:hidden;}
+    .details-disclosure summary{cursor:pointer;padding:18px 22px;font-weight:800;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center;}
+    .details-disclosure summary::after{content:"＋";color:var(--teal);font-size:1.25rem;}.details-disclosure[open] summary::after{content:"−";}
+    .details-content{padding:0 22px 22px;color:var(--text-md);font-size:.9rem;line-height:1.7;}
+    .divider{display:none;}
+
+    /* ── FOOTER ──────────────────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      padding: 64px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 56px;
+      margin-bottom: 48px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo img {
+      height: 36px;
+      border-radius: 8px;
+    }
+
+    .footer-logo-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .footer-desc {
+      font-size: .88rem;
+      color: rgba(255, 255, 255, .5);
+      line-height: 1.75;
+      max-width: 260px;
+    }
+
+    .footer-col-title {
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: rgba(255, 255, 255, .4);
+      margin-bottom: 18px;
+    }
+
+    .footer-link {
+      display: block;
+      font-size: .9rem;
+      color: rgba(255, 255, 255, .6);
+      text-decoration: none;
+      margin-bottom: 12px;
+      transition: color var(--dur) var(--ease);
+    }
+
+    .footer-link:hover {
+      color: var(--teal);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: .82rem;
+      color: rgba(255, 255, 255, .35);
+    }
+
+    .footer-teal {
+      color: var(--teal);
+    }
+
+    /* ── EXAM PAGE SCREENS ───────────────────────────────────────── */
+    body.exam-running {
+      overflow: hidden;
+    }
+
+    .screen {
+      min-height: 100vh;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      background: var(--bg);
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    #screen-camera,
+    #screen-instructions {
+      overflow-y: auto;
+      align-items: flex-start;
+      padding-top: 80px;
+    }
+
+    .screen-card {
+      max-width: 600px;
+      width: 100%;
+      background: var(--white);
+      border: 1.5px solid rgba(12, 194, 204, .18);
+      border-radius: var(--r-2xl);
+      padding: 52px 44px;
+      text-align: center;
+      margin: 0 auto 40px;
+      box-shadow: 0 12px 48px rgba(12, 194, 204, .10);
+    }
+
+    .screen-icon {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .screen-card h2 {
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .screen-card p {
+      color: var(--text-md);
+    }
+
+    /* ── UTILS ───────────────────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #E2E8F0, transparent);
+      margin: 0;
+    }
+
+    .mt-40 {
+      margin-top: 40px
+    }
+
+    .mb-8 {
+      margin-bottom: 8px
+    }
+
+    .mb-16 {
+      margin-bottom: 16px
+    }
+
+    .mb-24 {
+      margin-bottom: 24px
+    }
+
+    .mb-32 {
+      margin-bottom: 32px
+    }
+
+    .mb-48 {
+      margin-bottom: 48px
+    }
+
+    .mt-8 {
+      margin-top: 8px
+    }
+
+    .mt-16 {
+      margin-top: 16px
+    }
+
+    /* ── ANIMATIONS ──────────────────────────────────────────────── */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    .anim-1 {
+      animation: fadeInUp .6s ease both;
+    }
+
+    .anim-2 {
+      animation: fadeInUp .6s .15s ease both;
+    }
+
+    .anim-3 {
+      animation: fadeInUp .6s .3s ease both;
+    }
+
+    .anim-4 {
+      animation: fadeInUp .6s .45s ease both;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────────── */
+    @media(max-width:960px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+        padding: 20px 0 0
+      }
+
+      .hero-right {
+        display: none
+      }
+
+      .hero-right { display:flex;height:440px;order:2;transform:scale(.86);margin:-30px auto -36px;width:100%; }
+      .area-visual { align-self:center;margin:0; }
+      .float-card { display:none; }
+
+      .hero-left {
+        padding: 20px 0 60px;
+        text-align: center
+      }
+
+      .hero-left p.lead,
+      .hero-cta,
+      .trust-bar {
+        justify-content: center;
+        text-align: center
+      }
+
+      .stats-band-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .process-grid,
+      .exam-grid {
+        grid-template-columns: 1fr
+      }
+
+      .req-box {
+        grid-template-columns: 1fr
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px
+      }
+
+      .lottery-banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px
+      }
+      .navbar-links,.navbar-actions{display:none!important}.mobile-menu-btn{display:flex}.navbar-inner{height:64px}.navbar-logo img{height:32px}.logo-name{font-size:1.05rem}
+      .navbar-links.mobile-open{display:flex!important;position:absolute;top:64px;left:16px;right:16px;flex-direction:column;gap:0;padding:10px;background:rgba(255,255,255,.98);border:1px solid var(--teal-md);border-radius:18px;box-shadow:0 20px 50px rgba(20,30,55,.16)}
+      .navbar-links.mobile-open li{width:100%}.navbar-links.mobile-open a{display:block;padding:13px 14px;width:100%}
+      .recommendation-card{margin-left:auto;margin-right:auto;text-align:left}.hero-cta{margin-bottom:28px}.trust-bar{gap:12px}.trust-item{font-size:.78rem}
+      body:not([data-theme="salud"]) .process-card:nth-child(n){transform:none}.process-grid{gap:16px}.stats-band-grid{gap:12px}.stats-band{padding:24px 0}.stat-band-num{font-size:1.8rem}
+    }
+
+    @media(max-width:640px) {
+      .hero-right { height:360px;transform:scale(.70);margin:-46px auto -68px; }
+      .form-grid {
+        grid-template-columns: 1fr
+      }
+
+      .form-wrapper {
+        padding: 32px 24px
+      }
+
+      h1 {
+        font-size: 2rem
+      }
+
+      section {
+        padding: 72px 0
+      }
+      .container{padding:0 20px}.logo-tag{display:none}.hero-left{padding-top:10px}.hero-eyebrow{font-size:.71rem;padding:7px 12px;margin-bottom:20px}.hero-left p.lead{font-size:.95rem;line-height:1.65}.hero-cta .btn{width:100%;min-height:52px}.trust-bar{display:grid;grid-template-columns:1fr 1fr}.trust-item:last-child{grid-column:1/-1;justify-content:center}.recommendation-card{padding:14px}.stats-band-grid{grid-template-columns:1fr 1fr}.stats-band-grid>div{padding:12px 6px!important}.stat-band-label{font-size:.72rem}.form-wrapper{padding:28px 20px;border-radius:28px}.scholarship-table,.scholarship-table tbody,.scholarship-table tr,.scholarship-table td{display:block}.scholarship-table thead{display:none}.scholarship-table tr{padding:16px;border-bottom:1px solid #eef1f4}.scholarship-table td{border:0;padding:5px 8px}.scholarship-table td::before{content:attr(data-label);display:block;color:var(--text-lt);font-size:.68rem;text-transform:uppercase;font-weight:800;letter-spacing:.06em;margin-bottom:2px}.theme-motion{height:58px}.area-visual{width:390px;height:455px}
+    }
+  </style>
+</head>
+
+<body data-theme="salud">
+
+  <!-- ══ NAVBAR ════════════════════════════════════════════════════ -->
+  <nav id="navbar" role="navigation">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="#inicio" class="navbar-logo">
+          <img src="assets/lugu.png" alt="OISOGlobal" />
+          <div>
+            <div class="logo-name">OISOGlobal</div>
+            <div class="logo-tag" id="area-logo-tag">Programas · Becas · LATAM</div>
+          </div>
+        </a>
+        <ul class="navbar-links" id="navbar-links" style="display:flex">
+          <li><a href="#programas">Programas</a></li>
+          <li><a href="#como-funciona">¿Cómo funciona?</a></li>
+          <li><a href="#examenes">Exámenes</a></li>
+          <li><a href="#becas">Becas</a></li>
+        </ul>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navbar-links">☰</button>
+        <div class="navbar-actions">
+          <a href="index.html" class="btn btn-primary btn-sm">Descubrir Maestría →</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══════════════════════════════════════════════════════ -->
+  <section class="hero" id="inicio">
+    <div class="hero-blob-1"></div>
+    <div class="hero-blob-2"></div>
+    <div class="hero-dots"></div>
+
+    <div class="container">
+      <div class="hero-layout">
+
+        <!-- Left: Text -->
+        <div class="hero-left">
+          <div class="hero-eyebrow anim-1"><span class="eyebrow-dot"></span>Formación internacional · Programas para LATAM</div>
+
+          <h1 class="anim-2" id="area-hero-title">Programas que<br><span class="teal">impulsan tu</span><br>carrera</h1>
+
+          <p class="lead anim-3" id="area-hero-lead">Explora programas de formación internacional en distintas áreas profesionales y descubre una ruta académica alineada con tus objetivos.</p>
+
+          <div class="recommendation-card" id="recommendation-card">
+            <div class="recommendation-mark" id="recommendation-mark">🎓</div>
+            <div><span class="recommendation-kicker">Recomendación para ti</span><div class="recommendation-title" id="recommendation-title"></div><div class="recommendation-meta" id="recommendation-meta"></div></div>
+          </div>
+
+          <div class="hero-cta anim-4"><a href="#programas" class="btn btn-primary btn-lg" id="hero-cta-btn">Explorar programas →</a><a href="#formulario" class="btn btn-outline btn-lg" id="hero-becas-btn">¿Puedo aplicar a una beca? →</a></div>
+
+          <div class="trust-bar anim-4">
+            <div class="trust-item"><div class="trust-icon">🎓</div><span><strong>6 áreas</strong> de formación</span></div>
+            <div class="trust-item"><div class="trust-icon">🌐</div><span>Modalidad <strong>100% online</strong></span></div>
+            <div class="trust-item"><div class="trust-icon">🏅</div><span>Becas de hasta el <strong>100%</strong></span></div>
+          </div>
+
+          <!-- ECG strip -->
+          <div class="ecg-strip">
+            <svg viewBox="0 0 800 60" preserveAspectRatio="none" style="opacity:.35">
+              <polyline
+                points="0,30 60,30 80,30 95,6 110,54 125,18 140,30 220,30 240,30 255,6 270,54 285,18 300,30 380,30 400,30 415,6 430,54 445,18 460,30 540,30 560,30 575,6 590,54 605,18 620,30 700,30 720,30 735,6 750,54 765,18 800,30"
+                fill="none" stroke="url(#ecgHero)" stroke-width="2" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="ecgHero" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="transparent" />
+                  <stop offset="20%" stop-color="#0CC2CC" />
+                  <stop offset="80%" stop-color="#1B4F72" />
+                  <stop offset="100%" stop-color="transparent" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div class="theme-motion" aria-hidden="true">
+            <i style="--i:1;--h:10px"></i><i style="--i:2;--h:24px"></i><i style="--i:3;--h:38px"></i>
+            <i style="--i:4;--h:18px"></i><i style="--i:5;--h:46px"></i><i style="--i:6;--h:28px"></i>
+            <i style="--i:7;--h:56px"></i><i style="--i:8;--h:32px"></i><i style="--i:9;--h:44px"></i>
+            <i style="--i:10;--h:20px"></i><i style="--i:11;--h:50px"></i><i style="--i:12;--h:34px"></i>
+            <i style="--i:13;--h:42px"></i><i style="--i:14;--h:22px"></i><i style="--i:15;--h:52px"></i>
+          </div>
+        </div>
+
+        <!-- Right: Doctor image + floating cards -->
+        <div class="hero-right">
+          <div class="hero-bg-shape"></div>
+          <img src="assets/doctor.jpg" alt="Profesional de salud OISOGlobal" class="hero-doctor-img" />
+          <div class="area-visual" id="area-visual" aria-hidden="true">
+            <img class="area-visual-image" id="area-visual-image" src="assets/scene-health-3d.webp" alt="Composición tridimensional del área recomendada" width="1200" height="1200" decoding="async" fetchpriority="high" />
+            <div class="area-visual-image-shade"></div>
+            <div class="scene-grid"></div>
+            <div class="scene-orbit orbit-one"></div>
+            <div class="scene-orbit orbit-two"></div>
+            <i class="scene-particle p1"></i><i class="scene-particle p2"></i><i class="scene-particle p3"></i><i class="scene-particle p4"></i>
+            <span class="visual-chip one" id="visual-chip-1">Innovacion</span>
+            <span class="visual-chip two" id="visual-chip-2">Futuro</span>
+            <div class="scene-core"><div class="area-visual-icon" id="area-visual-icon">💻</div></div>
+            <span class="visual-chip three" id="visual-chip-3">Impacto</span>
+            <div class="area-visual-label" id="area-visual-label">Tecnologia y Datos</div>
+          </div>
+
+          <!-- Floating card 1: Beca -->
+          <div class="float-card fcard-1">
+            <div class="fcard-icon gold">🏆</div>
+            <div class="fcard-label">Beca máxima</div>
+            <div class="fcard-val">100%</div>
+            <div class="fcard-sub">Score 19–20 pts</div>
+          </div>
+
+          <!-- Floating card 2: Postulantes -->
+          <div class="float-card fcard-2">
+            <div class="fcard-icon teal" id="area-float-icon">👩‍⚕️</div>
+            <div class="fcard-label">Sorteo especial</div>
+            <div class="fcard-val">1/50</div>
+            <div class="fcard-sub">beca 100% al azar</div>
+          </div>
+
+          <!-- Floating card 3: Duración -->
+          <div class="float-card fcard-3">
+            <div class="fcard-icon navy">⏱️</div>
+            <div class="fcard-label">Duración</div>
+            <div class="fcard-val">20 min</div>
+            <div class="fcard-sub">20 preguntas</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ STATS BAND ═════════════════════════════════════════════ -->
+  <div class="stats-band">
+    <div class="container">
+      <div class="stats-band-grid">
+        <div><span class="stat-band-num">6 áreas</span><div class="stat-band-label">Rutas de formación profesional</div></div>
+        <div><span class="stat-band-num">100%</span><div class="stat-band-label">Modalidad online</div></div>
+        <div><span class="stat-band-num">Hasta 100%</span><div class="stat-band-label">Becas según evaluación</div></div>
+        <div><span class="stat-band-num">LATAM</span><div class="stat-band-label">Disponible en toda la región</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="programs-section" id="programas">
+    <div class="container">
+      <div class="text-center">
+        <div class="section-tag">Oferta académica</div>
+        <h2 class="section-title">Elige el área que quieres potenciar</h2>
+        <p class="section-desc">Conoce nuestras principales líneas de formación y encuentra el programa que mejor se adapta a tu siguiente etapa profesional.</p>
+      </div>
+      <div class="program-area-grid">
+        <article class="program-area-card"><span>🩺</span><h3>Ciencias de la Salud</h3><p>Gestión sanitaria, prevención, cuidado y especialización clínica.</p></article>
+        <article class="program-area-card"><span>💻</span><h3>Tecnología y Datos</h3><p>Inteligencia artificial, análisis de datos, innovación y ciberseguridad.</p></article>
+        <article class="program-area-card"><span>📈</span><h3>Negocios y Dirección</h3><p>Estrategia, liderazgo, finanzas y transformación empresarial.</p></article>
+        <article class="program-area-card"><span>📣</span><h3>Marketing y Comunicación</h3><p>Marca, audiencias, contenidos y crecimiento digital.</p></article>
+        <article class="program-area-card"><span>📚</span><h3>Educación</h3><p>Pedagogía, innovación educativa y gestión del aprendizaje.</p></article>
+        <article class="program-area-card"><span>🎨</span><h3>Arte y Diseño</h3><p>Creatividad, diseño, expresión visual y desarrollo de portafolio.</p></article>
+      </div>
+      <div class="programs-action"><a href="index.html" class="btn btn-outline btn-lg">Ayúdame a elegir un programa →</a></div>
+    </div>
+  </section>
+
+  <!-- ══ CÓMO FUNCIONA ═════════════════════════════════════════ -->
+  <section id="como-funciona">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:0">
+        <div class="section-tag">Proceso</div>
+        <h2 class="section-title">¿Cómo funciona?</h2>
+        <p class="section-desc" id="area-process-desc">En 3 pasos simples sabrás qué beca de posgrado en Salud te corresponde</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-card">
+          <div class="process-num">01</div>
+          <div class="process-icon">📝</div>
+          <h3 class="mb-8">Regístrate</h3>
+          <p>Crea tu cuenta de postulante para guardar tu progreso, evaluación y resultado en un solo lugar.</p>
+        </div>
+        <div class="process-card">
+          <div class="process-num">02</div>
+          <div class="process-icon">💻</div>
+          <h3 class="mb-8">Rinde el examen</h3>
+          <p>20 preguntas en 20 minutos. Razonamiento matemático, cultura general y psicotécnico con cámara activa.</p>
+        </div>
+        <div class="process-card">
+          <div class="process-num">03</div>
+          <div class="process-icon">🏆</div>
+          <h3 class="mb-8">Recibe tu beca</h3>
+          <p id="area-process-result">Conoce al instante tu puntaje y el porcentaje de beca para tu Maestría en Ciencias de la Salud.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ EXÁMENES ══════════════════════════════════════════════ -->
+  <section id="examenes" style="background:var(--bg)">
+    <div class="container">
+      <div style="text-align:center">
+        <div class="section-tag">Evaluación</div>
+        <h2 class="section-title">Tres áreas de evaluación</h2>
+        <p class="section-desc" id="area-exam-desc">Diseñadas para medir tu preparación integral para programas académicos en Salud</p>
+      </div>
+
+      <div class="exam-grid">
+        <div class="exam-card">
+          <div class="exam-card-icon icon-teal">📐</div>
+          <h3 class="mb-8" id="exam-title-1">Razonamiento Matemático</h3>
+          <p id="exam-desc-1">Series numéricas, porcentajes, proporciones y álgebra básica. Fundamental para el análisis y la toma de decisiones.</p>
+          <span class="exam-tag">7 preguntas</span>
+        </div>
+        <div class="exam-card">
+          <div class="exam-card-icon icon-navy">🌍</div>
+          <h3 class="mb-8" id="exam-title-2">Cultura General</h3>
+          <p id="exam-desc-2">Historia mundial, geografía, ciencias y conocimiento académico global. Base esencial para una formación internacional.</p>
+          <span class="exam-tag">7 preguntas</span>
+        </div>
+        <div class="exam-card">
+          <div class="exam-card-icon icon-gold">🧠</div>
+          <h3 class="mb-8" id="exam-title-3">Psicotécnico</h3>
+          <p id="exam-desc-3">Analogías, razonamiento lógico, patrones y habilidades cognitivas. Clave para resolver problemas complejos.</p>
+          <span class="exam-tag">6 preguntas</span>
+        </div>
+      </div>
+
+      <!-- Requirements box -->
+      <div class="req-box">
+        <div style="grid-column:1/-1;text-align:center;margin-bottom:12px">
+          <h3 style="color:var(--white);font-size:1.2rem">⚠️ Requisitos del examen</h3>
+        </div>
+        <div class="req-item">
+          <div class="req-item-icon">📷</div>
+          <div>
+            <h4>Cámara obligatoria</h4>
+            <p>Debe permanecer activa durante toda la evaluación para garantizar la integridad académica.</p>
+          </div>
+        </div>
+        <div class="req-item">
+          <div class="req-item-icon">🖥️</div>
+          <div>
+            <h4>Pantalla completa</h4>
+            <p>El examen se ejecuta en fullscreen. Cambiar de ventana cuenta como infracción.</p>
+          </div>
+        </div>
+        <div class="req-item">
+          <div class="req-item-icon">⏱️</div>
+          <div>
+            <h4>20 minutos totales</h4>
+            <p>1 minuto recomendado por pregunta. Cronómetro continuo para los 3 bloques temáticos.</p>
+          </div>
+        </div>
+        <div class="req-item">
+          <div class="req-item-icon">🚫</div>
+          <div>
+            <h4>3 infracciones máximo</h4>
+            <p>Superar este límite anula el examen de forma automática e irrevocable.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ TABLA DE BECAS ════════════════════════════════════════ -->
+  <section class="scholarship-section" id="becas">
+    <div class="container">
+      <div style="text-align:center">
+        <div class="section-tag">Becas</div>
+        <h2 class="section-title">Rangos de beca según tu puntaje</h2>
+        <p class="section-desc">El examen es sobre <strong style="color:var(--teal)">20 puntos</strong>. Tu nota define
+          el financiamiento que recibes.</p>
+      </div>
+
+      <div class="scholarship-box mt-40">
+        <table class="scholarship-table">
+          <thead>
+            <tr>
+              <th>Puntaje Obtenido</th>
+              <th>Nivel Académico</th>
+              <th>Beca Otorgada</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Puntaje"><strong>19 – 20 puntos</strong></td>
+              <td data-label="Nivel" style="color:var(--text-md)">Sobresaliente</td>
+              <td data-label="Beca"><span class="badge badge-gold">🥇 100% — Beca Completa</span></td>
+              <td data-label="Estado" style="color:var(--success);font-weight:700">✅ Apto</td>
+            </tr>
+            <tr>
+              <td data-label="Puntaje"><strong>17 – 18 puntos</strong></td><td data-label="Nivel" style="color:var(--text-md)">Muy bueno</td><td data-label="Beca"><span class="badge badge-silver">🥈 80% de beca</span></td><td data-label="Estado" style="color:var(--success);font-weight:700">✅ Apto</td>
+            </tr>
+            <tr>
+              <td data-label="Puntaje"><strong>15 – 16 puntos</strong></td><td data-label="Nivel" style="color:var(--text-md)">Bueno</td><td data-label="Beca"><span class="badge badge-bronze">🥉 60% de beca</span></td><td data-label="Estado" style="color:var(--success);font-weight:700">✅ Apto</td>
+            </tr>
+            <tr>
+              <td data-label="Puntaje"><strong>13 – 14 puntos</strong></td><td data-label="Nivel" style="color:var(--text-md)">Regular</td><td data-label="Beca"><span class="badge badge-green">✅ 40% de beca</span></td><td data-label="Estado" style="color:var(--success);font-weight:700">✅ Apto</td>
+            </tr>
+            <tr>
+              <td data-label="Puntaje"><strong>12 puntos</strong></td><td data-label="Nivel" style="color:var(--text-md)">Mínimo</td><td data-label="Beca"><span class="badge badge-blue">📘 20% de beca</span></td><td data-label="Estado" style="color:var(--success);font-weight:700">✅ Apto</td>
+            </tr>
+            <tr>
+              <td data-label="Puntaje"><strong>0 – 11 puntos</strong></td><td data-label="Nivel" style="color:var(--text-md)">Insuficiente</td><td data-label="Beca"><span class="badge badge-none">❌ Sin beca</span></td><td data-label="Estado" style="color:var(--danger);font-weight:700">❌ No aplica</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="table-toggle" id="table-toggle" type="button" aria-expanded="false">Ver todos los rangos</button>
+
+      <!-- Lottery -->
+      <div class="lottery-banner">
+        <div class="lottery-icon">🎰</div>
+        <div class="lottery-text">
+          <h3>¡Sorteo especial cada 50 postulantes!</h3>
+          <p>
+            Cada 50 usuarios que completen el examen, <span class="gold-hl">uno es seleccionado al azar</span>
+            para recibir una <span class="gold-hl">beca del 100%</span>, sin importar su puntaje.
+            ¡Comparte con tus colegas para aumentar las posibilidades!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ REGISTRO PARA BECA ═══════════════════════════════════ -->
+  <section class="form-section" id="formulario">
+    <div class="container">
+      <div class="account-gateway">
+        <div class="account-gateway-copy">
+          <div class="section-tag">Tu acceso</div>
+          <h2 class="section-title">¿Quieres saber si eres apto para aplicar a una beca?</h2>
+          <p class="section-desc">Regístrate para rendir una evaluación breve. Con tu resultado podremos mostrarte si calificas y qué porcentaje de beca podría corresponderte.</p>
+          <div class="selection-summary" id="selection-summary" style="display:none"></div>
+          <div class="account-checks" aria-label="Beneficios del acceso">
+            <span>✓ Un solo registro</span>
+            <span>✓ Progreso guardado</span>
+            <span>✓ Evaluación desde tu dashboard</span>
+          </div>
+        </div>
+        <div class="account-actions-card">
+          <span class="account-step">Evaluación de aptitud</span>
+          <h3>Regístrate para rendir el examen</h3>
+          <p>Necesitamos una cuenta para proteger tu intento, guardar el resultado y mostrar el avance en tu dashboard.</p>
+          <a href="login.html?mode=signup" class="btn btn-primary btn-lg btn-full">Registrarme y continuar →</a>
+          <div class="account-divider"><span>¿Ya tienes una cuenta?</span></div>
+          <a href="login.html" class="btn btn-outline btn-lg btn-full">Ya tengo una cuenta</a>
+          <small>Después de entrar podrás registrar tu evaluación directamente.</small>
+        </div>
+      </div>
+      <details class="details-disclosure"><summary>Ver requisitos y condiciones de la evaluación</summary><div class="details-content">Necesitarás cámara activa, conexión estable y 20 minutos sin interrupciones. La evaluación contiene 20 preguntas y permite un máximo de 3 cambios de ventana. El porcentaje final depende del puntaje obtenido.</div></details>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <img src="assets/logo.jpg" alt="OISOGlobal"/>
+            <div class="footer-logo-name">OISOGlobal</div>
+          </div>
+          <p class="footer-desc" id="area-footer-desc">Plataforma de formación internacional y oportunidades de beca para profesionales de Latinoamérica.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Navegacion</div>
+          <a href="#inicio" class="footer-link">Inicio</a>
+          <a href="#como-funciona" class="footer-link">Como funciona?</a>
+          <a href="#becas" class="footer-link">Tabla de becas</a>
+          <a href="login.html?mode=signup" class="footer-link">Postular ahora</a>
+        </div>
+        <div>
+          <div class="footer-col-title">Contacto</div>
+          <div style="font-size:.88rem;color:rgba(255,255,255,.5);display:flex;flex-direction:column;gap:10px">
+            <span>becas@oisoglobal.com</span>
+            <span>postgrados.oisoglobal.com</span>
+            <span>Latinoamerica - LATAM</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>2025 OISOGlobal - Todos los derechos reservados</span>
+        <span id="area-footer-partner">Programas internacionales · Evaluación de becas · LATAM</span>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    .account-gateway{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);gap:48px;align-items:center;max-width:1080px;margin:0 auto;padding:64px;border:1px solid rgba(12,194,204,.2);border-radius:36px;background:rgba(255,255,255,.9);box-shadow:0 30px 80px rgba(20,43,65,.11);backdrop-filter:blur(18px)}
+    .account-gateway-copy .section-title{text-align:left;margin-top:14px}.account-gateway-copy .section-desc{text-align:left;max-width:600px;margin:16px 0 0}.account-gateway .selection-summary{margin:28px 0 0!important;max-width:none!important}.account-checks{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.account-checks span{padding:9px 12px;border-radius:999px;color:var(--teal-dk);background:var(--teal-lt);font-size:.76rem;font-weight:800}.account-actions-card{padding:34px;border-radius:26px;color:#fff;background:linear-gradient(145deg,var(--navy),var(--teal-dk));box-shadow:0 24px 54px rgba(9,40,58,.2)}.account-actions-card h3{margin:14px 0 10px;font-size:1.45rem}.account-actions-card p{margin:0 0 24px;color:rgba(255,255,255,.66);font-size:.83rem;line-height:1.65}.account-actions-card .btn-outline{border-color:rgba(255,255,255,.25);color:#fff;background:rgba(255,255,255,.06)}.account-actions-card small{display:block;margin-top:18px;color:rgba(255,255,255,.48);font-size:.7rem;line-height:1.5;text-align:center}.account-step{display:inline-flex;padding:7px 10px;border-radius:999px;color:#8ff7f1;background:rgba(12,194,204,.13);font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.account-divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:rgba(255,255,255,.42);font-size:.7rem;font-weight:700}.account-divider:before,.account-divider:after{content:'';height:1px;flex:1;background:rgba(255,255,255,.12)}
+    @media(max-width:820px){.account-gateway{grid-template-columns:1fr;padding:36px 24px;gap:30px}.account-gateway-copy .section-title{font-size:2rem}.account-actions-card{padding:28px 22px}}
+      .programs-section{background:#fff}.program-area-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}.program-area-card{position:relative;min-height:220px;padding:28px;border:1px solid #e3ebed;border-radius:24px;background:linear-gradient(145deg,#fff,#f7fbfc);box-shadow:0 14px 34px rgba(16,43,60,.06);transition:.25s ease}.program-area-card:hover{transform:translateY(-6px);border-color:var(--teal-md);box-shadow:0 24px 46px rgba(16,43,60,.11)}.program-area-card>span{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:var(--teal-lt);font-size:1.35rem}.program-area-card h3{margin:22px 0 9px;font-size:1.05rem}.program-area-card p{margin:0;color:var(--text-md);font-size:.78rem;line-height:1.65}.programs-action{text-align:center;margin-top:30px}
+    @media(max-width:900px){.program-area-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.program-area-grid{grid-template-columns:1fr}.program-area-card{min-height:0}}  </style>
+  <script src="js/storage.js"></script>
+  <script>
+    var FLAGS={ES:'🇪🇸',US:'🇺🇸',CO:'🇨🇴',MX:'🇲🇽',AR:'🇦🇷',CL:'🇨🇱',PE:'🇵🇪',EC:'🇪🇨',BR:'🇧🇷',DE:'🇩🇪',CA:'🇨🇦',VR:'🌐'};
+
+    var selectedArea=null, selectedCountry=null;
+
+    var AREA_THEMES={
+      salud:{name:'Ciencias de la Salud',short:'Salud',icon:'🩺',image:'assets/scene-health-3d.webp',title:'Tu Beca en<br><span class="teal">Ciencias de</span><br>la Salud',field:'Ciencias de la Salud',chips:['Cuidado','Gestión','Impacto'],exam:[['Criterio clínico y análisis','Interpretación de información, proporciones y decisiones aplicadas a contextos profesionales.'],['Visión científica y global','Ciencias, actualidad y conocimientos esenciales para una formación sanitaria internacional.'],['Lógica bajo presión','Patrones y razonamiento para responder con precisión ante situaciones complejas.']],footer:'Empresa especializada en salud ocupacional, brindando becas a profesionales de salud en Latinoamérica mediante convenio con Medicarama.'},
+      tecnologia:{name:'Tecnología y Datos',short:'Tecnología',icon:'💻',image:'assets/scene-technology-3d.webp',title:'Tu Beca en<br><span class="teal">Tecnología y</span><br>Datos',field:'Tecnología y Datos',chips:['IA + Datos','Ciberseguridad','Innovación'],exam:[['Pensamiento analítico','Series, porcentajes y datos para identificar tendencias y tomar decisiones técnicas.'],['Visión digital y global','Tecnología, ciencia y contexto internacional para comprender el ecosistema digital.'],['Lógica y resolución de problemas','Patrones y razonamiento para diseñar soluciones eficientes ante retos complejos.']]},
+      negocios:{name:'Negocios y Alta Dirección',short:'Liderazgo',icon:'📈',image:'assets/scene-business-3d.webp',title:'Tu Beca en<br><span class="teal">Negocios y</span><br>Liderazgo',field:'Negocios y Alta Dirección',chips:['Estrategia','Liderazgo','Crecimiento'],exam:[['Análisis para decisiones','Indicadores, porcentajes y relaciones numéricas aplicadas a escenarios de negocio.'],['Visión empresarial global','Contexto económico, social y académico para liderar organizaciones internacionales.'],['Pensamiento estratégico','Lógica y patrones para priorizar, anticipar riesgos y resolver desafíos.']]},
+      marketing:{name:'Marketing y Comunicación',short:'Marketing',icon:'📣',image:'assets/scene-marketing-3d.webp',title:'Tu Beca en<br><span class="teal">Marketing y</span><br>Comunicación',field:'Marketing y Comunicación',chips:['Marca','Audiencias','Crecimiento'],exam:[['Analítica de audiencias','Porcentajes, tendencias y métricas para interpretar el rendimiento de campañas.'],['Cultura y contexto','Conocimiento global para crear mensajes relevantes para diferentes audiencias.'],['Pensamiento creativo y lógico','Analogías y patrones para conectar ideas, públicos y objetivos.']]},
+      educacion:{name:'Educación',short:'Educación',icon:'📚',image:'assets/scene-education-3d.webp',title:'Tu Beca en<br><span class="teal">Ciencias de la</span><br>Educación',field:'Ciencias de la Educación',chips:['Pedagogía','Innovación','Impacto'],exam:[['Razonamiento aplicado','Relaciones, proporciones y análisis para interpretar resultados de aprendizaje.'],['Visión educativa global','Ciencias, historia y contexto internacional para enriquecer la práctica docente.'],['Pensamiento pedagógico','Lógica y patrones para diseñar experiencias de aprendizaje efectivas.']]},
+      arte:{name:'Arte y Diseño',short:'Arte',icon:'🎨',image:'assets/scene-art-3d.webp',title:'Tu Beca en<br><span class="teal">Arte y</span><br>Diseño',field:'Arte y Diseño',chips:['Creatividad','Expresión','Portafolio'],exam:[['Estructura y proporción','Relaciones numéricas y espaciales para construir composiciones equilibradas.'],['Cultura visual global','Historia, sociedad y conocimiento internacional como fuente de creación.'],['Pensamiento creativo','Analogías y patrones para transformar conceptos en soluciones originales.']]}
+    };
+
+    function applyAreaTheme(){
+      document.body.dataset.theme='salud';
+      document.title='OISOGlobal | Programas internacionales y becas';
+      document.getElementById('area-logo-tag').textContent='Programas · Becas · LATAM';
+      document.getElementById('area-hero-title').innerHTML='Programas que<br><span class="teal">impulsan tu</span><br>carrera';
+      document.getElementById('area-hero-lead').textContent='Explora programas de formación internacional en distintas áreas profesionales y descubre una ruta académica alineada con tus objetivos.';
+      document.getElementById('area-process-desc').textContent='Crea tu cuenta, rinde la evaluación y descubre si puedes acceder a una beca.';
+      document.getElementById('area-process-result').textContent='Consulta tu puntaje, porcentaje de beca y siguientes pasos desde el dashboard.';
+      document.getElementById('area-exam-desc').textContent='Una evaluación general para medir razonamiento, conocimientos y aptitud académica.';
+      document.getElementById('area-visual-image').src='assets/scene-education-3d.webp';
+      document.getElementById('area-visual-icon').textContent='🎓';
+      document.getElementById('area-visual-label').textContent='Formación internacional';
+      document.getElementById('area-float-icon').textContent='🌎';
+      document.getElementById('visual-chip-1').textContent='Salud';
+      document.getElementById('visual-chip-2').textContent='Tecnología';
+      document.getElementById('visual-chip-3').textContent='Negocios';
+    }
+
+    // Load program if it was selected in the funnel
+    document.addEventListener('DOMContentLoaded', function() {
+      var prog = Storage.getProgram();
+      applyAreaTheme(prog&&prog.areaId,prog&&prog.areaLabel);
+      if(prog){
+        selectedArea = {id: prog.areaId, label: prog.areaLabel, icon: prog.areaIcon || '🎓'};
+        selectedCountry = {code: prog.countryCode, name: prog.countryLabel, flag: prog.countryFlag || FLAGS[prog.countryCode] || '🌐'};
+        document.getElementById('recommendation-card').classList.add('show');
+        document.getElementById('recommendation-mark').textContent=prog.areaIcon||(AREA_THEMES[prog.areaId]||AREA_THEMES.salud).icon;
+        document.getElementById('recommendation-title').textContent=prog.areaLabel;
+        document.getElementById('recommendation-meta').textContent=(prog.countryFlag||'🌐')+' '+prog.countryLabel+' · Programa 100% online';
+        
+        var s=document.getElementById('selection-summary');
+        s.style.display = 'flex';
+        s.innerHTML='<div class="summary-pill"><span>'+selectedArea.icon+'</span>'+
+          '<span><span class="summary-title">Programa: </span>'+selectedArea.label+'</span></div>'+
+          '<span class="summary-arrow">&#8594;</span>'+
+          '<div class="summary-pill"><span>'+selectedCountry.flag+'</span>'+
+          '<span><span class="summary-title">Destino: </span>'+selectedCountry.name+'</span></div>'+
+          '<div style="flex:1;text-align:right;font-size:.78rem">'+
+          '<a href="index.html" style="color:#0CC2CC;font-weight:700;text-decoration:none">Cambiar Maestría</a></div>';
+      }
+    });
+    var processSection=document.getElementById('como-funciona'),scholarshipSection=document.getElementById('becas'),formSection=document.getElementById('formulario'),examSection=document.getElementById('examenes');
+    processSection.insertAdjacentElement('afterend',scholarshipSection);
+    scholarshipSection.insertAdjacentElement('afterend',formSection);
+    formSection.insertAdjacentElement('afterend',examSection);
+    var mobileBtn=document.getElementById('mobile-menu-btn');
+    mobileBtn.addEventListener('click',function(){var links=document.getElementById('navbar-links');var open=links.classList.toggle('mobile-open');mobileBtn.setAttribute('aria-expanded',String(open));mobileBtn.textContent=open?'✕':'☰';});
+    document.querySelectorAll('#navbar-links a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navbar-links').classList.remove('mobile-open');mobileBtn.setAttribute('aria-expanded','false');mobileBtn.textContent='☰';});});
+    var scholarshipBox=document.querySelector('.scholarship-box'),tableToggle=document.getElementById('table-toggle');scholarshipBox.classList.add('compact');tableToggle.addEventListener('click',function(){var compact=scholarshipBox.classList.toggle('compact');this.setAttribute('aria-expanded',String(!compact));this.textContent=compact?'Ver todos los rangos':'Mostrar menos';});
+    var navbar=document.getElementById('navbar');
+    window.addEventListener('scroll',function(){
+      navbar.style.cssText=window.scrollY>50
+        ?'position:fixed;top:0;left:0;right:0;z-index:1000;padding:0;background:rgba(255,255,255,.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(12,194,204,.12);box-shadow:0 2px 20px rgba(0,0,0,.07);transition:all .28s ease'
+        :'position:fixed;top:0;left:0;right:0;z-index:1000;padding:0;background:rgba(255,255,255,.94);backdrop-filter:blur(20px);border-bottom:1px solid rgba(12,194,204,.12);box-shadow:0 2px 20px rgba(0,0,0,.05);transition:all .28s ease';
+    },{passive:true});
+
+    function revealCards(){
+      document.querySelectorAll('.process-card,.exam-card').forEach(function(el){
+        if(el.getBoundingClientRect().top<window.innerHeight-80){
+          el.style.opacity='1';
+        }
+      });
+    }
+    window.addEventListener('scroll',revealCards,{passive:true});
+
+    document.querySelectorAll('.process-card,.exam-card').forEach(function(el){el.style.opacity='0';el.style.transition='opacity .55s ease, transform .35s ease, box-shadow .35s ease';});
+    revealCards();
+  </script>
+</body>
+</html>

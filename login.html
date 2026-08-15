@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Acceso del postulante · OISOGlobal</title>
+  <link rel="stylesheet" href="css/route-oiso.css?v=20260815-route1">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:'Plus Jakarta Sans',sans-serif;color:#eaf8fb;background:#071a2b;display:grid;place-items:center;padding:24px}
+    body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(#000,transparent);pointer-events:none}
+    .orb{position:fixed;width:55vw;height:55vw;right:-20vw;top:-25vw;border-radius:50%;background:radial-gradient(circle,rgba(12,194,204,.28),transparent 65%);filter:blur(12px);pointer-events:none}
+    .shell{position:relative;width:min(1060px,100%);min-height:650px;display:grid;grid-template-columns:1.05fr .95fr;border:1px solid rgba(255,255,255,.12);border-radius:36px;overflow:hidden;background:rgba(255,255,255,.055);box-shadow:0 40px 100px rgba(0,0,0,.35);backdrop-filter:blur(22px)}
+    .story{padding:56px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,rgba(12,194,204,.12),rgba(255,255,255,.02))}
+    .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:800}.brand img{width:46px;height:46px;object-fit:cover;border-radius:14px}
+    .story h1{font-size:clamp(2.6rem,5vw,4.8rem);line-height:.95;letter-spacing:-.07em;margin:0 0 20px}.story h1 span{color:#19d9d2}.story p{max-width:440px;color:rgba(255,255,255,.6);line-height:1.7}
+    .signal{display:flex;gap:8px}.signal i{width:42px;height:5px;border-radius:99px;background:#19d9d2;box-shadow:0 0 18px rgba(25,217,210,.55)}.signal i:nth-child(2){width:18px;opacity:.45}.signal i:nth-child(3){width:8px;opacity:.25}
+    .access{background:#f8fbfc;color:#12324a;padding:42px 54px;display:flex;flex-direction:column;justify-content:center}.kicker{color:#0aa9ae;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:18px 0 24px;padding:5px;border-radius:14px;background:#eaf1f3}.tab{margin:0;padding:11px;border:0;border-radius:10px;color:#6f818d;background:transparent;box-shadow:none;font-size:.75rem}.tab.active{color:#12324a;background:#fff;box-shadow:0 4px 12px rgba(19,50,74,.08)}
+    .access h2{font-size:2rem;letter-spacing:-.05em;margin:0 0 8px}.intro{color:#72818e;line-height:1.55;margin:0 0 22px;font-size:.88rem}
+    button{font-family:inherit;font-weight:800;cursor:pointer}.google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin:0;padding:14px;border:1px solid #d8e3e7;border-radius:14px;color:#243f52;background:#fff;box-shadow:none}.google-mark{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;color:#4285f4;background:#eef4ff;font-weight:800}.google:disabled{cursor:not-allowed;opacity:.52}.provider-note{display:none;margin:8px 0 0;color:#8a98a2;font-size:.65rem;text-align:center}.provider-note.show{display:block}
+    .divider{display:flex;align-items:center;gap:12px;margin:19px 0;color:#9aa7b0;font-size:.65rem}.divider::before,.divider::after{content:'';height:1px;flex:1;background:#dde6e9}
+    .fields{display:grid;gap:14px}.name-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.name-grid[hidden]{display:none}.field{display:grid;gap:7px}.field[hidden]{display:none}.field label{font-size:.73rem;font-weight:800}.field input,.field select{width:100%;padding:14px 15px;border:1px solid #d9e4e8;border-radius:13px;background:#fff;font:inherit;font-size:.85rem;color:#12324a;outline:none;transition:.2s}.field select{cursor:pointer}.field input:focus,.field select:focus{border-color:#0cc2cc;box-shadow:0 0 0 4px rgba(12,194,204,.12)}.field small{color:#8b9aa4;font-size:.62rem;line-height:1.45}
+    .submit{width:100%;margin-top:16px;border:0;border-radius:14px;padding:15px;background:#0cc2cc;color:#fff;box-shadow:0 12px 30px rgba(12,194,204,.24)}button:disabled{cursor:wait;opacity:.55}
+    .alternative{display:block;margin:15px auto 0;padding:0;border:0;color:#16808b;background:transparent;box-shadow:none;font-size:.72rem}.message{display:none;margin-top:15px;padding:12px 14px;border-radius:12px;font-size:.75rem;line-height:1.5}.message.show{display:block}.message.ok{background:#e8faf7;color:#12685f}.message.error{background:#fff0f0;color:#9f2f2f}.fine{font-size:.65rem;color:#95a3ad;margin:18px 0 0;line-height:1.5}.back{color:#197f8e;text-decoration:none;font-size:.72rem;font-weight:800;margin-top:18px}
+    @media(max-width:760px){.name-grid{grid-template-columns:1fr}body{padding:0}.shell{min-height:100vh;grid-template-columns:1fr;border:0;border-radius:0}.story{padding:28px;min-height:260px}.story h1{font-size:2.7rem}.story p{font-size:.85rem}.access{padding:34px 26px}}
+  </style>
+  <link rel="stylesheet" href="css/brand-final.css?v=20260815-final1">
+</head>
+<body>
+  <div class="orb" aria-hidden="true"></div>
+  <main class="shell">
+    <section class="story">
+      <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="OISOGlobal">OISOGlobal</a>
+      <div class="route-story"><div class="route-label">LA RUTA OISO</div><h1>Tu postulaci�n,<br><span>clara de principio a fin.</span></h1><p>Eval�a tu perfil, compara maestr�as compatibles y contin�a cada etapa desde un solo lugar.</p><ol class="story-route"><li class="active">Evaluar</li><li>Elegir</li><li>Postular</li></ol></div>
+      <div class="route-story-safe"><div class="route-label">LA RUTA OISO</div><h1>Tu postulaci&oacute;n,<br><span>clara de principio a fin.</span></h1><p>Eval&uacute;a tu perfil, compara maestr&iacute;as compatibles y contin&uacute;a cada etapa desde un solo lugar.</p><ol class="story-route"><li class="active">Evaluar</li><li>Elegir</li><li>Postular</li></ol></div>
+      <div class="route-story-guide"><div class="route-label">TU RUTA DE POSTULACI&Oacute;N</div><h1>Empieza con claridad.<br><span>Avanza con respaldo.</span></h1><p class="route-lead">Primero conocemos tu perfil. Luego te mostramos opciones compatibles y el porcentaje de beca disponible para continuar.</p><div class="route-benefits" aria-label="Etapas de tu postulaci&oacute;n"><article class="active"><b>01</b><div><strong>Conoce tu resultado</strong><span>Evaluaci&oacute;n guiada de aproximadamente 20 minutos.</span></div></article><article><b>02</b><div><strong>Compara tus opciones</strong><span>Revisa maestr&iacute;as alineadas con tu experiencia y objetivos.</span></div></article><article><b>03</b><div><strong>Completa tu expediente</strong><span>Documentos, revisi&oacute;n y avance visibles desde tu portal.</span></div></article></div><div class="route-assurance"><i aria-hidden="true">&#10003;</i><p><strong>Tu avance queda guardado</strong><span>Puedes salir y continuar despu&eacute;s desde el mismo punto.</span></p></div></div>
+      <div><h1>Tu futuro,<br><span>en un solo lugar.</span></h1><p>Consulta tu programa, resultado, porcentaje de beca y avance de postulación desde tu espacio personal.</p></div>
+      <div class="signal" aria-hidden="true"><i></i><i></i><i></i></div>
+    </section>
+    <section class="access">
+      <div class="kicker">Portal del postulante</div>
+      <div class="tabs" role="tablist" aria-label="Acceso a la cuenta">
+        <button class="tab active" id="login-tab" type="button" data-mode="login" role="tab" aria-selected="true">Ingresar</button>
+        <button class="tab" id="signup-tab" type="button" data-mode="signup" role="tab" aria-selected="false">Crear cuenta</button>
+      </div>
+      <h2 id="form-title">Bienvenido nuevamente</h2>
+      <p class="intro" id="form-copy">Ingresa con tu cuenta para continuar tu postulación.</p>
+      <div class="signup-progress" id="signup-progress" hidden aria-label="Datos necesarios para el registro"><span class="active"><b>1</b>Cuenta</span><i></i><span><b>2</b>Contacto</span></div>
+      <div id="social-area">
+        <button class="google" id="google-button" type="button"><span class="google-mark">G</span><span id="google-label">Continuar con Google</span></button>
+        <p class="provider-note" id="google-note">Google está listo en la web, pero falta activarlo en la cuenta de Supabase.</p>
+        <div class="divider">o continúa con tu correo</div>
+      </div>
+      <form id="auth-form" novalidate>
+        <div class="fields">
+          <div class="name-grid" id="identity-fields" hidden>
+            <div class="field"><label for="first-name">Nombres</label><input id="first-name" type="text" autocomplete="given-name" minlength="2" placeholder="Tus nombres"></div>
+            <div class="field"><label for="last-name">Apellidos</label><input id="last-name" type="text" autocomplete="family-name" minlength="2" placeholder="Tus apellidos"></div>
+          </div>
+          <div class="name-grid" id="contact-fields" hidden>
+            <div class="contact-intro" style="grid-column:1/-1"><strong>Datos para acompa�arte</strong><span>Pa�s y WhatsApp nos permiten darte informaci�n relevante para tu postulaci�n.</span></div>
+            <div class="field"><label for="country">País de residencia</label><input id="country" list="country-options" autocomplete="country-name" maxlength="80" placeholder="Selecciona o escribe tu país"><datalist id="country-options"><option value="Perú"><option value="Argentina"><option value="Bolivia"><option value="Brasil"><option value="Chile"><option value="Colombia"><option value="Costa Rica"><option value="Ecuador"><option value="El Salvador"><option value="España"><option value="Estados Unidos"><option value="Guatemala"><option value="Honduras"><option value="México"><option value="Nicaragua"><option value="Panamá"><option value="Paraguay"><option value="República Dominicana"><option value="Uruguay"><option value="Venezuela"></datalist></div>
+            <div class="field"><label for="phone">Número de WhatsApp</label><input id="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="Ej. +51 999 999 999"><small>Incluye el código de tu país.</small></div>
+          </div>
+          <label class="consent" id="contact-consent-wrap" hidden><input id="contact-consent" type="checkbox"><span>Acepto recibir informaci�n relacionada con mi evaluaci�n y postulaci�n.</span></label>
+          <div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="email" placeholder="tu@correo.com" required></div>
+          <div class="field" id="password-field"><label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="Tu contraseña" required></div>
+          <div class="field" id="confirm-field" hidden><label for="confirm-password">Confirma tu contraseña</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="8" placeholder="Repite tu contraseña"></div>
+          <div class="field" id="code-field" hidden><label for="code">Código de acceso</label><input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]{6,10}" placeholder="Ingresa el código"><small>Revisa tu bandeja de entrada y spam. El código vence en pocos minutos.</small></div>
+        </div>
+        <button class="submit" id="submit-button" type="submit">Ingresar →</button>
+        <button class="alternative" id="alternative-button" type="button">¿Olvidaste tu contraseña? Entra con un código</button>
+        <div class="message" id="message" role="status" aria-live="polite"></div>
+      </form>
+      <p class="fine" id="fine-copy">Tu información está protegida y solo se mostrará dentro de tu sesión.</p>
+      <p class="legal-copy">Al continuar aceptas las condiciones del programa y el tratamiento de datos necesario para gestionar tu postulaci�n.</p>
+      <a class="back" href="index.html">← Volver al programa de becas</a>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-api.js?v=20260814-contact1"></script>
+  <script src="js/login.js?v=20260814-contact1"></script>
+  <script src="js/route-oiso.js?v=20260815-route1"></script>
+  <script src="js/signup-steps.js?v=20260815-route1"></script>
+  <script src="js/final-copy.js?v=20260815-final1"></script>
+</body>
+</html>

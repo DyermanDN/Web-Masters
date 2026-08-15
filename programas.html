@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuentra tu Maestría Ideal - OISOGlobal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --teal: #0CC2CC; --teal-lt: #E0F9FA; --teal-md: #B2EEF0;
+  --navy: #1B4F72; --navy-2: #2471A3;
+  --text: #1A202C; --text-md: #4A5568; --text-lt: #718096;
+  --white: #FFFFFF; --bg: #F7FCFD; --bg2: #EBF8FF;
+  --success: #38A169; --danger: #E53E3E; --gold: #F6AD18;
+  --font: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --shadow: 0 12px 48px rgba(12, 194, 204, 0.10);
+  --shadow-soft: 0 4px 12px rgba(12, 194, 204, 0.05);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-height: 100vh; font-family: var(--font); color: var(--text); background: var(--bg); display: flex; flex-direction: column; }
+button, input, select { font: inherit; outline: none; }
+button { cursor: pointer; }
+
+/* ── LAYOUT ── */
+.app-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 32px; background: rgba(255,255,255,0.9); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(12,194,204,0.15);
+  position: sticky; top: 0; z-index: 100;
+}
+.brand img { height: 40px; border-radius: 8px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy); font-weight: 800; font-size: 1.2rem; }
+.back-btn { background: none; border: none; color: var(--text-md); font-weight: 600; font-size: 0.9rem; transition: color 0.2s; }
+.back-btn:hover { color: var(--teal); }
+
+.main-content {
+  flex: 1; display: flex; flex-direction: column; align-items: center; padding: 40px 24px;
+}
+
+/* ── PROGRESS BAR ── */
+.progress-container {
+  width: 100%; max-width: 800px; margin-bottom: 32px;
+}
+.progress-meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-md); margin-bottom: 8px; font-weight: 600; }
+.progress-meta strong { color: var(--teal); }
+.progress-track { height: 8px; background: #E2E8F0; border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--navy)); border-radius: 99px; transition: width 0.4s ease; }
+
+/* ── QUIZ CARD ── */
+.quiz-card {
+  width: 100%; max-width: 800px; background: var(--white);
+  border: 1px solid rgba(12,194,204,0.15); border-radius: 24px;
+  padding: 48px; box-shadow: var(--shadow);
+  animation: fadeUp 0.4s ease;
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+.eyebrow { color: var(--teal); font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--teal); border-radius: 50%; }
+.question-title { font-size: 2rem; font-weight: 800; color: var(--navy); margin: 0 0 12px; line-height: 1.2; }
+.question-sub { color: var(--text-md); font-size: 1rem; margin: 0 0 32px; line-height: 1.5; }
+
+/* ── OPTIONS ── */
+.options-grid { display: grid; gap: 16px; }
+.options-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.opt-btn {
+  display: flex; align-items: center; gap: 16px; padding: 20px;
+  background: var(--white); border: 2px solid #E2E8F0; border-radius: 16px;
+  text-align: left; transition: all 0.2s ease;
+}
+.opt-btn:hover { border-color: var(--teal); background: var(--bg); transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+.opt-icon { font-size: 2rem; width: 48px; height: 48px; display: grid; place-items: center; background: var(--teal-lt); border-radius: 12px; }
+.opt-content { flex: 1; }
+.opt-label { display: block; font-weight: 700; font-size: 1.05rem; color: var(--navy); margin-bottom: 4px; }
+.opt-desc { display: block; font-size: 0.85rem; color: var(--text-md); line-height: 1.4; }
+.opt-arrow { color: #A0AEC0; font-weight: 800; transition: 0.2s; }
+.opt-btn:hover .opt-arrow { color: var(--teal); transform: translateX(4px); }
+
+/* ── RESULT PAGE ── */
+.result-container { display: none; width: 100%; max-width: 900px; animation: fadeUp 0.5s ease; }
+.result-header { text-align: center; margin-bottom: 40px; }
+.result-header h1 { font-size: 2.5rem; color: var(--navy); font-weight: 800; margin-bottom: 12px; }
+.result-header p { color: var(--text-md); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+.main-rec {
+  background: var(--white); border: 2px solid var(--teal); border-radius: 24px;
+  padding: 40px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+  margin-bottom: 40px; display: flex; flex-direction: column; gap: 24px;
+}
+.rec-badge { position: absolute; top: 24px; right: 24px; background: var(--teal-lt); color: var(--navy); padding: 8px 16px; border-radius: 99px; font-weight: 800; font-size: 0.85rem; border: 1px solid var(--teal-md); }
+.rec-provider { color: var(--teal); font-weight: 800; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.rec-title { font-size: 2rem; font-weight: 800; color: var(--navy); margin: 0; }
+.rec-desc { font-size: 1.05rem; color: var(--text-md); line-height: 1.6; margin: 0; }
+.rec-meta { display: flex; gap: 24px; flex-wrap: wrap; }
+.meta-item { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; font-weight: 600; color: var(--navy); }
+.meta-icon { width: 32px; height: 32px; background: var(--bg); border-radius: 8px; display: grid; place-items: center; }
+
+.cta-group { display: flex; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
+.btn { padding: 16px 32px; border-radius: 16px; font-weight: 800; font-size: 1.05rem; text-decoration: none; text-align: center; transition: 0.2s; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-primary { background: var(--teal); color: var(--white); box-shadow: 0 8px 24px rgba(12,194,204,0.3); }
+.btn-primary:hover { background: #09A0A9; transform: translateY(-2px); }
+.btn-outline { background: var(--white); color: var(--navy); border: 2px solid #E2E8F0; }
+.btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+/* ── ALTERNATIVES ── */
+.alts-header { font-size: 1.5rem; font-weight: 800; color: var(--navy); margin-bottom: 24px; text-align: center; }
+.alts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.alt-card { background: var(--white); border: 1px solid #E2E8F0; border-radius: 16px; padding: 24px; transition: 0.2s; display: flex; flex-direction: column; }
+.alt-card:hover { border-color: var(--teal); transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+.alt-provider { font-size: 0.75rem; font-weight: 800; color: var(--teal); text-transform: uppercase; margin-bottom: 8px; }
+.alt-title { font-size: 1.1rem; font-weight: 800; color: var(--navy); margin: 0 0 12px; line-height: 1.3; }
+.alt-desc { font-size: 0.9rem; color: var(--text-md); margin: 0 0 20px; line-height: 1.5; flex: 1; }
+.alt-link { color: var(--teal); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; font-size: 0.9rem; }
+.alt-link:hover { text-decoration: underline; }
+
+/* ── LOADING ── */
+.loading-screen { display: none; text-align: center; padding: 64px 24px; flex-direction: column; align-items: center; gap: 24px; }
+.spinner { width: 64px; height: 64px; border: 4px solid var(--teal-lt); border-top-color: var(--teal); border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { font-size: 1.25rem; font-weight: 700; color: var(--navy); }
+
+@media (max-width: 768px) {
+  .options-grid.cols-2 { grid-template-columns: 1fr; }
+  .quiz-card { padding: 32px 24px; }
+  .question-title { font-size: 1.5rem; }
+  .main-rec { padding: 24px; }
+  .rec-title { font-size: 1.5rem; }
+  .btn { width: 100%; }
+}
+
+/* ── DISCOVERY STUDIO / 2026 EXPERIENCE ── */
+body {
+  --profile-accent: #18d6cf;
+  --profile-accent-2: #6e5bff;
+  --profile-rgb: 24, 214, 207;
+  background: #071a2b;
+  overflow-x: hidden;
+}
+body[data-profile="salud"] { --profile-accent:#21d8c3; --profile-accent-2:#47a8ff; --profile-rgb:33,216,195; }
+body[data-profile="tecnologia"] { --profile-accent:#8f7cff; --profile-accent-2:#20d9ff; --profile-rgb:143,124,255; }
+body[data-profile="negocios"] { --profile-accent:#ffb24a; --profile-accent-2:#ff6b61; --profile-rgb:255,178,74; }
+body[data-profile="marketing"] { --profile-accent:#ff5cad; --profile-accent-2:#8e6bff; --profile-rgb:255,92,173; }
+body[data-profile="educacion"] { --profile-accent:#8fdc61; --profile-accent-2:#20c9a6; --profile-rgb:143,220,97; }
+body[data-profile="arte"] { --profile-accent:#ff7657; --profile-accent-2:#d95dff; --profile-rgb:255,118,87; }
+
+.app-header {
+  position: fixed; inset: 0 0 auto; height: 76px; padding: 0 clamp(20px,4vw,64px);
+  background: rgba(7,26,43,.66); border-color: rgba(255,255,255,.08);
+  color: white; backdrop-filter: blur(22px) saturate(140%);
+}
+.brand { color:#fff; letter-spacing:-.04em; }
+.brand img { width:44px; height:44px; object-fit:cover; border-radius:14px; box-shadow:0 8px 25px rgba(0,0,0,.28); }
+.brand::after { content:'BECA LAB'; color:var(--profile-accent); font-size:.62rem; letter-spacing:.18em; margin-left:5px; padding:6px 9px; border:1px solid rgba(var(--profile-rgb),.35); border-radius:999px; transition:.4s; }
+.back-btn { color:rgba(255,255,255,.75); border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.06); padding:10px 16px; border-radius:999px; }
+.back-btn:hover { color:#fff; border-color:var(--profile-accent); }
+
+.main-content { position:relative; min-height:100vh; padding:112px clamp(18px,4vw,64px) 48px; isolation:isolate; }
+.ambient { position:fixed; inset:0; pointer-events:none; z-index:-2; overflow:hidden; }
+.ambient::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px); background-size:54px 54px; mask-image:linear-gradient(to bottom,black,transparent 85%); }
+.ambient-orb { position:absolute; border-radius:50%; filter:blur(10px); opacity:.5; transition:background 1s ease; }
+.ambient-orb.one { width:46vw; height:46vw; right:-12vw; top:-18vw; background:radial-gradient(circle,rgba(var(--profile-rgb),.25),transparent 68%); animation:ambientFloat 10s ease-in-out infinite; }
+.ambient-orb.two { width:34vw; height:34vw; left:-12vw; bottom:-16vw; background:radial-gradient(circle,rgba(110,91,255,.23),transparent 68%); animation:ambientFloat 13s ease-in-out infinite reverse; }
+@keyframes ambientFloat { 50% { transform:translate3d(3vw,4vh,0) scale(1.08); } }
+
+.journey-shell { width:min(1280px,100%); display:grid; grid-template-columns:minmax(310px,.78fr) minmax(540px,1.42fr); gap:18px; align-items:stretch; }
+.profile-panel,.question-stage { border:1px solid rgba(255,255,255,.11); box-shadow:0 36px 90px rgba(0,0,0,.28); }
+.profile-panel { position:relative; min-height:690px; padding:38px; border-radius:34px; color:white; overflow:hidden; background:linear-gradient(155deg,rgba(255,255,255,.11),rgba(255,255,255,.035)); backdrop-filter:blur(20px); }
+.profile-panel::before { content:''; position:absolute; width:260px; height:260px; left:-100px; bottom:-100px; border:1px solid rgba(var(--profile-rgb),.35); border-radius:50%; box-shadow:0 0 80px rgba(var(--profile-rgb),.18),0 0 0 36px rgba(var(--profile-rgb),.035),0 0 0 72px rgba(var(--profile-rgb),.025); transition:.6s; }
+.studio-kicker { display:flex; align-items:center; gap:9px; color:var(--profile-accent); font-size:.68rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+.studio-kicker::before { content:''; width:8px; height:8px; border-radius:50%; background:currentColor; box-shadow:0 0 16px currentColor; animation:pulsePoint 2s ease infinite; }
+@keyframes pulsePoint { 50% { opacity:.45; transform:scale(.7); } }
+.profile-panel h2 { max-width:340px; margin:22px 0 14px; font-size:clamp(2rem,3vw,3.35rem); line-height:.98; letter-spacing:-.065em; }
+.profile-panel > p { max-width:350px; color:rgba(255,255,255,.6); line-height:1.65; font-size:.94rem; }
+
+.profile-object { position:relative; width:230px; height:230px; margin:38px auto 30px; perspective:800px; }
+.core { position:absolute; inset:63px; display:grid; place-items:center; border-radius:29px; color:#061b2c; font-size:2.4rem; background:linear-gradient(145deg,#fff,var(--profile-accent)); box-shadow:0 22px 45px rgba(0,0,0,.35),inset -8px -9px 18px rgba(0,0,0,.13),inset 7px 7px 18px rgba(255,255,255,.8); transform:rotate(-8deg) rotateY(14deg); transition:.55s cubic-bezier(.2,.8,.2,1); z-index:2; }
+.orbit { position:absolute; inset:20px; border:1px solid rgba(var(--profile-rgb),.4); border-radius:50%; transform:rotateX(66deg) rotateZ(-15deg); animation:orbitSpin 9s linear infinite; }
+.orbit::before { content:''; position:absolute; width:17px; height:17px; top:18px; left:35px; border-radius:50%; background:var(--profile-accent); box-shadow:0 0 24px var(--profile-accent); }
+.orbit.second { inset:2px 38px; transform:rotateY(65deg) rotateZ(34deg); animation-duration:12s; animation-direction:reverse; }
+@keyframes orbitSpin { to { rotate:360deg; } }
+.profile-object:hover .core { transform:rotate(3deg) rotateY(-18deg) translateY(-8px); }
+.profile-signal { position:absolute; inset:0; pointer-events:none; opacity:.38; }
+.profile-signal i { position:absolute; display:block; border-radius:99px; background:var(--profile-accent); box-shadow:0 0 18px rgba(var(--profile-rgb),.5); animation:signalDrift 5s ease-in-out infinite; }
+.profile-signal i:nth-child(1) { width:5px; height:54px; right:34px; top:43%; }
+.profile-signal i:nth-child(2) { width:5px; height:88px; right:51px; top:39%; animation-delay:-1.2s; }
+.profile-signal i:nth-child(3) { width:5px; height:36px; right:68px; top:46%; animation-delay:-2.4s; }
+body[data-profile="salud"] .profile-signal i { width:74px; height:2px; right:auto; top:48%; transform:rotate(-15deg); }
+body[data-profile="salud"] .profile-signal i:nth-child(1) { left:15px; }
+body[data-profile="salud"] .profile-signal i:nth-child(2) { left:67px; transform:rotate(48deg); width:55px; }
+body[data-profile="salud"] .profile-signal i:nth-child(3) { left:102px; transform:rotate(-52deg); width:52px; }
+body[data-profile="tecnologia"] .profile-signal i { border-radius:3px; background:transparent; border:1px solid var(--profile-accent); }
+body[data-profile="marketing"] .profile-signal i,body[data-profile="arte"] .profile-signal i { width:56px; height:56px; border-radius:50%; background:transparent; border:1px solid var(--profile-accent); }
+body[data-profile="marketing"] .profile-signal i:nth-child(2),body[data-profile="arte"] .profile-signal i:nth-child(2) { width:92px; height:92px; }
+@keyframes signalDrift { 50% { transform:translateY(-13px) rotate(8deg); opacity:.35; } }
+
+.profile-map { position:relative; z-index:2; }
+.profile-map-label { color:rgba(255,255,255,.38); text-transform:uppercase; font-size:.63rem; letter-spacing:.16em; font-weight:800; margin-bottom:12px; }
+.profile-chips { display:flex; flex-wrap:wrap; gap:8px; min-height:36px; }
+.profile-chip { padding:8px 11px; border-radius:999px; background:rgba(var(--profile-rgb),.1); border:1px solid rgba(var(--profile-rgb),.2); color:rgba(255,255,255,.78); font-size:.72rem; font-weight:700; animation:chipIn .4s ease both; }
+.profile-empty { color:rgba(255,255,255,.32); font-size:.78rem; font-style:italic; }
+@keyframes chipIn { from { opacity:0; transform:translateY(6px) scale(.94); } }
+.privacy-note { position:absolute; left:38px; right:38px; bottom:30px; display:flex; gap:10px; align-items:center; color:rgba(255,255,255,.4); font-size:.69rem; }
+
+.question-stage { min-height:690px; padding:26px clamp(28px,4vw,58px) 48px; border-radius:34px; background:rgba(250,252,254,.96); overflow:hidden; position:relative; }
+.question-stage::after { content:attr(data-step); position:absolute; right:-10px; top:-45px; font-size:12rem; font-weight:800; letter-spacing:-.09em; color:rgba(var(--profile-rgb),.045); pointer-events:none; }
+.progress-container { max-width:none; margin:0 0 52px; position:relative; z-index:2; }
+.progress-meta { color:#708092; margin-bottom:13px; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; }
+.progress-meta strong { color:var(--profile-accent-2); }
+.progress-track { height:4px; background:#dfe7ea; overflow:visible; }
+.progress-fill { position:relative; background:linear-gradient(90deg,var(--profile-accent-2),var(--profile-accent)); box-shadow:0 0 16px rgba(var(--profile-rgb),.4); transition:width .65s cubic-bezier(.2,.8,.2,1); }
+.progress-fill::after { content:''; position:absolute; right:-5px; top:-3px; width:10px; height:10px; border-radius:50%; background:white; border:3px solid var(--profile-accent); box-shadow:0 0 0 5px rgba(var(--profile-rgb),.12); }
+.step-dots { display:flex; justify-content:space-between; margin-top:14px; }
+.step-dot { width:24px; height:5px; border-radius:99px; background:#dbe3e8; transition:.35s; }
+.step-dot.done,.step-dot.active { background:var(--profile-accent); }
+.step-dot.active { width:48px; box-shadow:0 0 15px rgba(var(--profile-rgb),.35); }
+
+.quiz-card { max-width:none; padding:0; border:0; border-radius:0; box-shadow:none; background:transparent; position:relative; z-index:2; animation:none; }
+.quiz-card.is-entering { animation:questionIn .55s cubic-bezier(.2,.8,.2,1); }
+.quiz-card.is-leaving { animation:questionOut .22s ease forwards; pointer-events:none; }
+@keyframes questionIn { from { opacity:0; transform:translateY(18px) scale(.985); filter:blur(4px); } }
+@keyframes questionOut { to { opacity:0; transform:translateY(-10px) scale(.99); } }
+.eyebrow { color:var(--profile-accent-2); font-size:.72rem; letter-spacing:.13em; margin-bottom:17px; }
+.eyebrow::before { width:30px; height:1px; border-radius:0; background:currentColor; }
+.question-title { max-width:760px; font-size:clamp(2.15rem,3.6vw,4.15rem); line-height:1.02; letter-spacing:-.06em; color:#0a2a42; margin-bottom:16px; }
+.question-sub { max-width:650px; color:#687889; font-size:.96rem; margin-bottom:34px; }
+.options-grid { grid-template-columns:1fr; gap:11px; counter-reset:option; }
+.options-grid.cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.opt-btn { counter-increment:option; position:relative; min-height:94px; gap:15px; padding:15px 18px; border:1px solid #dce5e9; border-radius:20px; background:rgba(255,255,255,.72); overflow:hidden; transform-style:preserve-3d; box-shadow:0 5px 0 #dce5e9,0 14px 25px rgba(13,43,65,.04); transition:.28s cubic-bezier(.2,.8,.2,1); }
+.opt-btn::before { content:counter(option,decimal-leading-zero); align-self:flex-start; color:#9aa9b4; font-size:.6rem; font-weight:800; letter-spacing:.08em; }
+.opt-btn::after { content:''; position:absolute; inset:auto -30px -60px auto; width:110px; height:110px; border-radius:50%; background:radial-gradient(circle,rgba(var(--profile-rgb),.16),transparent 68%); opacity:0; transition:.3s; }
+.opt-btn:hover,.opt-btn:focus-visible { border-color:rgba(var(--profile-rgb),.65); background:#fff; transform:translateY(-5px) rotateX(1deg); box-shadow:0 8px 0 rgba(var(--profile-rgb),.16),0 24px 38px rgba(13,43,65,.11); }
+.opt-btn:hover::after,.opt-btn:focus-visible::after { opacity:1; }
+.opt-btn:focus-visible { outline:3px solid rgba(var(--profile-rgb),.22); outline-offset:4px; }
+.opt-btn.is-selected { border-color:var(--profile-accent); transform:translateY(-3px) scale(.99); background:rgba(var(--profile-rgb),.08); }
+.opt-icon { flex:0 0 50px; width:50px; height:50px; border-radius:16px; font-size:1.65rem; background:linear-gradient(145deg,#fff,rgba(var(--profile-rgb),.18)); border:1px solid rgba(var(--profile-rgb),.16); box-shadow:inset -5px -6px 10px rgba(var(--profile-rgb),.1),0 9px 18px rgba(13,43,65,.09); transition:.3s; }
+.opt-btn:hover .opt-icon { transform:rotate(-6deg) translateY(-3px) scale(1.06); }
+.opt-label { font-size:.96rem; color:#143c59; letter-spacing:-.02em; }
+.opt-desc { font-size:.75rem; color:#748390; }
+.opt-arrow { width:31px; height:31px; display:grid; place-items:center; border-radius:50%; border:1px solid #dce5e9; color:#82919c; }
+.opt-btn:hover .opt-arrow { color:#082a42; border-color:var(--profile-accent); background:var(--profile-accent); transform:translateX(0) rotate(-35deg); }
+.eligibility-note { display:none; margin-top:14px; padding:15px 17px; border-radius:16px; background:#fff7ed; border:1px solid #fed7aa; color:#9a4b12; font-size:.82rem; line-height:1.5; }
+.eligibility-note.show { display:block; animation:questionIn .35s ease; }
+
+.loading-screen { min-height:650px; color:#fff; }
+.loading-text { color:#fff; font-size:clamp(1.4rem,3vw,2.6rem); letter-spacing:-.04em; }
+.spinner { width:110px; height:110px; border-width:2px; border-color:rgba(255,255,255,.08); border-top-color:var(--profile-accent); box-shadow:0 0 45px rgba(var(--profile-rgb),.23),inset 0 0 32px rgba(var(--profile-rgb),.12); }
+.loading-screen p { color:rgba(255,255,255,.55)!important; }
+.result-container { max-width:1120px; }
+.result-header h1 { color:#fff; font-size:clamp(2.5rem,5vw,4.7rem); letter-spacing:-.065em; }
+.result-header p { color:rgba(255,255,255,.62); }
+.main-rec { border:1px solid rgba(var(--profile-rgb),.4); border-radius:30px; background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(245,250,251,.92)); box-shadow:0 35px 80px rgba(0,0,0,.28); }
+.alts-header { color:#fff; }
+.alt-card { border-radius:22px; }
+
+@media (max-width: 980px) {
+  .journey-shell { grid-template-columns:1fr; }
+  .profile-panel { min-height:auto; padding:28px; }
+  .profile-panel h2 { font-size:2.25rem; }
+  .profile-object { position:absolute; width:150px; height:150px; right:18px; top:42px; opacity:.55; margin:0; }
+  .core { inset:43px; font-size:1.7rem; border-radius:20px; }
+  .profile-map { max-width:65%; margin-top:24px; }
+  .privacy-note { position:static; margin-top:28px; }
+  .question-stage { min-height:auto; }
+}
+@media (max-width: 680px) {
+  .app-header { height:66px; padding:0 16px; }
+  .brand { font-size:1rem; }
+  .brand img { width:38px; height:38px; }
+  .brand::after { display:none; }
+  .main-content { padding:84px 10px 24px; }
+  .profile-panel { border-radius:25px; padding:23px; }
+  .profile-panel h2 { font-size:1.85rem; max-width:250px; }
+  .profile-panel > p { font-size:.82rem; max-width:70%; }
+  .profile-object { width:125px; height:125px; right:0; top:48px; }
+  .core { inset:39px; font-size:1.35rem; }
+  .orbit.second { inset:2px 27px; }
+  .profile-map { max-width:100%; }
+  .question-stage { padding:22px 18px 30px; border-radius:25px; }
+  .progress-container { margin-bottom:34px; }
+  .question-title { font-size:2rem; }
+  .question-sub { margin-bottom:26px; font-size:.86rem; }
+  .options-grid.cols-2 { grid-template-columns:1fr; }
+  .opt-btn { min-height:85px; padding:13px 14px; gap:11px; }
+  .opt-btn::before { display:none; }
+  .opt-icon { flex-basis:44px; width:44px; height:44px; font-size:1.35rem; border-radius:14px; }
+  .opt-arrow { width:27px; height:27px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; }
+}
+</style>
+<link rel="stylesheet" href="css/brand-final.css?v=20260815-final1">
+</head>
+<body>
+
+  <header class="app-header">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.jpg" alt="OISOGlobal">
+      OISOGlobal
+    </a>
+    <button class="back-btn" id="btn-back" onclick="goBack()" style="display:none;">← Volver</button>
+  </header>
+
+  <main class="main-content">
+    <div class="ambient" aria-hidden="true"><i class="ambient-orb one"></i><i class="ambient-orb two"></i></div>
+    <section class="journey-shell" id="journey-shell">
+      <aside class="profile-panel" aria-label="Perfil en construcción">
+        <div class="studio-kicker">OISO Discovery Studio</div>
+        <h2 id="profile-title">Tu próxima versión empieza aquí.</h2>
+        <p id="profile-copy">Cinco decisiones breves para encontrar una maestría que conecte con tu experiencia y tus planes.</p>
+        <div class="profile-object" aria-hidden="true">
+          <div class="orbit"></div><div class="orbit second"></div>
+          <div class="core" id="profile-core">✦</div>
+        </div>
+        <div class="profile-signal" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="profile-map">
+          <div class="profile-map-label">Tu mapa de afinidad</div>
+          <div class="profile-chips" id="profile-chips"><span class="profile-empty">Aún sin señales · elige tu primera respuesta</span></div>
+        </div>
+        <div class="privacy-note"><span>◉</span> Tus respuestas solo se usan para personalizar esta recomendación.</div>
+      </aside>
+
+      <section class="question-stage" id="question-stage" data-step="01">
+    
+    <!-- PROGRESS -->
+    <div class="progress-container" id="progress-container">
+      <div class="progress-meta">
+        <span>Paso <span id="current-step-num">1</span> de 5</span>
+        <strong id="progress-pct">20%</strong>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 20%;"></div>
+      </div>
+      <div class="step-dots" id="step-dots" aria-hidden="true"></div>
+    </div>
+
+    <!-- QUIZ CARD -->
+    <div class="quiz-card" id="quiz-card">
+      <div class="eyebrow" id="q-eyebrow">Pregunta 1 · Elegibilidad</div>
+      <h1 class="question-title" id="q-title">¿Cuentas con un título universitario?</h1>
+      <p class="question-sub" id="q-sub">Nuestras maestrías de España y EE.UU. requieren titulación universitaria previa.</p>
+      
+      <div class="options-grid cols-2" id="q-options">
+        <!-- Opciones generadas por JS -->
+      </div>
+      <div class="eligibility-note" id="eligibility-note" role="status">Para acceder a una maestría necesitas haber completado una titulación universitaria o técnica. Podemos orientarte cuando obtengas el título.</div>
+    </div>
+      </section>
+    </section>
+
+    <!-- LOADING SCREEN -->
+    <div class="loading-screen" id="loading-screen">
+      <div class="spinner"></div>
+      <div class="loading-text">Analizando tu perfil y buscando el mejor programa...</div>
+      <p style="color: var(--text-md); max-width: 400px; margin: 0 auto;">Estamos revisando las opciones de nuestras instituciones en España y Estados Unidos.</p>
+    </div>
+
+    <!-- RESULT PAGE -->
+    <div class="result-container" id="result-container">
+      <div class="result-header">
+        <h1>¡Encontramos tu maestría ideal!</h1>
+        <p>Basado en tu perfil, esta es la mejor opción para potenciar tu carrera profesional con titulación internacional.</p>
+      </div>
+
+      <div class="main-rec" id="main-rec">
+        <div class="rec-badge" id="rec-country">🇪🇸 España</div>
+        <div class="rec-provider" id="rec-provider">MEBS Business School</div>
+        <h2 class="rec-title" id="rec-title">Máster en Alta Dirección Empresarial (MBA)</h2>
+        <p class="rec-desc" id="rec-desc">Programa integral para liderar organizaciones en entornos competitivos. Abarca estrategia, finanzas, marketing e inteligencia artificial.</p>
+        
+        <div class="rec-meta">
+          <div class="meta-item"><div class="meta-icon">🌐</div> 100% Online</div>
+          <div class="meta-item"><div class="meta-icon">🎓</div> Título Internacional</div>
+          <div class="meta-item"><div class="meta-icon">⏱️</div> A tu propio ritmo</div>
+        </div>
+
+        <div class="cta-group">
+          <!-- Botón de Beca que redirige al flujo de registro de la web (index.html#formulario) -->
+          <a href="login.html?mode=signup" class="btn btn-primary" id="btn-apply" onclick="saveRecommendation()">Postular a una Beca para este programa →</a>
+          <a href="#" target="_blank" class="btn btn-outline" id="btn-info">Ver web oficial del programa</a>
+        </div>
+      </div>
+
+      <h3 class="alts-header">Otras opciones que también encajan contigo</h3>
+      <div class="alts-grid" id="alts-grid">
+        <!-- Generado por JS -->
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script>
+    /* ── CATÁLOGO DE PROGRAMAS ── */
+    const CATALOG = {
+      salud: [
+        { id: 'uci', title: 'Máster en Enfermería UCI', provider: 'Medicarama / OISOGlobal', country: '🇪🇸 España', url: 'https://postgrados.oisoglobal.com/', desc: 'Profundiza en la valoración, monitorización y cuidado integral del paciente crítico.' },
+        { id: 'gestion_salud', title: 'Máster en Dirección y Gestión Sanitaria', provider: 'Medicarama / OISOGlobal', country: '🇪🇸 España', url: 'https://postgrados.oisoglobal.com/', desc: 'Integra dirección, planificación y liderazgo aplicados a instituciones sanitarias.' },
+        { id: 'urgencias', title: 'Máster en Urgencias y Emergencias', provider: 'Medicarama / OISOGlobal', country: '🇪🇸 España', url: 'https://postgrados.oisoglobal.com/', desc: 'Desarrolla competencias para la estabilización y atención segura de pacientes.' },
+        { id: 'mba_salud', title: 'MBA con Orientación en Salud', provider: 'MTA University', country: '🇺🇸 EE.UU.', url: 'https://mta.university/', desc: 'MBA especializado en la gestión de hospitales, clínicas y sistemas de salud.' }
+      ],
+      negocios: [
+        { id: 'mba_eobs', title: 'Máster en Alta Dirección Empresarial (MBA)', provider: 'European Open Business School', country: '🇪🇸 España', url: 'https://www.europeanopen.es/alta-direccion-empresarial-european-open/', desc: 'Gestión estratégica, finanzas, marketing, organización y liderazgo.' },
+        { id: 'mba_mebs', title: 'Máster en Administración de Empresas (MBA+)', provider: 'MEBS', country: '🇪🇸 España', url: 'https://mebs.es/', desc: 'MBA con enfoque en competencias digitales, IA y gestión estratégica.' },
+        { id: 'mba_mta', title: 'Maestría en Administración de Empresas', provider: 'MTA University', country: '🇺🇸 EE.UU.', url: 'https://mta.university/', desc: 'MBA 100% online con validez en Estados Unidos para formar líderes globales.' }
+      ],
+      tecnologia: [
+        { id: 'data_science', title: 'Máster en Analítica y Big Data', provider: 'MEBS', country: '🇪🇸 España', url: 'https://mebs.es/', desc: 'Visualización de datos, KPIs, Business Intelligence y toma de decisiones.' },
+        { id: 'digital_business', title: 'Máster en Digital Business', provider: 'MEBS', country: '🇪🇸 España', url: 'https://mebs.es/', desc: 'Dirección estratégica de negocios digitales, startups e innovación.' },
+        { id: 'ciberseguridad', title: 'Máster en Ciberseguridad', provider: 'MEBS', country: '🇪🇸 España', url: 'https://mebs.es/', desc: 'Seguridad ofensiva y defensiva, hacking ético y gestión de incidentes.' },
+        { id: 'mba_ia', title: 'MBA en Inteligencia Artificial', provider: 'MTA University', country: '🇺🇸 EE.UU.', url: 'https://mta.university/', desc: 'Doble titulación que integra herramientas de IA en la estrategia empresarial.' }
+      ],
+      educacion: [
+        { id: 'educacion_mta', title: 'Maestría en Ciencias de la Educación', provider: 'MTA University', country: '🇺🇸 EE.UU.', url: 'https://mta.university/', desc: 'Pedagogía, diseño curricular, liderazgo educativo y tecnologías aplicadas.' }
+      ],
+      arte: [
+        { id: 'bellas_artes', title: 'Maestría en Bellas Artes (MFA)', provider: 'MTA University', country: '🇺🇸 EE.UU.', url: 'https://mta.university/', desc: 'Desarrollo artístico contemporáneo con titulación válida en EE.UU.' }
+      ],
+      marketing: [
+        { id: 'mkt_mebs', title: 'Máster en Marketing Digital', provider: 'MEBS', country: '🇪🇸 España', url: 'https://mebs.es/', desc: 'SEO, SEM, redes sociales, analítica web y estrategia digital de marca.' },
+        { id: 'mkt_mta', title: 'Maestría en Marketing', provider: 'MTA University', country: '🇺🇸 EE.UU.', url: 'https://mta.university/', desc: 'Comportamiento del consumidor, marketing digital y gestión integral de marca.' }
+      ]
+    };
+
+    /* ── PREGUNTAS DEL FUNNEL ── */
+    const QUESTIONS = [
+      {
+        id: 'grado',
+        eyebrow: 'Pregunta 1 · Elegibilidad',
+        title: '¿Cuentas con un título universitario?',
+        sub: 'Nuestras maestrías de España y EE.UU. requieren titulación universitaria previa o titulación técnica equivalente.',
+        options: [
+          { val: 'universitario', icon: '🎓', label: 'Sí, soy Titulado Universitario', desc: 'Tengo grado de Bachiller o Licenciatura.' },
+          { val: 'tecnico', icon: '⚙️', label: 'Sí, soy Titulado Técnico', desc: 'Tengo un título técnico profesional (mín. 3 años).' },
+          { val: 'no', icon: '⏳', label: 'Aún no me he titulado', desc: 'Sigo estudiando o no tengo el título emitido.' }
+        ]
+      },
+      {
+        id: 'area',
+        eyebrow: 'Pregunta 2 · Área de Estudio',
+        title: '¿En qué área te gustaría especializarte?',
+        sub: 'Elige el sector que mejor se alinee con tu perfil y metas profesionales.',
+        options: [
+          { val: 'salud', icon: '🩺', label: 'Ciencias de la Salud', desc: 'Enfermería, Gestión Sanitaria, UCI, Urgencias.' },
+          { val: 'negocios', icon: '📈', label: 'Negocios y Alta Dirección', desc: 'MBA, Gestión Empresarial, Liderazgo.' },
+          { val: 'tecnologia', icon: '💻', label: 'Tecnología y Datos', desc: 'Big Data, Ciberseguridad, Inteligencia Artificial.' },
+          { val: 'marketing', icon: '📣', label: 'Marketing y Comunicación', desc: 'Marketing Digital, Estrategia de Marca.' },
+          { val: 'educacion', icon: '🏫', label: 'Educación', desc: 'Ciencias de la Educación, Pedagogía.' },
+          { val: 'arte', icon: '🎨', label: 'Arte y Diseño', desc: 'Bellas Artes, Desarrollo Artístico.' }
+        ],
+        cols: 2
+      },
+      {
+        id: 'pais',
+        eyebrow: 'Pregunta 3 · Respaldo Académico',
+        title: '¿De qué país prefieres que sea tu universidad?',
+        sub: 'Todos nuestros programas son 100% Online, pero puedes elegir el origen de la titulación.',
+        options: [
+          { val: 'ES', icon: '🇪🇸', label: 'España', desc: 'Universidades europeas (MEBS, European Open, Medicarama).' },
+          { val: 'US', icon: '🇺🇸', label: 'Estados Unidos', desc: 'Titulación norteamericana (MTA University).' },
+          { val: 'any', icon: '🌐', label: 'Me es indiferente', desc: 'Priorizo el plan de estudios sobre el país.' }
+        ]
+      },
+      {
+        id: 'especialidad',
+        eyebrow: 'Pregunta 4 · Enfoque Específico',
+        title: 'Dentro de tu área, ¿qué tema te atrae más?',
+        sub: 'Ayúdanos a perfilar la maestría exacta para ti.',
+        getOptions: (state) => {
+          if(state.area === 'salud') return [
+            { val: 'clinico', icon: '🚑', label: 'Práctica Clínica', desc: 'UCI, Urgencias, Quirófano.' },
+            { val: 'gestion', icon: '🏥', label: 'Gestión Hospitalaria', desc: 'Dirección de instituciones de salud.' }
+          ];
+          if(state.area === 'negocios') return [
+            { val: 'general', icon: '🏢', label: 'Alta Dirección (MBA General)', desc: 'Visión 360° de la empresa.' },
+            { val: 'ia', icon: '🤖', label: 'MBA enfocado en Tecnología/IA', desc: 'Negocios impulsados por Inteligencia Artificial.' }
+          ];
+          if(state.area === 'tecnologia') return [
+            { val: 'datos', icon: '📊', label: 'Data Science y Big Data', desc: 'Análisis de datos para negocios.' },
+            { val: 'seguridad', icon: '🛡️', label: 'Ciberseguridad', desc: 'Protección de activos digitales.' },
+            { val: 'digital', icon: '🚀', label: 'Transformación Digital', desc: 'Innovación en modelos de negocio.' }
+          ];
+          return [
+            { val: 'general', icon: '🎯', label: 'Formación Integral', desc: 'Dominio completo de la disciplina.' }
+          ];
+        }
+      },
+      {
+        id: 'inicio',
+        eyebrow: 'Pregunta 5 · Disponibilidad',
+        title: '¿Cuándo te gustaría comenzar tus estudios?',
+        sub: 'Esto nos ayudará a verificar convocatorias y becas disponibles.',
+        options: [
+          { val: 'inmediato', icon: '⚡', label: 'Lo antes posible', desc: 'Quiero aprovechar las convocatorias actuales.' },
+          { val: '3_meses', icon: '📆', label: 'En 1 a 3 meses', desc: 'Me estoy planificando a corto plazo.' },
+          { val: '6_meses', icon: '🧭', label: 'Aún lo estoy evaluando', desc: 'Solo busco información por ahora.' }
+        ]
+      }
+    ];
+
+    /* ── STATE ── */
+    let currentStep = 0;
+    let state = {};
+    let finalRecommendation = null;
+
+    const PROFILE_META = {
+      salud: { icon:'🫀', title:'Cuidar también es liderar.', copy:'Tu ruta combina impacto humano, precisión y evolución profesional.' },
+      tecnologia: { icon:'⌘', title:'Diseña lo que aún no existe.', copy:'Tu perfil apunta a sistemas, datos y decisiones que transforman industrias.' },
+      negocios: { icon:'↗', title:'Convierte visión en dirección.', copy:'Tu ruta se construye alrededor de estrategia, crecimiento y liderazgo.' },
+      marketing: { icon:'✺', title:'Haz que las ideas conecten.', copy:'Creatividad, cultura y datos se unen en tu mapa profesional.' },
+      educacion: { icon:'◫', title:'Transforma cómo aprendemos.', copy:'Tu perfil busca multiplicar conocimiento y generar oportunidades reales.' },
+      arte: { icon:'✦', title:'Dale forma a tu voz propia.', copy:'Tu ruta une sensibilidad, experimentación y una mirada auténtica.' }
+    };
+    const VALUE_LABELS = {
+      universitario:'Título universitario', tecnico:'Título técnico', salud:'Salud', negocios:'Negocios', tecnologia:'Tecnología',
+      marketing:'Marketing', educacion:'Educación', arte:'Arte y diseño', ES:'España', US:'Estados Unidos', any:'Mejor programa',
+      clinico:'Práctica clínica', gestion:'Gestión', general:'Formación integral', ia:'Tecnología e IA', datos:'Datos',
+      seguridad:'Ciberseguridad', digital:'Transformación digital', inmediato:'Inicio inmediato', '3_meses':'En 1–3 meses', '6_meses':'Explorando opciones'
+    };
+
+    function updateProfile() {
+      const meta = PROFILE_META[state.area];
+      document.body.dataset.profile = state.area || '';
+      document.getElementById('profile-core').textContent = meta?.icon || '✦';
+      document.getElementById('profile-title').textContent = meta?.title || 'Tu próxima versión empieza aquí.';
+      document.getElementById('profile-copy').textContent = meta?.copy || 'Cinco decisiones breves para encontrar una maestría que conecte con tu experiencia y tus planes.';
+      const values = QUESTIONS.slice(0, currentStep).map(q => state[q.id]).filter(Boolean);
+      document.getElementById('profile-chips').innerHTML = values.length
+        ? values.map((value, index) => `<span class="profile-chip" style="animation-delay:${index * 60}ms">${VALUE_LABELS[value] || value}</span>`).join('')
+        : '<span class="profile-empty">Aún sin señales · elige tu primera respuesta</span>';
+    }
+
+    /* ── LOGIC ── */
+    function renderStep() {
+      if (currentStep >= QUESTIONS.length) {
+        showLoadingAndResults();
+        return;
+      }
+
+      const q = QUESTIONS[currentStep];
+      updateProfile();
+      document.getElementById('q-eyebrow').textContent = q.eyebrow;
+      document.getElementById('q-title').textContent = q.title;
+      document.getElementById('q-sub').textContent = q.sub;
+
+      const optsContainer = document.getElementById('q-options');
+      optsContainer.className = q.cols === 2 ? 'options-grid cols-2' : 'options-grid';
+      
+      let opts = typeof q.getOptions === 'function' ? q.getOptions(state) : q.options;
+      
+      optsContainer.innerHTML = opts.map(o => `
+        <button class="opt-btn" type="button" onclick="handleAnswer('${q.id}', '${o.val}', this)" aria-label="${o.label}: ${o.desc}">
+          <div class="opt-icon">${o.icon}</div>
+          <div class="opt-content">
+            <span class="opt-label">${o.label}</span>
+            <span class="opt-desc">${o.desc}</span>
+          </div>
+          <div class="opt-arrow">→</div>
+        </button>
+      `).join('');
+
+      // Progress bar
+      const pct = Math.round(((currentStep + 1) / QUESTIONS.length) * 100);
+      document.getElementById('current-step-num').textContent = currentStep + 1;
+      document.getElementById('progress-pct').textContent = pct + '%';
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('question-stage').dataset.step = String(currentStep + 1).padStart(2, '0');
+      document.getElementById('step-dots').innerHTML = QUESTIONS.map((_, index) => `<i class="step-dot ${index < currentStep ? 'done' : index === currentStep ? 'active' : ''}"></i>`).join('');
+      document.getElementById('eligibility-note').classList.remove('show');
+
+      const card = document.getElementById('quiz-card');
+      card.classList.remove('is-leaving', 'is-entering');
+      void card.offsetWidth;
+      card.classList.add('is-entering');
+
+      document.getElementById('btn-back').style.display = currentStep > 0 ? 'block' : 'none';
+      window.scrollTo(0,0);
+    }
+
+    function handleAnswer(key, val, button) {
+      if (key === 'grado' && val === 'no') {
+        document.getElementById('eligibility-note').classList.add('show');
+        button.classList.add('is-selected');
+        return;
+      }
+
+      state[key] = val;
+      button.classList.add('is-selected');
+      document.getElementById('quiz-card').classList.add('is-leaving');
+      setTimeout(() => { currentStep++; renderStep(); }, 240);
+    }
+
+    function goBack() {
+      if (currentStep > 0) {
+        currentStep--;
+        QUESTIONS.slice(currentStep).forEach(q => delete state[q.id]);
+        renderStep();
+      }
+    }
+
+    function showLoadingAndResults() {
+      document.getElementById('journey-shell').style.display = 'none';
+      document.getElementById('btn-back').style.display = 'none';
+      document.getElementById('loading-screen').style.display = 'flex';
+      
+      setTimeout(calculateResults, 2000);
+    }
+
+    function calculateResults() {
+      document.getElementById('loading-screen').style.display = 'none';
+      document.getElementById('result-container').style.display = 'block';
+
+      // 1. Filtrar por Área
+      let pool = CATALOG[state.area] || CATALOG['negocios'];
+
+      // 2. Filtrar por País (si aplica)
+      if (state.pais !== 'any') {
+        let countryFlag = state.pais === 'ES' ? '🇪🇸' : '🇺🇸';
+        let countryPool = pool.filter(p => p.country.includes(countryFlag));
+        if (countryPool.length > 0) pool = countryPool; // Si hay opciones en el país, úsalas. Si no, usa el pool general.
+      }
+
+      // 3. Recomendación principal
+      const rec = pool[0];
+      finalRecommendation = rec;
+
+      document.getElementById('rec-title').textContent = rec.title;
+      document.getElementById('rec-desc').textContent = rec.desc;
+      document.getElementById('rec-provider').textContent = rec.provider;
+      document.getElementById('rec-country').textContent = rec.country;
+      document.getElementById('btn-info').href = rec.url;
+
+      // 4. Alternativas
+      const alts = (CATALOG[state.area] || []).filter(p => p.id !== rec.id).slice(0,3);
+      
+      // Si no hay 3 alternativas en la misma área, rellenamos con negocios
+      if (alts.length < 3) {
+        const extra = CATALOG['negocios'].filter(p => p.id !== rec.id);
+        alts.push(...extra.slice(0, 3 - alts.length));
+      }
+
+      const altsGrid = document.getElementById('alts-grid');
+      altsGrid.innerHTML = alts.map(alt => `
+        <div class="alt-card">
+          <div class="alt-provider">${alt.country} · ${alt.provider}</div>
+          <h3 class="alt-title">${alt.title}</h3>
+          <p class="alt-desc">${alt.desc}</p>
+          <a href="${alt.url}" target="_blank" class="alt-link">Ver información oficial →</a>
+        </div>
+      `).join('');
+    }
+
+    // Guarda el programa para que se autoseleccione en el Formulario del index.html
+    function saveRecommendation() {
+      if(finalRecommendation) {
+        // Formato esperado por storage.js para "PROGRAM"
+        const countryCode = state.pais === 'ES' || finalRecommendation.country.includes('España') ? 'ES' : 'US';
+        Storage.saveProgram({
+          areaId: state.area,
+          areaLabel: finalRecommendation.title,
+          areaIcon: ({salud:'🩺',negocios:'📈',tecnologia:'💻',marketing:'📣',educacion:'📚',arte:'🎨'})[state.area] || '🎓',
+          countryCode: countryCode,
+          countryLabel: finalRecommendation.country.replace(/[^A-Za-zñÑáéíóúÁÉÍÓÚ\s]/g, '').trim(),
+          countryFlag: finalRecommendation.country.replace(/[A-Za-zñÑáéíóúÁÉÍÓÚ\s]/g, '').trim()
+        });
+      }
+    }
+
+    // Iniciar
+    renderStep();
+  </script>
+</body>
+</html>

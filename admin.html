@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Panel administrativo del portal de becas OISOGlobal">
+  <title>Administración · OISOGlobal</title>
+  <link rel="stylesheet" href="css/admin.css?v=20260814-admin1">
+  <link rel="stylesheet" href="css/route-oiso.css?v=20260815-route1">
+  <link rel="stylesheet" href="css/brand-final.css?v=20260815-final1">
+</head>
+<body>
+  <div class="admin-loading" id="admin-loading" role="status"><div class="loading-card"><div class="loading-mark">OI</div><strong>Preparando el panel</strong><span>Reuniendo postulantes y estados del proceso.</span><i></i></div></div>
+  <div class="admin-app" id="admin-app" hidden>
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="index.html"><img src="assets/logo.jpg" alt="OISOGlobal"><span><strong>OISOGlobal</strong><small>Administración de becas</small></span></a>
+      <div class="admin-nav-label">Gestión</div>
+      <nav><a class="active" href="#resumen"><span>01</span>Resumen general</a><a href="#postulantes"><span>02</span>Postulantes</a></nav>
+      <div class="admin-session"><div class="admin-avatar">AD</div><div><strong>Administrador</strong><span id="admin-email">Sesión protegida</span></div></div>
+    </aside>
+    <main class="admin-main">
+      <header class="admin-topbar"><div><span>Portal administrativo</span><h1>Control de postulaciones</h1></div><div class="topbar-actions"><span id="admin-date"></span><button id="admin-logout" type="button">Cerrar sesión</button></div></header>
+      <div class="admin-content">
+        <section class="admin-hero" id="resumen"><div><span class="hero-kicker">Visión general</span><h2>Todo el proceso, en un solo lugar.</h2><p>Consulta quién se registró, qué evaluación completó y cuál es el siguiente paso de cada postulante.</p></div><div class="hero-orb"><strong id="hero-active-count">0</strong><span>postulantes</span></div></section>
+        <section class="stat-grid" aria-label="Indicadores del proceso">
+          <article><span class="stat-icon">U</span><div><small>Usuarios registrados</small><strong id="stat-users">0</strong></div></article>
+          <article><span class="stat-icon">✓</span><div><small>Evaluaciones completas</small><strong id="stat-exams">0</strong></div></article>
+          <article><span class="stat-icon">M</span><div><small>Maestrías elegidas</small><strong id="stat-programs">0</strong></div></article>
+          <article><span class="stat-icon">A</span><div><small>Admitidos</small><strong id="stat-admitted">0</strong></div></article>
+        </section>
+        <section class="admin-insights" aria-label="Prioridades de seguimiento"><article><small>Sin actividad por 3+ d&iacute;as</small><strong id="insight-stale">0</strong></article><article><small>Documentos observados</small><strong id="insight-observed">0</strong></article><article><small>Listos para siguiente etapa</small><strong id="insight-ready">0</strong></article></section>
+        <section class="admin-panel" id="postulantes">
+          <div class="panel-head"><div><span>Base de usuarios</span><h2>Seguimiento de postulantes</h2><p id="result-copy">Cargando registros…</p></div><button class="refresh-button" id="admin-refresh" type="button">Actualizar</button></div>
+          <div class="table-tools"><label class="search-box"><span>⌕</span><input id="admin-search" type="search" placeholder="Buscar por nombre, correo, país o maestría" autocomplete="off"></label><label class="filter-box"><span>Etapa</span><select id="stage-filter"><option value="all">Todas las etapas</option><option value="account_created">Cuenta creada</option><option value="exam_pending">Evaluación pendiente</option><option value="program_pending">Elegir maestría</option><option value="documents_pending">Documentos pendientes</option><option value="documents_review">Documentos en revisión</option><option value="payment_pending">Confirmación de plaza</option><option value="admission_review">Admisión en revisión</option><option value="admitted">Admitido</option><option value="rejected">Proceso finalizado</option><option value="staff">Equipo administrativo</option></select></label></div>
+          <div class="table-tools admin-extra-tools"><label class="filter-box"><span>Pa&iacute;s</span><select id="country-filter"><option value="all">Todos los pa&iacute;ses</option></select></label><label class="filter-box"><span>Actividad</span><select id="activity-filter"><option value="all">Cualquier fecha</option><option value="stale">Sin actividad por 3+ d&iacute;as</option><option value="recent">Actividad reciente</option></select></label><button class="refresh-button export-button" id="admin-export" type="button">Exportar CSV</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Usuario</th><th>Evaluación</th><th>Maestría</th><th>Etapa actual</th><th>Documentos</th><th>Última actividad</th><th></th></tr></thead><tbody id="users-table"></tbody></table><div class="table-empty" id="table-empty" hidden><strong>No encontramos resultados</strong><span>Prueba con otra búsqueda o etapa.</span></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <section class="access-state" id="access-denied" hidden><div><span>!</span><h1>Acceso restringido</h1><p>Esta sección está disponible únicamente para cuentas administradoras.</p><a href="dashboard.html">Volver a mi postulación</a></div></section>
+  <section class="access-state" id="admin-error" hidden><div><span>!</span><h1>No pudimos cargar el panel</h1><p id="admin-error-copy">Revisa tu conexión e inténtalo nuevamente.</p><button type="button" onclick="location.reload()">Volver a intentar</button></div></section>
+  <dialog class="user-dialog" id="user-dialog" aria-labelledby="user-dialog-title"><div class="dialog-shell"><header><div><span>Expediente del usuario</span><h2 id="user-dialog-title">Detalle del postulante</h2><p id="user-dialog-email"></p></div><button id="user-dialog-close" type="button" aria-label="Cerrar">×</button></header><div class="detail-grid" id="user-detail"></div></div></dialog>
+  <div class="admin-toast" id="admin-toast" hidden role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/storage.js"></script><script src="js/supabase-config.js"></script><script src="js/supabase-api.js?v=20260814-admin1"></script><script src="js/admin.js?v=20260814-admin1"></script>
+  <script src="js/admin-ux.js?v=20260815-route1"></script>
+</body>
+</html>

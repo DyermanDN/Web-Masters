@@ -1,0 +1,26 @@
+# Local browser and visual test artifacts
+tmp/
+
+# Dependencies and generated output
+node_modules/
+dist/
+coverage/
+
+# Unused high-resolution source images (optimized WebP files are published)
+assets/scene-*-3d.png
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Portal personal para postulantes del programa de becas OISOGlobal">
+  <title>Mi postulación · OISOGlobal</title>
+  <link rel="stylesheet" href="css/dashboard.css?v=20260814-orientation1">
+  <link rel="stylesheet" href="css/route-oiso.css?v=20260815-route1">
+  <link rel="stylesheet" href="css/brand-final.css?v=20260815-final1">
+</head>
+<body>
+  <div class="loading" id="loading" role="status" aria-live="polite"><div class="loading-card"><div class="loading-mark">OI</div><strong>Preparando tu espacio personal</strong><span>Estamos reuniendo el estado más reciente de tu postulación.</span><div class="loading-line"></div></div></div>
+  <div class="shell" id="app" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="OISOGlobal"><span class="brand-copy"><strong>OISOGlobal</strong><span>Portal de becas</span></span></a>
+      <div class="portal-label">Mi espacio</div>
+      <nav class="nav" aria-label="Navegación del portal">
+        <a class="nav-link active" href="#inicio"><span class="nav-icon">01</span>Resumen</a>
+        <a class="nav-link" href="#programa"><span class="nav-icon">02</span>Mi programa</a>
+        <a class="nav-link" href="#evaluacion"><span class="nav-icon">03</span>Evaluación</a>
+        <a class="nav-link" href="#documentos"><span class="nav-icon">04</span>Documentos</a>
+      </nav>
+      <div class="support-card"><b>¿Necesitas orientación?</b><p>Tu asesor podrá acompañarte cuando inicie la validación documental.</p><a href="mailto:info@oisoglobal.com">Contactar a OISOGlobal →</a></div>
+      <div class="side-user"><div class="avatar" id="user-initials">OI</div><div><strong id="side-user-name">Postulante</strong><span id="side-user-email">Sesión protegida</span></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="top-actions"><button class="menu" id="menu" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button><div class="top-title"><span>Portal del postulante</span><strong>Mi postulación</strong></div></div><div class="top-actions"><div class="date-chip" id="today"></div><button class="logout" id="logout" type="button">Cerrar sesión</button></div></header>
+      <div class="content" id="content">
+        <section class="next-step-card" aria-labelledby="next-step-title"><div class="next-step-index" id="next-step-index">01</div><div><small>Tu siguiente paso</small><strong id="next-step-title">Completar la evaluaci�n acad�mica</strong><p id="next-step-detail">Necesitar�s 20 minutos y una conexi�n estable.</p></div><a class="primary-action" id="next-step-link" href="#evaluacion">Continuar </a></section>
+        <ol class="route-strip" id="route-strip" aria-label="La Ruta OISO"><li class="active">Descubrir</li><li>Evaluar</li><li>Elegir</li><li>Documentar</li><li>Postular</li><li>Iniciar</li></ol>
+        <section class="hero" id="inicio"><div class="hero-copy"><div class="status-pill"><i class="status-dot"></i><span id="hero-stage">Proceso activo</span></div><h1 id="welcome">Tu futuro académico empieza aquí.</h1><p id="next-copy">Consulta el avance de tu beca y completa cada etapa de tu postulación.</p><div class="hero-action"><a class="primary-action" id="next-action" href="#evaluacion">Ver mi siguiente paso →</a><span class="hero-meta" id="updated-label">Información protegida por tu sesión</span></div></div><div class="hero-visual"><img class="hero-scene" id="hero-scene" src="assets/scene-health-3d.webp" alt=""><div class="progress-orb" id="progress-orb" style="--value:0"><div><strong id="progress-value">0%</strong><span>completado</span></div></div></div></section>
+        <section class="quick-grid" aria-label="Resumen de postulación">
+          <article class="quick-card"><div class="quick-icon">A</div><div class="quick-label">Etapa actual</div><div class="quick-value" id="stage">Evaluación</div><div class="quick-note" id="stage-note">Continúa con tu proceso</div></article>
+          <article class="quick-card"><div class="quick-icon">✓</div><div class="quick-label">Puntaje</div><div class="quick-value" id="score">Pendiente</div><div class="quick-note">Evaluación sobre 20 puntos</div></article>
+          <article class="quick-card"><div class="quick-icon">%</div><div class="quick-label">Beca asignada</div><div class="quick-value" id="scholarship">Por definir</div><div class="quick-note" id="scholarship-note">Depende de tu resultado</div></article>
+          <article class="quick-card"><div class="quick-icon">D</div><div class="quick-label">Documentos</div><div class="quick-value" id="docs-count">0 de 3</div><div class="quick-note">Requisitos principales</div></article>
+        </section>
+        <section class="section-grid"><div class="stack">
+          <article class="card"><div class="card-head"><div><div class="card-kicker">Ruta de postulación</div><h2>Tu proceso, paso a paso</h2><p class="card-sub">Cada etapa se activa al completar la anterior. Aquí siempre verás qué sigue.</p></div><span class="soft-badge" id="route-badge">0% completado</span></div><div class="timeline"><div class="timeline-step" data-index="0"><div class="step-dot">1</div><strong>Evaluación</strong><span>Examen de beca</span></div><div class="timeline-step" data-index="1"><div class="step-dot">2</div><strong>Elegir maestría</strong><span>Programa académico</span></div><div class="timeline-step" data-index="2"><div class="step-dot">3</div><strong>Documentos</strong><span>Expediente académico</span></div><div class="timeline-step" data-index="3"><div class="step-dot">4</div><strong>Inversión</strong><span>Confirmación de plaza</span></div><div class="timeline-step" data-index="4"><div class="step-dot">5</div><strong>Admisión</strong><span>Decisión final</span></div></div></article>
+          <article class="card program-card" id="programa">
+  <img class="program-image" id="program-image" src="assets/scene-education-3d.webp" alt="">
+  <div class="program-body">
+    <div class="program-icon" id="area-icon">🎓</div>
+    <div class="card-kicker" id="program-kicker" style="margin-top:17px;color:#72eee8">Programa pendiente</div>
+    <h2 id="program-name">Aún no has elegido una maestría</h2>
+    <p id="program-destination">Podrás elegirla después de completar tu evaluación.</p>
+    <div class="program-tags" id="program-tags" hidden><span>100% online</span><span id="destination-tag">Destino internacional</span><span>Acompañamiento OISO</span></div>
+    <div class="why-match" id="why-match" hidden><span>Compatible con tu �rea de inter�s</span><span>Modalidad flexible para continuar trabajando</span><span>Disponible dentro de tu beneficio acad�mico</span></div>
+    <div class="program-actions"><button class="primary-action program-select-action" id="program-select-action" type="button" hidden>Elegir maestría →</button><a class="program-official" id="program-official" href="#" target="_blank" rel="noopener" hidden>Ver sitio oficial ↗</a></div>
+  </div>
+</article>
+          <article class="card" id="evaluacion"><div class="card-head"><div><div class="card-kicker">Evaluación académica</div><h2>Tu resultado</h2><p class="card-sub" id="evaluation-sub">Cuando completes el examen encontrarás aquí tu desempeño detallado.</p></div><span class="soft-badge" id="evaluation-badge">Pendiente</span></div><div class="evaluation-score"><div class="score-box"><div><strong id="score-large">—</strong><span id="score-total">sobre 20</span></div></div><div class="evaluation-copy"><h3 id="evaluation-title">Evaluación aún no completada</h3><p id="evaluation-copy">Reserva 20 minutos sin interrupciones y asegúrate de contar con cámara y una conexión estable.</p><a class="primary-action evaluation-action" id="evaluation-action" href="exam.html">Registrar evaluación →</a></div></div><div class="section-bars" id="section-bars" hidden></div></article>
+          <article class="card" id="documentos"><div class="card-head"><div><div class="card-kicker">Expediente digital</div><h2>Documentos requeridos</h2><p class="card-sub" id="documents-helper">Se habilitarán después de elegir tu maestría.</p></div><span class="soft-badge" id="docs-badge">0 presentados</span></div><div class="doc-list"><div class="doc-row" data-doc="identity" data-min-stage="2"><div class="doc-icon">ID</div><div><strong>Documento de identidad</strong><span>DNI, cédula o pasaporte vigente</span></div><div class="doc-actions"><span class="doc-status">Pendiente</span><button class="doc-button doc-view" type="button" hidden>Ver</button><button class="doc-button doc-upload" type="button">Subir</button></div></div><div class="doc-row" data-doc="degree" data-min-stage="2"><div class="doc-icon">TG</div><div><strong>Título o grado académico</strong><span>Diploma o constancia legible</span></div><div class="doc-actions"><span class="doc-status">Pendiente</span><button class="doc-button doc-view" type="button" hidden>Ver</button><button class="doc-button doc-upload" type="button">Subir</button></div></div><div class="doc-row" data-doc="cv" data-min-stage="2"><div class="doc-icon">CV</div><div><strong>Hoja de vida</strong><span>Experiencia académica y profesional</span></div><div class="doc-actions"><span class="doc-status">Pendiente</span><button class="doc-button doc-view" type="button" hidden>Ver</button><button class="doc-button doc-upload" type="button">Subir</button></div></div><div class="doc-row" data-doc="payment_receipt" data-min-stage="3"><div class="doc-icon">CP</div><div><strong>Comprobante de inversión</strong><span>Se habilita en la etapa correspondiente</span></div><div class="doc-actions"><span class="doc-status">Bloqueado</span><button class="doc-button doc-view" type="button" hidden>Ver</button><button class="doc-button doc-upload" type="button" disabled>Subir</button></div></div></div><input id="document-file" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" hidden><p class="upload-message" id="upload-message" role="status" aria-live="polite"></p></article>
+        </div><aside class="stack">
+          <p class="trust-note"><b>Expediente protegido.</b><span>Formatos permitidos: PDF, JPG o PNG. Cada archivo debe pesar menos de 8 MB. Solo el equipo autorizado puede revisarlo.</span></p>
+          <article class="card award"><div class="award-top"><div><small>Beneficio obtenido</small><h2><span id="award-value">—</span><span>%</span></h2></div><div class="award-mark">★</div></div><div class="award-name" id="award-name">Beca pendiente de evaluación</div><p id="award-copy">Tu porcentaje se mostrará cuando finalices la evaluación académica.</p></article>
+          <article class="notice"><strong id="notice-title">Tu siguiente paso</strong><p id="notice-copy">Completa la evaluación para conocer el porcentaje de beca que te corresponde.</p><a id="notice-action" href="#evaluacion">Revisar evaluación →</a></article>
+          <article class="card profile-card">
+          </article>
+          <article class="card" id="activity-card"><div class="card-head"><div><div class="card-kicker">Historial</div><h2>Actividad reciente</h2><p class="card-sub">Cada cambio importante queda registrado aqu�.</p></div></div><div class="activity-list" id="activity-list"><div class="activity-row"><i></i><div><strong>Cuenta creada</strong><span>Tu Ruta OISO est� lista.</span></div><time>Completado</time></div></div></article>
+          <article class="card profile-card">
+  <div class="card-head"><div><div class="card-kicker">Información personal</div><h2 id="profile-name">Postulante OISO</h2><p class="card-sub" id="profile-email">Correo vinculado a tu sesión</p></div><button class="text-button" id="profile-edit" type="button">Editar datos</button></div>
+  <div class="profile-details"><div><span>País de residencia</span><strong id="profile-country">Por completar</strong></div><div><span>WhatsApp</span><strong id="profile-phone">Por completar</strong></div></div>
+</article>
+        </aside></section>
+      </div>
+      <section class="empty-state hidden" id="empty"><div class="state-card"><div class="state-icon">OI</div><h1>No encontramos tu postulación</h1><p>Inicia sesión con el mismo correo que utilizaste en el formulario de registro.</p><a href="index.html">Registrar postulación</a></div></section>
+      <section class="error-state hidden" id="error"><div class="state-card"><div class="state-icon">!</div><h1>No pudimos cargar tu espacio</h1><p id="error-message">Revisa tu conexión e inténtalo nuevamente.</p><button type="button" onclick="location.reload()">Volver a intentar</button></div></section>
+    </main>
+  </div>
+  <dialog class="portal-dialog program-dialog" id="program-dialog" aria-labelledby="program-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-head"><div><span>Orientación académica</span><h2 id="program-dialog-title">Encuentra la maestría que mejor encaja contigo</h2><p>Responde cinco preguntas rápidas. Usaremos tus respuestas para recomendarte programas compatibles con tu perfil.</p></div><button class="dialog-close" id="program-dialog-close" type="button" aria-label="Cerrar">×</button></header>
+      <section class="assessment-shell" id="assessment-shell">
+        <div class="assessment-progress"><div><span id="assessment-step-label">Pregunta 1 de 5</span><strong id="assessment-percent">20%</strong></div><div class="assessment-progress-track"><i id="assessment-progress-fill"></i></div></div>
+        <div class="assessment-stage" id="assessment-stage"></div>
+      </section>
+      <section class="assessment-results" id="assessment-results" hidden>
+        <div class="assessment-result-head"><div><span>Tu mejor ruta</span><h3>Estas maestrías encajan mejor contigo</h3><p>Ordenamos las opciones según tus respuestas. Revisa cada alternativa y elige con cuál deseas continuar.</p></div><button class="text-button" id="assessment-retake" type="button">Repetir orientación</button></div>
+        <p class="catalog-status" id="program-catalog-status" role="status" hidden></p>
+        <div class="program-catalog-grid" id="program-catalog-grid"></div>
+      </section>
+    </div>
+  </dialog>
+  <dialog class="portal-dialog profile-dialog" id="profile-dialog" aria-labelledby="profile-dialog-title">
+    <form class="dialog-shell profile-form" id="profile-form">
+      <header class="dialog-head"><div><span>Tu información</span><h2 id="profile-dialog-title">Completa tus datos personales</h2><p>Usaremos esta información para acompañarte durante la postulación.</p></div><button class="dialog-close" id="profile-dialog-close" type="button" aria-label="Cerrar">×</button></header>
+      <div class="profile-form-grid"><label>Nombres<input id="profile-first-name" name="firstName" autocomplete="given-name" maxlength="80" required></label><label>Apellidos<input id="profile-last-name" name="lastName" autocomplete="family-name" maxlength="80" required></label><label>País de residencia<input id="profile-country-input" name="country" autocomplete="country-name" maxlength="80" placeholder="Ej. Perú"></label><label>WhatsApp<input id="profile-phone-input" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="Ej. +51 999 999 999"></label></div>
+      <div class="dialog-actions"><button class="primary-action" id="profile-submit" type="submit">Guardar cambios</button></div>
+    </form>
+  </dialog>
+  <div class="portal-toast" id="portal-toast" role="status" aria-live="polite" hidden></div>  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/storage.js"></script><script src="js/supabase-config.js"></script><script src="js/supabase-api.js?v=20260814-orientation1"></script><script src="js/dashboard.js?v=20260814-orientation1"></script>
+  <script src="js/dashboard-ux.js?v=20260815-route1"></script>
+  <script src="js/final-copy.js?v=20260815-final1"></script>
+</body>
+</html>

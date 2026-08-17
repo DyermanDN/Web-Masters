@@ -113,7 +113,16 @@ const SupabaseAPI = (() => {
           }
         }
       });
-      if (error) throw new Error('No pudimos crear la cuenta. Verifica el correo y la contraseña.');
+      if (error) {
+        const message = error.code === 'weak_password'
+          ? 'La contrase\u00f1a no cumple los requisitos de seguridad.'
+          : error.code === 'over_email_send_rate_limit'
+            ? 'Se alcanz\u00f3 el l\u00edmite temporal de correos. Espera unos minutos.'
+            : 'No pudimos crear la cuenta. Revisa los datos e int\u00e9ntalo nuevamente.';
+        const wrapped = new Error(message);
+        wrapped.code = error.code || 'SIGNUP_ERROR';
+        throw wrapped;
+      }
       if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
         throw new Error('Ya existe una cuenta con este correo. Ingresa o solicita un código.');
       }
@@ -126,7 +135,16 @@ const SupabaseAPI = (() => {
         email: String(email).trim().toLowerCase(),
         password
       });
-      if (error) throw new Error('El correo o la contraseña no son correctos.');
+      if (error) {
+        const message = error.code === 'email_not_confirmed'
+          ? 'Tu cuenta ya fue creada, pero falta confirmar tu correo. Revisa tu bandeja o reenv\u00eda la confirmaci\u00f3n.'
+          : error.code === 'over_request_rate_limit'
+            ? 'Hay demasiados intentos. Espera un momento antes de volver a ingresar.'
+            : 'El correo o la contrase\u00f1a no son correctos.';
+        const wrapped = new Error(message);
+        wrapped.code = error.code || 'LOGIN_ERROR';
+        throw wrapped;
+      }
       return data;
     },
 

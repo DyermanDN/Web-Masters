@@ -164,7 +164,7 @@
     <h2 class="mb-8">Instrucciones del examen</h2>
     <p class="text-muted mb-4" id="welcome-name" style="font-size:1rem"></p>
 
-    <div class="exam-status-card"><span><strong>Comprobaci&oacute;n lista</strong><br>C&aacute;mara, sesi&oacute;n y conexi&oacute;n verificadas.</span><span>20 preguntas &middot; 20 min</span></div>
+    <div class="exam-status-card"><span><strong>Comprobaci&oacute;n lista</strong><br>C&aacute;mara, sesi&oacute;n y conexi&oacute;n verificadas.</span><span>30 preguntas &middot; 30 min</span></div>
     <div class="fullscreen-hint">
       🖥️ Al hacer clic en "Iniciar", se abrirá el <strong>modo pantalla completa</strong>. No lo cierres.
     </div>
@@ -172,11 +172,11 @@
     <div class="rule-list">
       <div class="rule-item">
         <span class="rule-emoji">⏱️</span>
-        <div><strong>20 minutos totales</strong> para responder las 20 preguntas. 1 minuto por pregunta.</div>
+        <div><strong>30 minutos totales</strong> para responder las 30 preguntas. 1 minuto por pregunta.</div>
       </div>
       <div class="rule-item">
         <span class="rule-emoji">📐🌍🧠</span>
-        <div>Las preguntas abarcan <strong>Razonamiento Matemático</strong>, <strong>Cultura General</strong> y <strong>Psicotécnico</strong>.</div>
+        <div>La evaluaci&oacute;n mide <strong>razonamiento l&oacute;gico, num&eacute;rico, verbal, anal&iacute;tico y abstracto</strong>.</div>
       </div>
       <div class="rule-item">
         <span class="rule-emoji">🚫</span>
@@ -226,7 +226,7 @@
       </div>
       <div class="timer-wrap">
         <span class="timer-icon">⏱️</span>
-        <div class="timer-digits" id="main-timer">20:00</div>
+        <div class="timer-digits" id="main-timer">30:00</div>
       </div>
     </div>
   </header>
@@ -278,14 +278,14 @@
 <script src="js/storage.js"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/supabase-api.js"></script>
-<script src="js/questions.js"></script>
-<script src="js/results.js"></script>
+<script src="js/questions-v2.js"></script>
+<script src="js/results-v2.js"></script>
 <script>
 /* ════════════════════════════════════════════════════════════════
    EXAM ENGINE — self-contained, no module wrapper needed
 ════════════════════════════════════════════════════════════════ */
 
-const TOTAL_TIME    = 20 * 60;   // 20 min
+const TOTAL_TIME    = 30 * 60;   // 30 min
 const Q_TIME        = 60;        // 1 min por pregunta
 const MAX_VIOL      = 3;
 
@@ -641,7 +641,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   }
 });
 </script>
-<dialog id="exam-submit-dialog" class="portal-dialog"><div class="dialog-shell" style="max-width:520px;padding:30px"><h2>Enviar evaluaci&oacute;n</h2><p class="text-muted">Has respondido las 20 preguntas. Al enviar, tu resultado quedar&aacute; registrado y no podr&aacute;s modificarlo.</p><div style="display:flex;gap:12px;justify-content:flex-end;margin-top:24px"><button class="btn btn-primary" id="exam-submit-cancel" type="button">Volver</button><button class="btn btn-gold" id="exam-submit-confirm" type="button">Enviar y ver resultado &rarr;</button></div></div></dialog>
+<dialog id="exam-submit-dialog" class="portal-dialog"><div class="dialog-shell" style="max-width:520px;padding:30px"><h2>Enviar evaluaci&oacute;n</h2><p class="text-muted">Has respondido las 30 preguntas. Al enviar, tu resultado quedar&aacute; registrado y no podr&aacute;s modificarlo.</p><div style="display:flex;gap:12px;justify-content:flex-end;margin-top:24px"><button class="btn btn-primary" id="exam-submit-cancel" type="button">Volver</button><button class="btn btn-gold" id="exam-submit-confirm" type="button">Enviar y ver resultado &rarr;</button></div></div></dialog>
 <script src="js/exam-ux.js?v=20260815-route1"></script>
 
 </body>

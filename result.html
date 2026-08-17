@@ -86,7 +86,7 @@
     .tier-none   { color:#991B1B; border-color:rgba(229,62,62,.4);   background:#FEF2F2; }
 
     /* Breakdown */
-    .breakdown-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:24px 0; }
+    .breakdown-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:14px; margin:24px 0; }
     .breakdown-item { background:var(--bg); border:1px solid #E2E8F0; border-radius:14px; padding:18px 14px; text-align:center; }
     .breakdown-icon  { font-size:1.4rem; display:block; margin-bottom:6px; }
     .breakdown-name  { font-size:.72rem; color:var(--text-md); margin-bottom:5px; }
@@ -168,7 +168,7 @@
   <div class="lottery-card">
     <span class="lottery-emoji">🎰</span>
     <div class="lottery-title" style="font-size:2rem;font-weight:900;color:#B45309;margin-bottom:12px">FELICITACIONES!</div>
-    <h2 style="font-size:1.4rem;font-weight:800;color:#1A202C;margin-bottom:14px">GANASTE UNA BECA DEL 100%!</h2>
+    <h2 style="font-size:1.4rem;font-weight:800;color:#1A202C;margin-bottom:14px">PUEDES POSTULAR A UNA BECA COMPLETA</h2>
     <p class="text-muted mb-24" style="font-size:1rem">
       Eres el postulante numero <strong id="lottery-user-num" style="color:#F6AD18"></strong>.
       Fuiste seleccionado/a por sorteo para recibir una beca completa, independientemente de tu puntaje.
@@ -263,8 +263,8 @@
   <!-- Lottery banner (for non-lottery winners who might see this) -->
   <div class="card text-center" style="max-width:760px; width:100%; margin-top:24px; padding:24px" id="lottery-reminder">
     <p style="font-size:.9rem; color:rgba(255,255,255,.55)">
-      🎰 <strong style="color:var(--gold)">Recuerda:</strong> cada 50 postulantes, uno es sorteado para una beca del 100% sin importar el puntaje.
-      ¡Comparte con tus colegas!
+      <strong style="color:var(--gold)">Importante:</strong> el beneficio autom&aacute;tico m&aacute;ximo de esta evaluaci&oacute;n es una beca del 80%.
+      La beca completa requiere entrevista, validaci&oacute;n de requisitos y posibles evaluaciones adicionales.
     </p>
   </div>
 
@@ -273,8 +273,8 @@
 
 <!-- Scripts -->
 <script src="js/storage.js"></script>
-<script src="js/questions.js"></script>
-<script src="js/results.js"></script>
+<script src="js/questions-v2.js"></script>
+<script src="js/results-v2.js"></script>
 <script>
 
   /* ─── CONFETTI ─────────────────────────────────────────────── */
@@ -467,5 +467,6 @@
   });
 
 </script>
+<script src="js/result-v2-ui.js"></script>
 </body>
 </html>

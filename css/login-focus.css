@@ -1,0 +1,20 @@
+.access{justify-content:flex-start;overflow:auto;padding-top:38px;padding-bottom:38px}
+.access h2{font-size:clamp(1.65rem,3vw,2rem);line-height:1.1}.intro{max-width:470px}
+.fields{gap:16px}.field label{display:flex;align-items:center;justify-content:space-between;color:#18384c}
+.field input,.field select{min-height:50px;border-color:#cfdde1;background:#fff}.field input::placeholder{color:#9aa8b1}
+.field input:hover,.field select:hover{border-color:#abc2c8}.field input:disabled{cursor:not-allowed;background:#eef3f4;color:#7f9099}
+.country-control{display:grid;grid-template-columns:48px 1fr;align-items:center;border:1px solid #cfdde1;border-radius:13px;background:#fff;overflow:hidden;transition:.2s}
+.country-control:focus-within{border-color:#347b70;box-shadow:0 0 0 4px rgba(52,123,112,.12)}
+.country-flag{height:100%;display:grid;place-items:center;border-right:1px solid #e0e8ea;background:#f4f7f7;font-size:1.22rem}
+.country-control select{border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+.phone-context{display:flex;align-items:center;justify-content:space-between;gap:8px}.phone-context span{color:#71828c;font-size:.59rem;font-weight:600}
+.contact-intro{border:1px solid #d9e8e5;background:#f2f8f6}.submit{min-height:52px;background:#347b70;box-shadow:0 12px 26px rgba(52,123,112,.2)}.submit:hover{background:#28675f}
+.message{border:1px solid transparent}.message.error{border-color:#efcaca}.message.ok{border-color:#bde2d8}
+.resend-confirmation{width:100%;margin-top:9px;padding:11px 13px;border:1px solid #d6b77e;border-radius:11px;color:#76501d;background:#fff8e9;font:inherit;font-size:.68rem;font-weight:800;cursor:pointer}
+.signup-progress span.active b{background:#347b70}.password-strength[data-score="3"] i{background:#347b70}.consent{padding:11px 12px;border:1px solid #dce7e9;border-radius:12px;background:#f8fbfb}
+@media(max-width:760px){.access{padding:30px 23px}.shell{overflow:visible}.country-control{grid-template-columns:44px 1fr}}
+
+body:has(#auth-form) .contact-intro strong:after{content:"Datos para acompa\00f1arte"}
+body:has(#auth-form) .contact-intro span:after{content:"Pa\00eds y WhatsApp nos permiten orientarte durante tu postulaci\00f3n."}
+body:has(#auth-form) .consent span:after{content:"Acepto el uso de estos datos para gestionar mi evaluaci\00f3n y postulaci\00f3n."}
+body:has(#auth-form) .legal-copy:after{content:"Tus datos se usar\00e1n para gestionar tu postulaci\00f3n y no se mostrar\00e1n p\00fablicamente."}

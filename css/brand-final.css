@@ -146,3 +146,91 @@ body:has(#reset-form) button { background: #347b70 !important; }
   .hero-float { display: none !important; }
   .card, .admin-panel { border-radius: 18px !important; }
 }
+
+/* Official brand and partner logos. */
+body:has(.site-header) .brand { padding: 8px 12px !important; background: #17343b !important; box-sizing: border-box; }
+body:has(.site-header) .main-logo { width: 100% !important; height: 100% !important; object-fit: contain !important; }
+.footer-main-logo { object-fit: contain !important; }
+.institution-logo-box { display: flex; align-items: center; justify-content: center; overflow: hidden; background: #fff !important; }
+.institution-logo-box img { display: block; max-width: 100%; max-height: 58px; width: auto; height: auto; object-fit: contain; }
+body:has(.story) .story > .brand img { width: 210px !important; height: auto !important; object-fit: contain !important; border: 0 !important; border-radius: 0 !important; }
+
+/* Landing carousel: titles remain readable without competing overlays. */
+body:has(.site-header) .hero-visual { max-width: 520px; }
+body:has(.site-header) .hero-visual:after { display: none; }
+body:has(.site-header) .hero-slider {
+  aspect-ratio: 1.18 / 1;
+  border-color: rgba(255,255,255,.3);
+}
+body:has(.site-header) .hero-slide:after {
+  height: 58%;
+  background: linear-gradient(180deg,transparent 0%,rgba(10,25,31,.22) 28%,rgba(10,25,31,.92) 100%);
+}
+body:has(.site-header) .slide-caption {
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  min-height: 76px;
+  padding: 13px 118px 13px 14px;
+  gap: 13px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 17px;
+  background: rgba(16,36,41,.8);
+  box-shadow: 0 14px 36px rgba(0,0,0,.22);
+  backdrop-filter: blur(14px);
+}
+body:has(.site-header) .slide-caption > span {
+  width: 42px;
+  height: 42px;
+  border-color: rgba(255,255,255,.28);
+  background: rgba(255,255,255,.1);
+}
+body:has(.site-header) .slide-caption b {
+  color: #fff;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  text-shadow: 0 2px 10px rgba(0,0,0,.35);
+}
+body:has(.site-header) .slide-caption small {
+  margin-top: 5px;
+  color: #dce9e5;
+  font-size: .71rem;
+  line-height: 1.35;
+}
+body:has(.site-header) .slider-dots {
+  right: 38px;
+  bottom: 47px;
+  gap: 3px;
+}
+body:has(.site-header) .slider-arrow {
+  top: 45%;
+  border-color: rgba(255,255,255,.34);
+  background: rgba(17,39,44,.86);
+}
+body:has(.site-header) .float-benefit,
+body:has(.site-header) .float-time {
+  top: 54px;
+  bottom: auto;
+  min-width: 132px;
+  animation: none;
+  border-color: rgba(255,255,255,.24);
+  background: rgba(17,39,44,.9) !important;
+}
+body:has(.site-header) .float-benefit { right: 18px; }
+body:has(.site-header) .float-time { left: 18px; }
+
+@media (max-width: 680px) {
+  body:has(.site-header) .hero-slider { aspect-ratio: .95 / 1; }
+  body:has(.site-header) .slide-caption {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    min-height: 72px;
+    padding: 12px 14px;
+  }
+  body:has(.site-header) .slide-caption b { font-size: 1rem; }
+  body:has(.site-header) .slide-caption small { display: block; font-size: .66rem; }
+  body:has(.site-header) .slider-dots { right: 18px; bottom: 94px; }
+  body:has(.site-header) .slider-arrow { top: 43%; }
+}

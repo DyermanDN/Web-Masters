@@ -26,12 +26,13 @@
     @media(max-width:760px){.name-grid{grid-template-columns:1fr}body{padding:0}.shell{min-height:100vh;grid-template-columns:1fr;border:0;border-radius:0}.story{padding:28px;min-height:260px}.story h1{font-size:2.7rem}.story p{font-size:.85rem}.access{padding:34px 26px}}
   </style>
   <link rel="stylesheet" href="css/brand-final.css?v=20260815-final1">
+  <link rel="stylesheet" href="css/login-focus.css?v=20260817-login1">
 </head>
 <body>
   <div class="orb" aria-hidden="true"></div>
   <main class="shell">
     <section class="story">
-      <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="OISOGlobal">OISOGlobal</a>
+      <a class="brand" href="index.html" aria-label="Becas OISGLOBAL"><img src="assets/becas-oisglobal.png" alt="Becas OISGLOBAL"></a>
       <div class="route-story"><div class="route-label">LA RUTA OISO</div><h1>Tu postulaci�n,<br><span>clara de principio a fin.</span></h1><p>Eval�a tu perfil, compara maestr�as compatibles y contin�a cada etapa desde un solo lugar.</p><ol class="story-route"><li class="active">Evaluar</li><li>Elegir</li><li>Postular</li></ol></div>
       <div class="route-story-safe"><div class="route-label">LA RUTA OISO</div><h1>Tu postulaci&oacute;n,<br><span>clara de principio a fin.</span></h1><p>Eval&uacute;a tu perfil, compara maestr&iacute;as compatibles y contin&uacute;a cada etapa desde un solo lugar.</p><ol class="story-route"><li class="active">Evaluar</li><li>Elegir</li><li>Postular</li></ol></div>
       <div class="route-story-guide"><div class="route-label">TU RUTA DE POSTULACI&Oacute;N</div><h1>Empieza con claridad.<br><span>Avanza con respaldo.</span></h1><p class="route-lead">Primero conocemos tu perfil. Luego te mostramos opciones compatibles y el porcentaje de beca disponible para continuar.</p><div class="route-benefits" aria-label="Etapas de tu postulaci&oacute;n"><article class="active"><b>01</b><div><strong>Conoce tu resultado</strong><span>Evaluaci&oacute;n guiada de aproximadamente 20 minutos.</span></div></article><article><b>02</b><div><strong>Compara tus opciones</strong><span>Revisa maestr&iacute;as alineadas con tu experiencia y objetivos.</span></div></article><article><b>03</b><div><strong>Completa tu expediente</strong><span>Documentos, revisi&oacute;n y avance visibles desde tu portal.</span></div></article></div><div class="route-assurance"><i aria-hidden="true">&#10003;</i><p><strong>Tu avance queda guardado</strong><span>Puedes salir y continuar despu&eacute;s desde el mismo punto.</span></p></div></div>
@@ -60,8 +61,8 @@
           </div>
           <div class="name-grid" id="contact-fields" hidden>
             <div class="contact-intro" style="grid-column:1/-1"><strong>Datos para acompa�arte</strong><span>Pa�s y WhatsApp nos permiten darte informaci�n relevante para tu postulaci�n.</span></div>
-            <div class="field"><label for="country">País de residencia</label><input id="country" list="country-options" autocomplete="country-name" maxlength="80" placeholder="Selecciona o escribe tu país"><datalist id="country-options"><option value="Perú"><option value="Argentina"><option value="Bolivia"><option value="Brasil"><option value="Chile"><option value="Colombia"><option value="Costa Rica"><option value="Ecuador"><option value="El Salvador"><option value="España"><option value="Estados Unidos"><option value="Guatemala"><option value="Honduras"><option value="México"><option value="Nicaragua"><option value="Panamá"><option value="Paraguay"><option value="República Dominicana"><option value="Uruguay"><option value="Venezuela"></datalist></div>
-            <div class="field"><label for="phone">Número de WhatsApp</label><input id="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="Ej. +51 999 999 999"><small>Incluye el código de tu país.</small></div>
+            <div class="field"><label for="country">Pa&iacute;s de residencia</label><div class="country-control"><span class="country-flag" id="country-flag" aria-hidden="true">🌎</span><select id="country" autocomplete="country-name" required><option value="" selected disabled>Selecciona tu pa&iacute;s</option><option value="Perú" data-dial="+51" data-flag="🇵🇪">🇵🇪 Perú (+51)</option><option value="Argentina" data-dial="+54" data-flag="🇦🇷">🇦🇷 Argentina (+54)</option><option value="Bolivia" data-dial="+591" data-flag="🇧🇴">🇧🇴 Bolivia (+591)</option><option value="Brasil" data-dial="+55" data-flag="🇧🇷">🇧🇷 Brasil (+55)</option><option value="Chile" data-dial="+56" data-flag="🇨🇱">🇨🇱 Chile (+56)</option><option value="Colombia" data-dial="+57" data-flag="🇨🇴">🇨🇴 Colombia (+57)</option><option value="Costa Rica" data-dial="+506" data-flag="🇨🇷">🇨🇷 Costa Rica (+506)</option><option value="Ecuador" data-dial="+593" data-flag="🇪🇨">🇪🇨 Ecuador (+593)</option><option value="El Salvador" data-dial="+503" data-flag="🇸🇻">🇸🇻 El Salvador (+503)</option><option value="España" data-dial="+34" data-flag="🇪🇸">🇪🇸 España (+34)</option><option value="Estados Unidos" data-dial="+1" data-flag="🇺🇸">🇺🇸 Estados Unidos (+1)</option><option value="Guatemala" data-dial="+502" data-flag="🇬🇹">🇬🇹 Guatemala (+502)</option><option value="Honduras" data-dial="+504" data-flag="🇭🇳">🇭🇳 Honduras (+504)</option><option value="México" data-dial="+52" data-flag="🇲🇽">🇲🇽 México (+52)</option><option value="Nicaragua" data-dial="+505" data-flag="🇳🇮">🇳🇮 Nicaragua (+505)</option><option value="Panamá" data-dial="+507" data-flag="🇵🇦">🇵🇦 Panamá (+507)</option><option value="Paraguay" data-dial="+595" data-flag="🇵🇾">🇵🇾 Paraguay (+595)</option><option value="República Dominicana" data-dial="+1" data-flag="🇩🇴">🇩🇴 República Dominicana (+1)</option><option value="Uruguay" data-dial="+598" data-flag="🇺🇾">🇺🇾 Uruguay (+598)</option><option value="Venezuela" data-dial="+58" data-flag="🇻🇪">🇻🇪 Venezuela (+58)</option></select></div></div>
+            <div class="field"><label class="phone-context" for="phone"><span>N&uacute;mero de WhatsApp</span><span>Prefijo autom&aacute;tico</span></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" disabled placeholder="Primero selecciona tu pa&iacute;s"><small id="phone-help">Selecciona tu pa&iacute;s para completar el prefijo autom&aacute;ticamente.</small></div>
           </div>
           <label class="consent" id="contact-consent-wrap" hidden><input id="contact-consent" type="checkbox"><span>Acepto recibir informaci�n relacionada con mi evaluaci�n y postulaci�n.</span></label>
           <div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="email" placeholder="tu@correo.com" required></div>
@@ -81,10 +82,13 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/storage.js"></script>
   <script src="js/supabase-config.js"></script>
-  <script src="js/supabase-api.js?v=20260814-contact1"></script>
+  <script src="js/supabase-api.js?v=20260817-login1"></script>
   <script src="js/login.js?v=20260814-contact1"></script>
-  <script src="js/route-oiso.js?v=20260815-route1"></script>
-  <script src="js/signup-steps.js?v=20260815-route1"></script>
+  <script src="js/route-oiso-v2.js?v=20260817-login1"></script>
+  <script src="js/login-country-v2.js?v=20260817-login1"></script>
+  <script src="js/signup-steps-v2.js?v=20260817-login1"></script>
   <script src="js/final-copy.js?v=20260815-final1"></script>
+  <script src="js/login-confirmation-v2.js?v=20260817-login1"></script>
+  <script src="js/exam-copy-v2.js"></script>
 </body>
 </html>

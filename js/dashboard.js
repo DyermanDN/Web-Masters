@@ -779,6 +779,13 @@ async function init() {
       SupabaseAPI.getPortalData(),
       SupabaseAPI.getPrograms().catch(() => [])
     ]);
+
+    const appStage = lead?.applications?.[0]?.stage;
+    if (!appStage || appStage === 'exam_pending') {
+      location.replace('exam.html');
+      return;
+    }
+
     programCatalog = programs;
     document.getElementById('loading').remove();
     document.getElementById('app').hidden = false;

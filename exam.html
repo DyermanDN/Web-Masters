@@ -152,6 +152,12 @@
         Continuar al examen →
       </button>
     </div>
+  
+    <div style="margin-top:24px;padding-top:20px;border-top:1px solid rgba(0,0,0,.08);text-align:center">
+      <button id="exam-logout-btn" onclick="examLogout()" style="background:none;border:none;color:#8898a6;font-size:.85rem;cursor:pointer;text-decoration:underline">
+        Cerrar sesión
+      </button>
+    </div>
   </div>
 </div>
 
@@ -642,7 +648,22 @@ window.addEventListener('DOMContentLoaded', async () => {
 });
 </script>
 <dialog id="exam-submit-dialog" class="portal-dialog"><div class="dialog-shell" style="max-width:520px;padding:30px"><h2>Enviar evaluaci&oacute;n</h2><p class="text-muted">Has respondido las 30 preguntas. Al enviar, tu resultado quedar&aacute; registrado y no podr&aacute;s modificarlo.</p><div style="display:flex;gap:12px;justify-content:flex-end;margin-top:24px"><button class="btn btn-primary" id="exam-submit-cancel" type="button">Volver</button><button class="btn btn-gold" id="exam-submit-confirm" type="button">Enviar y ver resultado &rarr;</button></div></div></dialog>
-<script src="js/exam-ux.js?v=20260815-route1"></script>
+<script src="js/exam-ux.js?v=20260815-route1">
+function examLogout() {
+  const btn = document.getElementById('exam-logout-btn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Cerrando...'; }
+  const cfg = window.OISO_SUPABASE_CONFIG || {};
+  const client = window.supabase && cfg.url
+    ? window.supabase.createClient(cfg.url, cfg.publishableKey)
+    : null;
+  const done = () => { window.location.href = 'login.html'; };
+  if (client) {
+    client.auth.signOut().then(done).catch(done);
+  } else {
+    done();
+  }
+}
+</script>
 
 </body>
 </html>

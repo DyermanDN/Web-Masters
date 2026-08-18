@@ -1,4 +1,4 @@
-const authForm=document.getElementById('auth-form');
+﻿const authForm=document.getElementById('auth-form');
 const firstNameInput=document.getElementById('first-name');
 const lastNameInput=document.getElementById('last-name');
 const countryInput=document.getElementById('country');
@@ -143,7 +143,7 @@ function signupContactIsValid(){
     return false;
   }
   if(!consentInput.checked){
-    showMessage('Confirma que podemos contactarte sobre el avance de tu postulaci�n.','error');
+    showMessage('Confirma que podemos contactarte sobre el avance de tu postulaci�n.','error');
     consentInput.focus();
     return false;
   }
@@ -257,8 +257,23 @@ async function initLogin(){
         const contact=JSON.parse(pendingContact);
         await SupabaseAPI.completeSignupContact(contact.country,contact.phone);
         sessionStorage.removeItem('oiso_pending_signup_contact');
+        await enterPortal();
+        return;
       }
-      await enterPortal();
+      // Sesion activa — mostrar aviso con boton de cerrar sesion
+      const email=session.user&&session.user.email?session.user.email:'';
+      showMessage('Sesion activa: '+email+'. <a href="dashboard.html" style="font-weight:600;text-decoration:underline">Ir al portal</a>','ok');
+      const logoutBtn=document.createElement('button');
+      logoutBtn.textContent='Cerrar sesion y entrar con otra cuenta';
+      logoutBtn.className='submit';
+      logoutBtn.style.cssText='margin-top:12px;background:#64748b;width:100%';
+      logoutBtn.addEventListener('click',async()=>{
+        logoutBtn.disabled=true;
+        logoutBtn.textContent='Cerrando...';
+        await SupabaseAPI.signOut();
+        location.reload();
+      });
+      message.after(logoutBtn);
       return;
     }
     const providers=await SupabaseAPI.getAuthProviders();
@@ -268,7 +283,7 @@ async function initLogin(){
       googleNote.classList.add('show');
     }
   }catch{
-    showMessage('No pudimos conectar con el sistema de acceso. Recarga la página.','error');
+    showMessage('No pudimos conectar con el sistema de acceso. Recarga la pagina.','error');
   }
 }
 
